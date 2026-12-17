@@ -275,10 +275,6 @@
       "source": "media/shots/thm-05-large-text.png"
     },
     {
-      "slug": "tun-01-tuner-idle",
-      "source": "media/shots/tun-01-tuner-idle.png"
-    },
-    {
       "slug": "tun-02-tuner-flat",
       "source": "media/shots/tun-02-tuner-flat.png"
     },
@@ -327,6 +323,61 @@
       "source": "media/shots/v26-detail.png"
     },
     {
+      "slug": "v26-device-capture",
+      "source": "media/shots/v26-device-capture.png",
+      "panel": true
+    },
+    {
+      "slug": "v26-device-control",
+      "source": "media/shots/v26-device-control.png",
+      "panel": true
+    },
+    {
+      "slug": "v26-device-large",
+      "source": "media/shots/v26-device-large.png",
+      "panel": true
+    },
+    {
+      "slug": "v26-device-listening",
+      "source": "media/shots/v26-device-listening.png",
+      "panel": true
+    },
+    {
+      "slug": "v26-device-medium",
+      "source": "media/shots/v26-device-medium.png",
+      "panel": true
+    },
+    {
+      "slug": "v26-device-memo",
+      "source": "media/shots/v26-device-memo.png",
+      "panel": true
+    },
+    {
+      "slug": "v26-device-permission",
+      "source": "media/shots/v26-device-permission.png",
+      "panel": true
+    },
+    {
+      "slug": "v26-device-reference",
+      "source": "media/shots/v26-device-reference.png",
+      "panel": true
+    },
+    {
+      "slug": "v26-device-sync",
+      "source": "media/shots/v26-device-sync.png",
+      "panel": true
+    },
+    {
+      "slug": "v26-device-tools",
+      "source": "media/shots/v26-device-tools.png",
+      "panel": true
+    },
+    {
+      "slug": "v26-device-tracks",
+      "source": "media/shots/v26-device-tracks.png",
+      "panel": true
+    },
+    {
       "slug": "v26-display",
       "source": "media/shots/v26-display.png"
     },
@@ -356,22 +407,12 @@
       "source": "media/shots/v26-keyboard.png"
     },
     {
-      "slug": "v26-large",
-      "source": "media/shots/v26-large.png",
-      "panel": true
-    },
-    {
       "slug": "v26-libmenu",
       "source": "media/shots/v26-libmenu.png"
     },
     {
       "slug": "v26-lyrics",
       "source": "media/shots/v26-lyrics.png"
-    },
-    {
-      "slug": "v26-medium",
-      "source": "media/shots/v26-medium.png",
-      "panel": true
     },
     {
       "slug": "v26-memo",
@@ -450,16 +491,6 @@
     {
       "slug": "v26-setlist",
       "source": "media/shots/v26-setlist.png"
-    },
-    {
-      "slug": "v26-small-capture",
-      "source": "media/shots/v26-small-capture.png",
-      "panel": true
-    },
-    {
-      "slug": "v26-small-tools",
-      "source": "media/shots/v26-small-tools.png",
-      "panel": true
     },
     {
       "slug": "v26-solo",

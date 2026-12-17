@@ -73,7 +73,7 @@ for (const shot of manifest.shots) {
       continue;
     }
 
-    const resized = sharp(src).resize({ width, withoutEnlargement: true });
+    const resized = sharp(src).autoOrient().resize({ width, withoutEnlargement: true });
 
     if (squircle && !shot.panel) {
       const { width: w, height: h } = await resized

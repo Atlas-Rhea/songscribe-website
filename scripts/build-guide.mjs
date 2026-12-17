@@ -90,8 +90,20 @@ export function transformCallouts(src) {
 function shotFigure(asset, twin, lazy) {
   // Widget previews and isolated controls have their own aspect ratios.
   if (asset.panel) {
-    const [width, height] = asset.pixels;
+    const [width, height] = asset.displayPixels ?? asset.pixels;
     const base = '/assets/images/shots/guide/' + asset.id;
+    if (asset.presentation) {
+      const compact = asset.presentation === 'icon';
+      const className = 'guide-device--' + escapeHtml(asset.presentation);
+      const alt = escapeHtml(asset.alt);
+      const caption = escapeHtml(asset.caption);
+      const img = `<img class="guide-panel" src="${base}-md.webp" width="${width}" height="${height}" alt="${alt}"` +
+        (compact ? '' : ` srcset="${base}-md.webp 1x, ${base}-lg.webp 2x"`) +
+        (lazy ? ' loading="lazy"' : '') + '>';
+      const content = compact ? img :
+        `<button type="button" class="guide-enlarge" aria-label="Enlarge screenshot: ${alt}">${img}</button>`;
+      return `<figure class="guide-shot"><div class="${className}">${content}</div><figcaption>${caption}</figcaption></figure>`;
+    }
     return '<figure class="guide-shot"><img class="guide-panel" src="' + base + '-md.webp" ' +
       'width="' + width + '" height="' + height + '" alt="' + escapeHtml(asset.alt) + '"' +
       (lazy ? ' loading="lazy"' : '') + '><figcaption>' + escapeHtml(asset.caption) + '</figcaption></figure>';

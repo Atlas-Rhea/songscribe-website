@@ -918,3 +918,19 @@ button.phone-frame:focus-visible {
   .guide-content table { font-size: .86rem; }
   .guide-content :is(th, td) { padding: .7rem .3rem; }
 }
+
+/* Keep device captures at their native aspect ratios. */
+.guide-shot:has(.guide-device--tablet) { width: min(100%, 680px); }
+.guide-shot:has(.guide-device--sheet) { width: min(100%, 430px); }
+.guide-device--icon { width: 94px; margin-inline: auto; }
+.guide-device--widget { max-width: 242px; margin-inline: auto; }
+.guide-enlarge {
+  display: block;
+  padding: 0;
+  width: 100%;
+  border: 0;
+  border-radius: 1.1rem;
+  background: transparent;
+  cursor: zoom-in;
+}
+.guide-enlarge:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; }

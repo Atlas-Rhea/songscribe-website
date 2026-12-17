@@ -28,7 +28,7 @@ function ensureOverlay() {
 }
 
 function visibleScreen(frame) {
-  return [...frame.querySelectorAll('img.phone-frame__screen')].find(
+  return [...frame.querySelectorAll('img.phone-frame__screen, img.guide-panel')].find(
     (img) => getComputedStyle(img).display !== 'none'
   );
 }
@@ -71,8 +71,8 @@ function syncLiveFocus(frames) {
 }
 
 export function initLightbox() {
-  const frames = [...document.querySelectorAll('.phone-frame')].filter((f) =>
-    f.querySelector('img.phone-frame__screen')
+  const frames = [...document.querySelectorAll('.phone-frame, .guide-enlarge')].filter((f) =>
+    f.querySelector('img.phone-frame__screen, img.guide-panel')
   );
   for (const frame of frames) {
     frame.addEventListener('click', () => open(frame));
