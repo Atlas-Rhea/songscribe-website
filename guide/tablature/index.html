@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+    <!-- Primary Meta Tags -->
+    <title>Write and play tablature — SongScribe Guide</title>
+    <meta name="title" content="Write and play tablature — SongScribe Guide">
+    <meta name="description" content="Enter a riff with fret numbers, play it on the guitar view or paste a text tab. Add a solo between two verses.">
+    <link rel="canonical" href="https://songscribe.io/guide/tablature/">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://songscribe.io/guide/tablature/">
+    <meta property="og:title" content="Write and play tablature — SongScribe Guide">
+    <meta property="og:description" content="Enter a riff with fret numbers, play it on the guitar view or paste a text tab. Add a solo between two verses.">
+    <meta property="og:image" content="https://songscribe.io/assets/images/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:url" content="https://songscribe.io/guide/tablature/">
+    <meta name="twitter:title" content="Write and play tablature — SongScribe Guide">
+    <meta name="twitter:description" content="Enter a riff with fret numbers, play it on the guitar view or paste a text tab. Add a solo between two verses.">
+    <meta name="twitter:image" content="https://songscribe.io/assets/images/og-image.png">
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#F0EBE6" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#2C1810" media="(prefers-color-scheme: dark)">
+
+    <!-- iOS Smart App Banner -->
+    <meta name="apple-itunes-app" content="app-id=6756506993">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+
+    <!-- Stylesheets -->
+    <script>
+      (function(){
+        var KEY='ss-theme';
+        function stored(){try{return localStorage.getItem(KEY);}catch(e){return null;}}
+        function apply(t){document.documentElement.setAttribute('data-theme',t);}
+        var mq; try{mq=matchMedia('(prefers-color-scheme: dark)');}catch(e){}
+        function preferred(){
+          var s=stored();
+          if(s==='light'||s==='dark')return s;
+          return (mq&&mq.matches)?'dark':'light';
+        }
+        apply(preferred());
+        if(mq){
+          var onChange=function(e){
+            var s=stored();
+            if(s!=='light'&&s!=='dark')apply(e.matches?'dark':'light');
+          };
+          if(mq.addEventListener)mq.addEventListener('change',onChange);
+          else if(mq.addListener)mq.addListener(onChange);
+        }
+      })();
+    </script>
+    <link rel="stylesheet" href="/assets/css/decor.css">
+    <link rel="stylesheet" href="/assets/css/site.css">
+    <link rel="stylesheet" href="/assets/css/guide.css">
+    <link rel="stylesheet" href="/assets/css/main.css" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="/assets/css/main.css"></noscript>
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter.woff2" crossorigin>
+    <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/baskervville-400-normal.woff2" crossorigin>
+    <style>
+      @font-face{font-family:'Baskervville';font-style:normal;font-weight:400;font-display:swap;src:url('/assets/fonts/baskervville-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+      @font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url('/assets/fonts/inter.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+    </style>
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home",  "item": "https://songscribe.io/" },
+        { "@type": "ListItem", "position": 2, "name": "Guide", "item": "https://songscribe.io/guide/" },
+        { "@type": "ListItem", "position": 3, "name": "Write and play tablature", "item": "https://songscribe.io/guide/tablature/" }
+      ]
+    }
+    </script>
+
+</head>
+
+<body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+
+    <!-- Cookie Consent Banner -->
+    <div id="cookie-consent" class="cookie-consent" style="display: none;">
+        <div class="cookie-consent-content">
+            <p>We use analytics cookies to see how the site is used. They only load if you accept.</p>
+            <div class="cookie-consent-buttons">
+                <button id="cookie-accept" class="cookie-button cookie-accept">Accept</button>
+                <button id="cookie-decline" class="cookie-button cookie-decline">Decline</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation (light tier) -->
+    <section class="nav-section section section--light" data-section="nav">
+      <nav class="section-inner nav-inner" aria-label="Primary">
+        <a class="nav-logo" href="/" aria-label="SongScribe home">
+          <img src="/assets/images/SongScribe-header-logo.webp" alt="SongScribe" width="180" height="43" fetchpriority="high">
+        </a>
+        <ul class="nav-links" id="nav-links">
+          <li><a href="/features/">Features</a></li>
+          <li><a href="/#pricing">Pricing</a></li>
+          <li><a href="/guide/" aria-current="page">Guide</a></li>
+          <li><a href="/about.html">About</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button type="button" class="theme-toggle" id="themeToggle"
+                  aria-label="Toggle dark mode"
+                  aria-pressed="false">
+            <span class="theme-toggle__icon" aria-hidden="true">🌙</span>
+          </button>
+          <button type="button" class="nav-menu-toggle" id="mobile-menu-toggle"
+                  aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="nav-menu-toggle__open" d="M4 7h16M4 12h16M4 17h16"/><path class="nav-menu-toggle__close" d="M6 6l12 12M18 6L6 18"/></svg>
+          </button>
+          <a class="btn btn-primary" href="/#pricing">Get SongScribe</a>
+        </div>
+      </nav>
+    </section>
+
+
+    <main id="main-content">
+      <section class="section section--light guide-page" data-section="guide-page">
+        <div class="section-inner guide-layout">
+
+          <nav class="guide-sidenav" aria-label="Guide">
+            <details open>
+              <summary>Guide contents</summary>
+              <div class="guide-sidenav-groups">
+                <div class="guide-sidenav-group"><p class="guide-sidenav-group__label">Start here</p><ul class="guide-sidenav-group__list"><li><a href="/guide/quick-start/">Your first song in five minutes</a></li></ul></div><div class="guide-sidenav-group"><p class="guide-sidenav-group__label">Songs</p><ul class="guide-sidenav-group__list"><li><a href="/guide/songs-and-folders/">Songs and folders</a></li><li><a href="/guide/import-songs/">Import songs you already have</a></li></ul></div><div class="guide-sidenav-group"><p class="guide-sidenav-group__label">Writing</p><ul class="guide-sidenav-group__list"><li><a href="/guide/lyrics-and-sections/">Lyrics and sections</a></li><li><a href="/guide/add-chords/">Adding and moving chords</a></li><li><a href="/guide/chord-shapes/">Chord shapes</a></li><li><a href="/guide/key-capo-tuning/">Key, capo and tuning</a></li><li><a href="/guide/tablature/" aria-current="page">Write and play tablature</a></li></ul></div><div class="guide-sidenav-group"><p class="guide-sidenav-group__label">Recording</p><ul class="guide-sidenav-group__list"><li><a href="/guide/record-a-take/">Record or import audio</a></li><li><a href="/guide/listen-back/">Listening back and markers</a></li><li><a href="/guide/trim-and-crop/">Trim and crop a take</a></li><li><a href="/guide/layers/">Layers</a></li></ul></div><div class="guide-sidenav-group"><p class="guide-sidenav-group__label">Tools</p><ul class="guide-sidenav-group__list"><li><a href="/guide/metronome/">Metronome and tempo</a></li><li><a href="/guide/harmony/">Harmony</a></li><li><a href="/guide/scales/">Practise scales on the fretboard</a></li><li><a href="/guide/tuner/">Tuner</a></li></ul></div><div class="guide-sidenav-group"><p class="guide-sidenav-group__label">Playing live</p><ul class="guide-sidenav-group__list"><li><a href="/guide/setlists-and-performance/">Setlists and Performance Mode</a></li></ul></div><div class="guide-sidenav-group"><p class="guide-sidenav-group__label">Sharing and setup</p><ul class="guide-sidenav-group__list"><li><a href="/guide/export/">Export a chart or back up a song</a></li><li><a href="/guide/themes-and-settings/">Themes and settings</a></li><li><a href="/guide/free-trial-lifetime/">Free, trial and Lifetime</a></li><li><a href="/guide/sync-and-faq/">Sync and FAQ</a></li></ul></div>
+              </div>
+            </details>
+          </nav>
+
+          <article class="guide-content">
+            <nav class="guide-breadcrumb" aria-label="Breadcrumb">
+              <a href="/guide/">Guide</a><span class="sep" aria-hidden="true">›</span><span>Writing</span><span class="sep" aria-hidden="true">›</span><span aria-current="page">Write and play tablature</span>
+            </nav>
+
+            <div class="guide-title">
+              <h1>Write and play tablature</h1>
+
+            </div>
+
+            <p class="guide-lede">Put a riff beside your chord chart. Try fret 12 on the top string, then switch between Frets, Guitar and Text to see how the same note looks in each view.</p>
+
+            <nav aria-label="On this page"><details class="guide-toc" open><summary>On this page</summary><ul class="guide-toc__list"><li><a href="#place-a-tab-in-a-song">Place a tab in a song</a></li><li><a href="#enter-a-two-digit-fret">Enter a two-digit fret</a></li><li><a href="#try-the-same-note-on-the-neck">Try the same note on the neck</a></li><li><a href="#check-the-text">Check the text</a></li></ul></details></nav>
+
+            <h2 id="place-a-tab-in-a-song">Place a tab in a song</h2>
+<p>Choose <strong>⋯ → Add Tablature</strong>. SongScribe switches to <strong>Chords</strong>. For a solo after verse one, tap the verse badge and choose <strong>Add Solo After</strong>. Return to <strong>Lyrics</strong> for words alone. Switching tabs keeps the music in place.</p>
+<div class="guide-shot-row"><figure class="guide-shot"><button type="button" class="phone-frame" aria-label="Enlarge screenshot: Verse menu with Add Solo After, Duplicate, Move Up and Move Down"><img class="phone-frame__screen guide-shot__light" src="/assets/images/shots/guide/v26-section-md.webp" srcset="/assets/images/shots/guide/v26-section-sm.webp 480w, /assets/images/shots/guide/v26-section-md.webp 720w, /assets/images/shots/guide/v26-section-lg.webp 1080w" sizes="(max-width: 430px) 63vw, 268px" width="720" height="1565" alt="Verse menu with Add Solo After, Duplicate, Move Up and Move Down" decoding="async"><img class="phone-frame__bezel" src="/assets/images/decor/iphone-17-pro-bezel.svg" width="720" height="1565" alt=""></button><figcaption>Add Solo After puts the tab between sections.</figcaption></figure>
+<figure class="guide-shot"><button type="button" class="phone-frame" aria-label="Enlarge screenshot: Empty six-string tab opened by Add Solo After in dark mode"><img class="phone-frame__screen guide-shot__light" src="/assets/images/shots/guide/v26-solo-md.webp" srcset="/assets/images/shots/guide/v26-solo-sm.webp 480w, /assets/images/shots/guide/v26-solo-md.webp 720w, /assets/images/shots/guide/v26-solo-lg.webp 1080w" sizes="(max-width: 430px) 63vw, 268px" width="720" height="1565" alt="Empty six-string tab opened by Add Solo After in dark mode" loading="lazy" decoding="async"><img class="phone-frame__bezel" src="/assets/images/decor/iphone-17-pro-bezel.svg" width="720" height="1565" alt=""></button><figcaption>The new solo starts immediately after the section you chose.</figcaption></figure></div>
+
+<h2 id="enter-a-two-digit-fret">Enter a two-digit fret</h2>
+<ol>
+<li>In <strong>Frets</strong>, tap the first cell on the top string. The highlight shows where the note will go.</li>
+<li>Tap <strong>12</strong> once. <strong>Auto</strong> moves to the next column. Turn it off to stack notes on different strings in one column.</li>
+<li>Use the arrows to move between columns. Select a note to replace it. Tap undo to reverse your last edit.</li>
+</ol>
+<figure class="guide-shot"><button type="button" class="phone-frame" aria-label="Enlarge screenshot: Frets with 12 on the first string and the next column highlighted"><img class="phone-frame__screen guide-shot__light" src="/assets/images/shots/guide/v26-frets-md.webp" srcset="/assets/images/shots/guide/v26-frets-sm.webp 480w, /assets/images/shots/guide/v26-frets-md.webp 720w, /assets/images/shots/guide/v26-frets-lg.webp 1080w" sizes="(max-width: 430px) 63vw, 268px" width="720" height="1565" alt="Frets with 12 on the first string and the next column highlighted" loading="lazy" decoding="async"><img class="phone-frame__bezel" src="/assets/images/decor/iphone-17-pro-bezel.svg" width="720" height="1565" alt=""></button><figcaption>Fret 12 takes one cell.</figcaption></figure>
+
+<h2 id="try-the-same-note-on-the-neck">Try the same note on the neck</h2>
+<p>Switch to <strong>Guitar</strong>. The 12 stays on the staff. Tap a string at the fret you want for the next note. Turn your phone sideways for more room. Tap play to hear the phrase.</p>
+<figure class="guide-shot"><button type="button" class="phone-frame" aria-label="Enlarge screenshot: The same first-string 12 above the guitar neck"><img class="phone-frame__screen guide-shot__light" src="/assets/images/shots/guide/v26-guitar-md.webp" srcset="/assets/images/shots/guide/v26-guitar-sm.webp 480w, /assets/images/shots/guide/v26-guitar-md.webp 720w, /assets/images/shots/guide/v26-guitar-lg.webp 1080w" sizes="(max-width: 430px) 63vw, 268px" width="720" height="1565" alt="The same first-string 12 above the guitar neck" loading="lazy" decoding="async"><img class="phone-frame__bezel" src="/assets/images/decor/iphone-17-pro-bezel.svg" width="720" height="1565" alt=""></button><figcaption>Tap a fret on the neck to enter the next note.</figcaption></figure>
+
+<h2 id="check-the-text">Check the text</h2>
+<p>Tap <strong>Text</strong>. Keep one line per string, highest first, and use 4 to 8 lines. A two-digit fret belongs together on one line. Use a fixed-width layout when pasting so notes played together stay aligned.</p>
+<figure class="guide-shot"><button type="button" class="phone-frame" aria-label="Enlarge screenshot: Text tab with 12 on the first of six lines"><img class="phone-frame__screen guide-shot__light" src="/assets/images/shots/guide/v26-text-md.webp" srcset="/assets/images/shots/guide/v26-text-sm.webp 480w, /assets/images/shots/guide/v26-text-md.webp 720w, /assets/images/shots/guide/v26-text-lg.webp 1080w" sizes="(max-width: 430px) 63vw, 268px" width="720" height="1565" alt="Text tab with 12 on the first of six lines" loading="lazy" decoding="async"><img class="phone-frame__bezel" src="/assets/images/decor/iphone-17-pro-bezel.svg" width="720" height="1565" alt=""></button><figcaption>Check string order and spacing before tapping Done.</figcaption></figure>
+
+<p>Switch back to <strong>Frets</strong> to check the result. Tap <strong>Done</strong> to put it in the song. Tap the tab in Chords to edit it again.</p>
+
+
+            <nav class="guide-prevnext" aria-label="Previous and next pages"><div class="guide-prevnext__cell"><span class="guide-prevnext__label">Previous</span><a href="/guide/key-capo-tuning/" rel="prev">Key, capo and tuning</a></div><div class="guide-prevnext__cell guide-prevnext__cell--next"><span class="guide-prevnext__label">Next</span><a href="/guide/record-a-take/" rel="next">Record or import audio</a></div></nav>
+
+            <section class="guide-related" aria-labelledby="related-h"><h2 id="related-h">Related</h2><ul>
+<li><a href="/guide/import-songs/">Import a chart</a></li>
+<li><a href="/guide/scales/">Practise a scale</a></li>
+<li><a href="/guide/key-capo-tuning/">Change tuning</a></li>
+</ul>
+</section>
+
+            <p class="guide-page__support-footer">
+              Something missing or wrong? Email <a href="mailto:support@songscribe.io">support@songscribe.io</a>
+            </p>
+          </article>
+
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer (light tier) -->
+    <footer class="footer section section--light" data-section="footer">
+      <div class="section-inner footer-inner">
+        <div class="footer-brand">
+          <img src="/assets/images/SongScribe-header-logo.webp" alt="SongScribe" width="133" height="32" loading="lazy">
+          <p class="footer-tagline">Built by a musician. For musicians.</p>
+        </div>
+        <nav class="footer-nav" aria-label="Footer">
+          <a href="/features/">Features</a>
+          <a href="/#pricing">Pricing</a>
+          <a href="/about.html">About</a>
+          <a href="/guide/">Guide</a>
+          <a href="/changelog">Changelog</a>
+          <a href="/changelog">Changelog</a>
+          <a href="/privacy.html">Privacy</a>
+          <a href="/terms.html">Terms</a>
+        </nav>
+        <p class="footer-legal">© 2026 SongScribe</p>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+    <script type="module" src="/src/guide.js"></script>
+
+    <script>
+        (function () {
+            const consent = localStorage.getItem('cookie-consent');
+            const banner = document.getElementById('cookie-consent');
+
+            function loadGTM() {
+                const gtmId = 'GTM-M7G6MZ8K';
+                if (gtmId && gtmId !== 'GTM-XXXXXXX') {
+                    window.dataLayer = window.dataLayer || [];
+                    function gtag() { dataLayer.push(arguments); }
+                    gtag('js', new Date());
+                    gtag('config', gtmId);
+
+                    (function (w, d, s, l, i) {
+                        w[l] = w[l] || [];
+                        w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+                        var f = d.getElementsByTagName(s)[0],
+                            j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : '';
+                        j.async = true;
+                        j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+                        f.parentNode.insertBefore(j, f);
+                    })(window, document, 'script', 'dataLayer', gtmId);
+                }
+            }
+
+            if (consent === 'accepted') { loadGTM(); }
+
+            if (!consent && banner) {
+                function revealBanner() {
+                    banner.style.display = 'block';
+                    setTimeout(function () { banner.classList.add('show'); }, 10);
+                }
+                // The banner's styles live in main.css, which loads deferred; wait for it.
+                var deferredCss = document.querySelector('link[href$="main.css"][media="print"]');
+                if (deferredCss) {
+                    deferredCss.addEventListener('load', revealBanner);
+                    deferredCss.addEventListener('error', revealBanner);
+                } else {
+                    revealBanner();
+                }
+
+                document.getElementById('cookie-accept').addEventListener('click', function () {
+                    localStorage.setItem('cookie-consent', 'accepted');
+                    banner.classList.remove('show');
+                    setTimeout(function () { banner.style.display = 'none'; }, 300);
+                    loadGTM();
+                });
+
+                document.getElementById('cookie-decline').addEventListener('click', function () {
+                    localStorage.setItem('cookie-consent', 'declined');
+                    banner.classList.remove('show');
+                    setTimeout(function () { banner.style.display = 'none'; }, 300);
+                });
+            }
+        })();
+    </script>
+</body>
+
+</html>

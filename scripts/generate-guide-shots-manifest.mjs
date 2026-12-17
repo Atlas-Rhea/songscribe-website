@@ -33,9 +33,9 @@ const homepage = JSON.parse(
 
 const darkTwins = new Set(docs.assets.map((a) => a.dark_twin).filter(Boolean));
 const shots = docs.assets
-  .filter((a) => a.kind === 'shot' && a.do_not_publish !== true)
+  .filter((a) => a.kind === 'shot' && !a.do_not_publish)
   .filter((a) => a.unused !== true || darkTwins.has(a.id))
-  .map((a) => ({ slug: a.id, source: a.file }));
+  .map((a) => ({ slug: a.id, source: a.file, ...(a.panel ? { panel: true } : {}) }));
 
 const out = {
   sourceRoot: guideSrc,

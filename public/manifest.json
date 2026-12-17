@@ -1,7 +1,7 @@
 {
   "name": "SongScribe",
   "short_name": "SongScribe",
-  "description": "The ultimate offline-first songwriting companion for musicians.",
+  "description": "Write lyrics, chords and tabs, record takes and play setlists offline on iPhone and iPad.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#FAF9F6",

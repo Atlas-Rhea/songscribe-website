@@ -1,7 +1,7 @@
 {
-  "name": "SongScribe - Coming Soon",
+  "name": "SongScribe",
   "short_name": "SongScribe",
-  "description": "Something beautiful is coming. Your Music. Your Way. Offline.",
+  "description": "Write lyrics, chords and tabs, record takes and play setlists offline on iPhone and iPad.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#FBF6EF",

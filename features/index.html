@@ -6,22 +6,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
     <!-- Primary Meta Tags -->
-    <title>Features in Depth - SongScribe</title>
-    <meta name="description" content="A detailed look at everything SongScribe can do: physical string synthesis, a metronome built for songwriters, 19 tuning presets, CAGED system, footswitch support, and more.">
+    <title>SongScribe 2.6 | Features for writing, recording and performing</title>
+    <meta name="description" content="Explore SongScribe 2.6 on iPhone and iPad. Write guitar tabs, practise scales, import audio, record layers and check your setlist before a show.">
     <link rel="canonical" href="https://songscribe.io/features">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://songscribe.io/features">
-    <meta property="og:title" content="Features in Depth - SongScribe">
-    <meta property="og:description" content="A detailed look at everything SongScribe can do: physical string synthesis, a metronome built for songwriters, 19 tuning presets, CAGED system, footswitch support, and more.">
+    <meta property="og:title" content="SongScribe 2.6 | Features for writing, recording and performing">
+    <meta property="og:description" content="Explore SongScribe 2.6 on iPhone and iPad. Write guitar tabs, practise scales, import audio, record layers and check your setlist before a show.">
     <meta property="og:image" content="https://songscribe.io/assets/images/og-image.png">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://songscribe.io/features">
-    <meta name="twitter:title" content="Features in Depth - SongScribe">
-    <meta name="twitter:description" content="A detailed look at everything SongScribe can do: physical string synthesis, a metronome built for songwriters, 19 tuning presets, CAGED system, footswitch support, and more.">
+    <meta name="twitter:title" content="SongScribe 2.6 | Features for writing, recording and performing">
+    <meta name="twitter:description" content="Explore SongScribe 2.6 on iPhone and iPad. Write guitar tabs, practise scales, import audio, record layers and check your setlist before a show.">
     <meta name="twitter:image" content="https://songscribe.io/assets/images/og-image.png">
 
     <!-- iOS Smart App Banner -->
@@ -64,6 +64,24 @@
     <link rel="stylesheet" href="/assets/css/main.css">
 
     <style>
+        .header .logo img { height: 36px; }
+        .header .nav-links { gap: clamp(.85rem, 2.5vw, 2.25rem); }
+        .header .btn-primary, .header .nav-badge { color: var(--ink); }
+        .header, .header .nav-links.active { background: var(--paper-bg); border-color: var(--hairline-color); }
+        .header .mobile-menu-toggle { min-height: 44px; min-width: 44px; }
+        @media (min-width:769px) and (max-width:940px) {
+            .header .nav-links { gap: .75rem; }
+            .header .nav-link { font-size: .85rem; }
+            .header .logo img { height: 30px; }
+        }
+        .release { scroll-margin-top: 6rem; }
+        .features-masthead h1, .feature-section h2 { text-wrap: balance; }
+        html:not([data-theme="dark"]) :is(.feature-section-number,.features-masthead-eyebrow,.release-tag--latest) { color: #7a5100; }
+        .changelog-container a, .features-cta p a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
+        :root[data-theme="dark"] body { background-color: var(--paper-bg); }
+        :root[data-theme="dark"] .changelog-container { --color-border-subtle: var(--hairline-color); }
+        :root[data-theme="dark"] .features-masthead-eyebrow { color: var(--amber); }
+
         /* -----------------------------------------------
            Features Page — Specific Styles
            ----------------------------------------------- */
@@ -378,6 +396,24 @@
                 align-items: flex-start;
             }
         }
+        .feature-section, .feature-section * { min-width: 0; }
+        .feature-section { scroll-margin-top: 7rem; }
+        .feature-pair26 { display: grid; grid-template-columns: 1fr minmax(185px, 31%); gap: clamp(1.4rem,5vw,3rem); align-items: center; }
+        .feature-pair26 .phone-frame { width:100%; margin:0; position:relative; aspect-ratio:1350/2760; }
+        .feature-pair26 img { position:absolute; display:block; height:auto; }
+        .feature-pair26 .phone-frame__screen { width:89.17%; top:2.52%; left:5.415%; }
+        .feature-pair26 .phone-frame__bezel { width:100%; inset:0; pointer-events:none; }
+        .feature-jumps { display:flex; flex-wrap:wrap; justify-content:center; gap:.65rem clamp(.7rem, 3vw, 1.6rem); margin:1.4rem auto 0; }
+        .feature-jumps a, .feature-section a { text-decoration:underline; text-underline-offset:.23em; color:inherit; font-weight:600; }
+        .feature-jumps a:hover, .feature-section a:hover { text-decoration-thickness: 2px; }
+        .feature-section details { margin-top:1.25rem; }
+        .feature-section summary { cursor:pointer; font-weight:600; padding:.6rem 0; }
+        .widget-pair { display:flex; gap:1rem; margin:1.2rem 0; align-items:center; justify-content:center; }
+        .widget-pair img { width:min(42%,168px); border-radius:20%; height:auto; }
+        @media(max-width:640px) {
+          .feature-pair26 { grid-template-columns:1fr; }
+          .feature-pair26 .phone-frame { width:min(65vw,245px); justify-self:center; }
+        }
     </style>
 </head>
 
@@ -412,7 +448,7 @@
             <div class="nav-cta">
                 <a href="https://apps.apple.com/app/id6756506993" class="btn btn-primary" target="_blank" rel="noopener">Download Free</a>
             </div>
-            <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle mobile menu">
+            <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle mobile menu" aria-controls="nav-links" aria-expanded="false">
                 <span></span>
                 <span></span>
                 <span></span>
@@ -423,391 +459,151 @@
     <main>
         <!-- Page Header -->
         <div class="features-masthead">
-            <span class="features-masthead-eyebrow">Under the Hood</span>
-            <h1>Every feature, explained properly</h1>
-            <p class="features-masthead-intro">
-                The homepage skims past a lot. This page goes deep. It is written for musicians who have already
-                downloaded SongScribe and want to understand exactly what it does and why it was built the way it was.
-            </p>
+            <span class="features-masthead-eyebrow">SongScribe 2.6 · iPhone and iPad</span>
+            <h1>From the first line to the last song</h1>
+            <p class="features-masthead-intro">Start with a voice memo, a chord or a few words. Keep the chart and the recordings together, ready for rehearsal and the stage.</p>
+            <nav class="feature-jumps" aria-label="Jump to a feature">
+                <a href="#writing">Write</a><a href="#recording">Record</a><a href="#stage">Perform</a><a href="#widgets">Widgets</a><a href="#import">Import</a>
+            </nav>
         </div>
-
         <div class="features-body">
-
-            <!-- 1. Sound Engine -->
-            <div class="feature-section">
-                <div class="feature-section-number">01</div>
-                <h2>Sound Engine: Karplus-Strong Guitar Synthesis</h2>
-
-                <p>
-                    The guitar sound in SongScribe is not a sample. There is no recording of a guitar string that
-                    gets triggered when you tap a chord. The sound is generated in real time from a physical
-                    model of how a string behaves when plucked.
-                </p>
-
-                <p>
-                    The synthesis method is called Karplus-Strong, named for the researchers who formalized it. The
-                    core idea is that a plucked string can be modeled as a burst of noise that represents the pick
-                    attack, circulating through a short delay line with a tuned feedback loop.
-                    The delay length determines pitch. The feedback shaping determines timbre and decay.
-                </p>
-
-                <div class="detail-block">
-                    <p>
-                        <strong>Why this matters:</strong> Sample-based playback loops the same recording every time
-                        you play the same note. Physical modeling never repeats. Strum velocity changes the attack
-                        character. Sympathetic resonance between strings is simulated, so open strings ring against
-                        fretted ones. Body resonance adds low-mid warmth that changes based on the chord voicing.
-                        No two strums are identical.
-                    </p>
+            <section id="writing" class="feature-section feature-pair26">
+                <div>
+                    <div class="feature-section-number">01 · Write a song</div>
+                    <h2>Get the words and chords down</h2>
+                    <p>Write in Lyrics, select a word to find a rhyme and keep another version of the line in Notes. Switch to Chords and tap a word to put a chord above it. Drag the chord if the change comes a syllable later.</p>
+                    <p>Tap a section heading to move or duplicate it. Use Song Settings to hear the progression, jump to a verse or save a checkpoint before a rewrite.</p>
+                    <p>Make linked copies so one change reaches every chorus, or save a section order as a template. <span class="lifetime-tag">Lifetime</span></p>
+                    <p><a href="/guide/lyrics-and-sections/">Work with lyrics and sections</a></p>
                 </div>
-
-                <p>
-                    The result is not a perfect imitation of a real guitar. It is not trying to be. What it gives
-                    you is something that responds and breathes when you interact with it, which is far more useful
-                    for songwriting practice than a static audio file.
-                </p>
-            </div>
-
-            <!-- 2. Metronome -->
-            <div class="feature-section">
-                <div class="feature-section-number">02</div>
-                <h2>Metronome: Steady Time</h2>
-
-                <p>
-                    40 to 240 BPM. 48 time signatures. Five click sounds. Floats as a pill on the Lyrics tab
-                    so you can tap or step it between words without leaving the song.
-                </p>
-            </div>
-
-            <!-- 3. Tunings -->
-            <div class="feature-section">
-                <div class="feature-section-number">03</div>
-                <h2>19 Tuning Presets, Plus Your Own</h2>
-
-                <p>
-                    Tunings in SongScribe are not a cosmetic feature. When you switch from standard
-                    tuning to DADGAD, the entire app recalculates.
-                </p>
-
-                <ul class="spec-list">
-                    <li>Every chord diagram redraws with correct fingering for that tuning</li>
-                    <li>Note names update to reflect the actual pitches being played</li>
-                    <li>The synthesized audio matches the tuning. This is not transposed standard tuning</li>
-                    <li>The CAGED system visualization recalculates for the new open string configuration</li>
-                    <li>You can switch tunings mid-song without leaving the editor</li>
-                </ul>
-
-                <p>
-                    The guitar presets are Standard, Drop D, DADGAD, Open G, Open D, Open E, Half Step Down,
-                    and Whole Step Down. Bass, ukulele, mandolin and banjo each come with their own preset
-                    list. Any tuning you dial in by hand can be saved as a custom tuning.
-                </p>
-
-                <p>
-                    For slide players, open tunings, and anyone who writes in a non-standard configuration,
-                    this means you can write in your own tuning without transposing in your head.
-                </p>
-            </div>
-
-            <!-- 4. Five Instruments -->
-            <div class="feature-section">
-                <div class="feature-section-number">04</div>
-                <h2>Five Instruments, Plus a Piano Keyboard View</h2>
-
-                <p>
-                    Guitar, bass, ukulele, mandolin and banjo, with a piano keyboard view. Each instrument
-                    has its own physical model and its own set of constraints. They are not guitar with
-                    different tuning presets, and the audio is synthesised (there are no samples).
-                </p>
-
-                <div class="detail-block">
-                    <p><strong>Guitar:</strong> Six strings, standard E-A-D-G-B-e. Full Karplus-Strong model
-                    with string-to-body coupling. All alternate tunings supported.</p>
-                    <p><strong>Ukulele:</strong> Four strings with re-entrant G: the g string is tuned a
-                    fourth higher than you would expect from pitch order, giving ukulele its characteristic
-                    open jangle. The model accounts for this correctly.</p>
-                    <p><strong>Banjo:</strong> The 5th string drone is part of the instrument. It rings
-                    through every strum, as it does on a real banjo. Open G tuning is the default.</p>
-                    <p><strong>Bass:</strong> Four-string, one octave below guitar. Low-frequency string
-                    physics with appropriate decay.</p>
-                    <p><strong>Mandolin:</strong> Eight strings in four pairs, tuned G-D-A-E. The doubled
-                    strings create the mandolin's characteristic shimmer.</p>
-                    <p><strong>Piano keyboard view:</strong> A keyboard on screen for chord preview and
-                    voice-leading reference. It is a view onto the same synthesised engine.</p>
+                <figure class="phone-frame">
+                    <img class="phone-frame__screen" loading="lazy" src="/assets/images/shots/guide/v26-lyrics-md.webp" srcset="/assets/images/shots/guide/v26-lyrics-sm.webp 480w, /assets/images/shots/guide/v26-lyrics-md.webp 720w, /assets/images/shots/guide/v26-lyrics-lg.webp 1080w" sizes="(max-width: 620px) 60vw, 245px" width="720" height="1565" alt="Lantern Steps in Lyrics with verse and chorus headings">
+                    <img class="phone-frame__bezel" src="/assets/images/decor/iphone-17-pro-bezel.svg" width="720" height="1565" alt="">
+                </figure>
+            </section>
+            <section id="tabs" class="feature-section feature-pair26">
+                <div>
+                    <div class="feature-section-number">02 · Tablature</div>
+                    <h2>Give the solo its own place</h2>
+                    <p>Tap a verse heading and choose Add Solo After. Enter fret 12 with one tap, play notes on the guitar neck or edit the tab as text. Turn off Auto to stack notes in a chord.</p>
+                    <p>Play the riff back, then tap Done. The tab stays with the chart in Chords. Switch to Lyrics to concentrate on the words.</p>
+                    <p><a href="/guide/tablature/">Write a riff step by step</a></p>
                 </div>
-
-                <p>
-                    Chord voicings, CAGED positions, and the chord library all operate correctly for each
-                    instrument. The app knows which voicings are physically playable and surfaces those first.
-                </p>
-            </div>
-
-            <!-- 5. CAGED System -->
-            <div class="feature-section">
-                <div class="feature-section-number">05</div>
-                <h2>CAGED System: Every Voicing on the Neck</h2>
-
-                <p>
-                    The CAGED system is a framework for understanding chord shapes across the entire guitar
-                    neck. Every chord can be played in five positions, each derived from the shape of an open
-                    C, A, G, E, or D chord. Knowing all five positions means you can play any chord anywhere
-                    on the neck without shifting hand position drastically.
-                </p>
-
-                <p>
-                    SongScribe shows all five CAGED positions for every chord in its library, for every
-                    instrument that has a fretboard. Tap any position to hear it voiced at that position
-                    in the active tuning. The diagrams are accurate to the current instrument and tuning.
-                    Switching to Open G recalculates every position.
-                </p>
-
-                <p>
-                    This is particularly useful for worship musicians and gigging guitarists who need to
-                    lock in with a capo position, or for anyone working through the neck systematically.
-                    The piano view shows the same voicing on a keyboard.
-                </p>
-            </div>
-
-            <!-- 6. Footswitch -->
-            <div class="feature-section">
-                <div class="feature-section-number">06</div>
-                <h2>Footswitch: Hands-Free Live Performance<span class="lifetime-tag">Lifetime</span></h2>
-
-                <p>
-                    During a live performance, reaching for your phone to turn a page is conspicuous and
-                    interrupts the connection with the audience. Footswitch support exists to solve
-                    exactly that problem.
-                </p>
-
-                <p>
-                    Works with Bluetooth pedals that act as a keyboard, and MIDI pedals. You choose what
-                    each button does.
-                </p>
-
-                <ul class="spec-list">
-                    <li>Start/Stop Scrolling</li>
-                    <li>Next Song</li>
-                    <li>Previous Song</li>
-                    <li>Scroll Faster</li>
-                    <li>Scroll Slower</li>
-                    <li>Exit</li>
-                </ul>
-
-                <p>
-                    The mapping is done once in settings. Once configured, the pedal connects automatically
-                    when it is in range and the app is open.
-                </p>
-            </div>
-
-            <!-- 7. Multi-Track Recording -->
-            <div class="feature-section">
-                <div class="feature-section-number">07</div>
-                <h2>Multi-Track Recording: Built Into the Song<span class="lifetime-tag">Lifetime</span></h2>
-
-                <p>
-                    The recorder in SongScribe is not a separate tool you open and then have to correlate
-                    with your song afterward. It lives inside the song editor. When you record, the take
-                    is attached to that song and stays with it.
-                </p>
-
-                <p>
-                    You can record with the metronome click running, then layer overdubs on top of existing
-                    takes. Each take gets a waveform view. You can trim the start and end points and play
-                    back from any position.
-                </p>
-
-                <div class="detail-block">
-                    <p><strong>On privacy:</strong> The microphone is only active when you explicitly start
-                    a recording. Recordings live in iCloud Drive under your own account when iCloud is on,
-                    or stay local when iCloud is off. Nothing is stored on a SongScribe server, processed remotely,
-                    or shared with any third party. The microphone permission is used only for recording.</p>
+                <figure class="phone-frame">
+                    <img class="phone-frame__screen" loading="lazy" src="/assets/images/shots/guide/v26-retab-md.webp" srcset="/assets/images/shots/guide/v26-retab-sm.webp 480w, /assets/images/shots/guide/v26-retab-md.webp 720w, /assets/images/shots/guide/v26-retab-lg.webp 1080w" sizes="(max-width: 620px) 60vw, 245px" width="720" height="1565" alt="The Frets editor with a six-string lead part and hammer-on and pull-off controls">
+                    <img class="phone-frame__bezel" src="/assets/images/decor/iphone-17-pro-bezel.svg" width="720" height="1565" alt="">
+                </figure>
+            </section>
+            <section id="scales" class="feature-section feature-pair26">
+                <div>
+                    <div class="feature-section-number">03 · Scales</div>
+                    <h2>See the notes under your fingers</h2>
+                    <p>Pick a root and look for the squares on the neck. Shift the shaded range up a fret, listen to the pattern and play along. Use the running metronome to keep it in time.</p>
+                    <p>Major, natural minor and both pentatonics are free. Explore other scales and modes or insert an exercise as tab with <span class="lifetime-tag">Lifetime</span>.</p>
+                    <p><a href="/guide/scales/">Try a scale on the fretboard</a></p>
                 </div>
-
-                <p>
-                    The goal is to capture ideas before they disappear, in the context where they belong.
-                    A rough demo of the verse melody stays attached to the verse of that song.
-                </p>
-            </div>
-
-            <!-- 8. Chord Library -->
-            <div class="feature-section">
-                <div class="feature-section-number">08</div>
-                <h2>Chord Library: Every Shape, Every Instrument</h2>
-
-                <p>
-                    Tap any chord in a song and you get every fingering option for that chord, for the
-                    active instrument, in the active tuning. The library covers voicings, inversions, slash
-                    chords, and extensions.
-                </p>
-
-                <p>
-                    Voicings are sorted by playability: the most common fingerings for your instrument
-                    and hand position are shown first. Less common extensions and altered voicings are
-                    available further in the list. Every voicing is playable: you can tap any shape to
-                    hear it.
-                </p>
-
-                <p>
-                    The chord library adjusts correctly when you switch instruments. A G chord on guitar,
-                    ukulele, and banjo have completely different fingerings because the string configuration
-                    is different. The app knows this.
-                </p>
-            </div>
-
-            <!-- 9. Harmony -->
-            <div class="feature-section">
-                <div class="feature-section-number">09</div>
-                <h2>Harmony Card and Key Detection</h2>
-
-                <p>
-                    The Harmony card shows the seven chords of the current key as a constellation. Tap any
-                    chord to hear it. Switch between triads and sevenths. Jump to the relative, parallel,
-                    IV or V key with one tap. Add any chord to your song from the card.
-                </p>
-
-                <p>
-                    Key detection is a button in Song Settings called "Detect from chords". It reads the
-                    chords you've written and reports its best guess with a confidence percentage
-                    ("Detected G (85% confidence)") so you can decide whether to accept it. The Harmony
-                    card then recalculates around the key you set.
-                </p>
-
-                <p>
-                    This is not AI-generated music. It is music theory applied to what you have already
-                    written. The card is most useful when you are stuck on a bridge, looking for a chord
-                    that resolves somewhere unexpected.
-                </p>
-            </div>
-
-            <!-- 10. Import & Export -->
-            <div class="feature-section">
-                <div class="feature-section-number">10</div>
-                <h2>Import and Export</h2>
-
-                <p>
-                    SongScribe is not a closed system. Songs can come in from multiple formats and go out
-                    in multiple formats, because musicians use multiple tools and not everyone you perform
-                    with will use the same app.
-                </p>
-
-                <div class="detail-block">
-                    <p><strong>Import:</strong> ChordPro files (<code>.cho</code>, <code>.chordpro</code>,
-                    <code>.chord</code>, <code>.crd</code>), plain text (<code>.txt</code>), pasted lyrics,
-                    and <code>.songscribe</code> files. ChordPro section markers come through as sections and
-                    the title, key and tempo come through where they are present.</p>
-                    <p><strong>Export:</strong><span class="lifetime-tag">Lifetime</span> PDF in three styles (Lyric, Busker and Musician) with
-                    one- or two-column options and auto-fit font sizing. ChordPro export produces a file
-                    that any other ChordPro-compatible app can open. Plain text export produces a clean,
-                    readable file that anyone can open without special software.</p>
+                <figure class="phone-frame">
+                    <img class="phone-frame__screen" loading="lazy" src="/assets/images/shots/guide/v26-range-md.webp" srcset="/assets/images/shots/guide/v26-range-sm.webp 480w, /assets/images/shots/guide/v26-range-md.webp 720w, /assets/images/shots/guide/v26-range-lg.webp 1080w" sizes="(max-width: 620px) 60vw, 245px" width="720" height="1565" alt="F major across the neck with the practice range shaded">
+                    <img class="phone-frame__bezel" src="/assets/images/decor/iphone-17-pro-bezel.svg" width="720" height="1565" alt="">
+                </figure>
+            </section>
+            <section id="recording" class="feature-section feature-pair26">
+                <div>
+                    <div class="feature-section-number">04 · Record and import</div>
+                    <h2>Keep the first take</h2>
+                    <p>Share a voice memo to SongScribe or choose Import Audio in Record. Listen before saving it to an existing song or starting a new one. Copy a track from one song into another without changing the original.</p>
+                    <p>For a fresh take, start Quick Record or choose a count-in on the Record tab. Pause and resume while reading the lyrics. Mark a line, slow it down without changing pitch, then compare takes.</p>
+                    <p><a href="/guide/record-a-take/">Import a voice memo or start recording</a></p>
                 </div>
-
-                <p>
-                    The export system is designed for situations where you need to share a song with bandmates
-                    who do not use SongScribe. The PDF output is formatted to be readable on the stand.
-                </p>
-            </div>
-
-            <!-- 11. Performance Mode -->
-            <div class="feature-section">
-                <div class="feature-section-number">11</div>
-                <h2>Performance Mode</h2>
-
-                <p>
-                    Performance mode removes everything except the song. There is no toolbar, no editing controls and no notifications. Only lyrics and chords in large, readable text against a clean background.
-                </p>
-
-                <p>
-                    Auto-scroll moves the song at a speed you control. You can set it once and let it run,
-                    or adjust it mid-song. Font size scales automatically based on how far away from the
-                    screen you are likely to be, a setting designed for musicians who place their phone on
-                    a music stand or lectern.
-                </p>
-
-                <p>
-                    Performance mode works entirely offline. There is no login screen, no connectivity check,
-                    no banner asking you to rate the app. It opens your song and gets out of the way.
-                </p>
-            </div>
-
-            <!-- 12. Offline-First + Privacy -->
-            <div class="feature-section">
-                <div class="feature-section-number">12</div>
-                <h2>Offline-First and Privacy</h2>
-
-                <p>
-                    SongScribe works fully offline. Your songs, your recordings, your setlists and your chord
-                    edits do not need a network connection. Syncing between your own devices goes through your
-                    own iCloud account, and nothing is stored on a SongScribe server.
-                </p>
-
-                <ul class="spec-list">
-                    <li>No account, email address or password is needed.</li>
-                    <li>The app functions fully on first launch with no sign-in step.</li>
-                    <li>Songs, setlists and recordings sync through your own iCloud account when the device is signed in; the app has no iCloud switch of its own.</li>
-                    <li>There is no analytics on your songwriting activity. The app does not track which songs you open, how long you spend editing, or what chords you use.</li>
-                    <li>Microphone audio is processed locally in real time during recording. It is never uploaded to a SongScribe server, never analyzed remotely, and only leaves your device through your own iCloud when iCloud is on.</li>
-                </ul>
-
-                <p>
-                    The offline-first design started as a practical
-                    necessity: the app was built by a busker who lost his set because of a cellular dead zone.
-                    It stayed offline-first because that suits an instrument.
-                </p>
-            </div>
-
-            <!-- Roadmap -->
-            <div class="roadmap-section">
-                <h2>On the Roadmap</h2>
-                <p class="roadmap-caveat">
-                    These are things we are thinking about building. No dates, no promises.
-                    "On the roadmap" means it has been seriously considered and is likely to happen, but it has not been scheduled.
-                </p>
-                <div class="roadmap-items">
-                    <div class="roadmap-item">
-                        <div class="roadmap-item-title">Android version</div>
-                        <div class="roadmap-item-desc">
-                            Coming as soon as I can afford an Android phone to test on. If you want to
-                            help that happen sooner, buying the app is the most direct route.
-                        </div>
-                    </div>
-                    <div class="roadmap-item">
-                        <div class="roadmap-item-title">Big-screen editing over local network</div>
-                        <div class="roadmap-item-desc">
-                            The idea: SongScribe runs a small local server on your phone, and you open
-                            your songs in a browser on any computer or laptop on the same WiFi. Full
-                            editing on a big screen, songs still live on the phone. No cloud account
-                            required.
-                        </div>
-                    </div>
-                    <div class="roadmap-item">
-                        <div class="roadmap-item-title">Rhyming dictionary</div>
-                        <div class="roadmap-item-desc">
-                            Built into the lyric editor. Look up rhymes without leaving the song.
-                            The goal is something fast and unobtrusive.
-                        </div>
-                    </div>
-                    <div class="roadmap-item">
-                        <div class="roadmap-item-title">Full localization</div>
-                        <div class="roadmap-item-desc">
-                            The app is English-only right now. Localization means translated UI, regional
-                            chord naming conventions, and right-to-left layout support where needed.
-                            The groundwork has to be laid before any of it ships.
-                        </div>
-                    </div>
-                    <div class="roadmap-item">
-                        <div class="roadmap-item-title">Collaboration and shared setlists</div>
-                        <div class="roadmap-item-desc">
-                            The ability to share a live setlist with a bandmate, where changes one person
-                            makes propagate to others in real time. This requires a server component, which
-                            makes it the most architecturally significant change on the list.
-                        </div>
-                    </div>
+                <figure class="phone-frame">
+                    <img class="phone-frame__screen" loading="lazy" src="/assets/images/shots/guide/v26-memo-md.webp" srcset="/assets/images/shots/guide/v26-memo-sm.webp 480w, /assets/images/shots/guide/v26-memo-md.webp 720w, /assets/images/shots/guide/v26-memo-lg.webp 1080w" sizes="(max-width: 620px) 60vw, 245px" width="720" height="1565" alt="Audio import with a waveform preview and a choice of song">
+                    <img class="phone-frame__bezel" src="/assets/images/decor/iphone-17-pro-bezel.svg" width="720" height="1565" alt="">
+                </figure>
+            </section>
+            <section id="rehearsal" class="feature-section">
+                <div>
+                    <div class="feature-section-number">05 · Rehearsal</div>
+                    <h2>Keep the verse. Try the chorus again.</h2>
+                    <p>In Rehearse &amp; Compare, switch takes and note which performance has the strongest ending. Star your favourite so you can find it later.</p>
+                    <p>Pin cues to sections, loop a passage or punch in a new phrase. Fades and punch-ins create new takes. Record layers, balance their levels and mix them down, or choose lossless recording. <span class="lifetime-tag">Lifetime</span></p>
+                    <p><a href="/guide/listen-back/">Compare takes</a> · <a href="/guide/layers/">Record a harmony</a></p>
                 </div>
-            </div>
+            </section>
+            <section id="stage" class="feature-section feature-pair26">
+                <div>
+                    <div class="feature-section-number">06 · Performance Mode</div>
+                    <h2>Know what’s ready for the show</h2>
+                    <p>Start from one song or a whole setlist. Expand each song in Setlist Check to choose the capo, transposition, duration and break. Mark songs that need audio, then check offline access before leaving home.</p>
+                    <p>Setlists, Performance Mode and the scrolling speed control are free. Write Stage Notes for your cues and choose large type or high contrast.</p>
+                    <p>Record and replay your scrolling pace, set a duration or map a footswitch to start, stop, change speed, move between songs and exit. <span class="lifetime-tag">Lifetime</span></p>
+                    <p><a href="/guide/setlists-and-performance/">Prepare and play a set</a></p>
+                </div>
+                <figure class="phone-frame">
+                    <img class="phone-frame__screen" loading="lazy" src="/assets/images/shots/guide/v26-display-md.webp" srcset="/assets/images/shots/guide/v26-display-sm.webp 480w, /assets/images/shots/guide/v26-display-md.webp 720w, /assets/images/shots/guide/v26-display-lg.webp 1080w" sizes="(max-width: 620px) 60vw, 245px" width="720" height="1565" alt="Stage display options for contrast, text size, chords and lyrics">
+                    <img class="phone-frame__bezel" src="/assets/images/decor/iphone-17-pro-bezel.svg" width="720" height="1565" alt="">
+                </figure>
+            </section>
+            <section id="widgets" class="feature-section">
+                <div>
+                    <div class="feature-section-number">07 · Widgets and shortcuts</div>
+                    <h2>Start with one tap</h2>
+                    <p>Choose Capture or Tools on the small widget. Medium and Large put Record, Write, Tuner, Tempo, Chords and Scales on your Home Screen.</p>
+                    <div class="widget-pair"><img src="/assets/images/shots/guide/v26-small-capture-md.webp" alt="Capture widget with Record and Write" width="474" height="474" loading="lazy"><img src="/assets/images/shots/guide/v26-small-tools-md.webp" alt="Tools widget with four practice shortcuts" width="474" height="474" loading="lazy"></div>
+                    <p>Add the Tuner control to the Lock Screen or Control Center. It opens the app for a live reading. Allow microphone access for tuning and recording.</p>
+                    <p><a href="/guide/quick-start/">Explore the shortcuts</a> · <a href="/guide/tuner/">Tune a string</a></p>
+                </div>
+            </section>
+            <section id="instruments" class="feature-section feature-pair26">
+                <div>
+                    <div class="feature-section-number">08 · Chords and harmony</div>
+                    <h2>Find the next chord</h2>
+                    <p>Explore shapes for guitar, bass, ukulele, mandolin and banjo, or switch to the piano keyboard. Check a slash chord, switch voicings, or tap out the notes you know and let the picker suggest a name.</p>
+                    <p>Open Song Settings → Instrument &amp; Tuning to choose a preset or save a tuning. Switch between the shapes you play with a capo and the pitches that sound. A left-handed view is available in Settings.</p>
+                    <p>Detect the key from the chords you have written. In Harmony, hear the seven chords in that key, try a seventh, explore related keys and send a run of chords back into the song.</p>
+                    <p><a href="/guide/chord-shapes/">Explore chord shapes</a> · <a href="/guide/harmony/">Build a progression</a></p>
+                </div>
+                <figure class="phone-frame">
+                    <img class="phone-frame__screen" loading="lazy" src="/assets/images/shots/guide/v26-tools-md.webp" srcset="/assets/images/shots/guide/v26-tools-sm.webp 480w, /assets/images/shots/guide/v26-tools-md.webp 720w, /assets/images/shots/guide/v26-tools-lg.webp 1080w" sizes="(max-width: 620px) 60vw, 245px" width="720" height="1565" alt="Tools with metronome, Harmony, Scales and Tuner">
+                    <img class="phone-frame__bezel" src="/assets/images/decor/iphone-17-pro-bezel.svg" width="720" height="1565" alt="">
+                </figure>
+            </section>
+            <section id="practice" class="feature-section">
+                <div>
+                    <div class="feature-section-number">09 · Practice</div>
+                    <h2>Play at your own tempo</h2>
+                    <p>Tap in the beat or choose 40 to 240 BPM. Save the tempo and time signature with each song. The click stays within reach while you write.</p>
+                    <p>The guitar sound uses Karplus-Strong synthesis. A short burst of sound travels through a feedback loop, with the delay setting the pitch and the filtering shaping the decay. Listen to the individual notes of a voicing before you add it.</p>
+                    <p><a href="/guide/metronome/">Set up the metronome</a> · <a href="/guide/key-capo-tuning/">Change the tuning</a></p>
+                </div>
+            </section>
+            <section id="import" class="feature-section feature-pair26">
+                <div>
+                    <div class="feature-section-number">10 · Import and export</div>
+                    <h2>Bring your charts with you</h2>
+                    <p>Open a text file, ChordPro chart or SongScribe project, or paste music you have permission to use. Check the chord positions and fret numbers, preserve credits and choose a new song or append to one you have. A web link saves a bookmark.</p>
+                    <p>Review a scan, screenshot or PDF on the device. Saving those conversions and exporting a chart require <span class="lifetime-tag">Lifetime</span>.</p>
+                    <p>Export a PDF in Lyric, Busker or Musician style, or choose ChordPro, ASCII, plain text or an editable SongScribe Project.</p>
+                    <p><a href="/guide/import-songs/">Review a chart</a> · <a href="/guide/export/">Choose an export format</a></p>
+                </div>
+                <figure class="phone-frame">
+                    <img class="phone-frame__screen" loading="lazy" src="/assets/images/shots/guide/v26-review-md.webp" srcset="/assets/images/shots/guide/v26-review-sm.webp 480w, /assets/images/shots/guide/v26-review-md.webp 720w, /assets/images/shots/guide/v26-review-lg.webp 1080w" sizes="(max-width: 620px) 60vw, 245px" width="720" height="1565" alt="Lantern Steps in Review Import with a tab to check before saving">
+                    <img class="phone-frame__bezel" src="/assets/images/decor/iphone-17-pro-bezel.svg" width="720" height="1565" alt="">
+                </figure>
+            </section>
+            <section id="library" class="feature-section">
+                <div>
+                    <div class="feature-section-number">11 · Library and recovery</div>
+                    <h2>Find an earlier line or a whole song</h2>
+                    <p>Search a lyric, alternate line or note. Recover a song from Recently Deleted within 30 days, or open Version History to restore an earlier chart.</p>
+                    <p>Back Up Song saves a separate copy with recordings and private notes. Keep it somewhere you trust. Use chart export for a bandmate who only needs the music.</p>
+                    <p>Write, practise and perform offline without a SongScribe account. If you use iCloud, Settings reports recent library transfers. Check the audio separately in iCloud Drive.</p>
+                    <p><a href="/guide/songs-and-folders/">Recover a song</a> · <a href="/guide/sync-and-faq/">Check iCloud activity</a></p>
+                </div>
+            </section>
 
             <!-- Download CTA -->
             <div class="features-cta">
-                <p>SongScribe is free to download. The free version holds 10 songs with 5 recordings each. A one-time Lifetime purchase ($19.95 in the US) removes those limits and adds Export, overdub layers, lossless recording and footswitch control. Setlists and Performance mode stay free.</p>
+                <p>SongScribe is free to download. The free version holds 10 songs with 5 recordings each. A one-time Lifetime purchase ($19.95 in the US) removes those limits and adds Export, overdub layers, lossless recording and footswitch control. Setlists and Performance Mode stay free. <a href="/guide/free-trial-lifetime/">Compare Free, the 7-day trial and Lifetime</a>.</p>
                 <a href="https://apps.apple.com/app/id6756506993" class="btn btn-primary btn-large" target="_blank" rel="noopener">
                     Download for iOS
                 </a>
@@ -847,6 +643,7 @@
         if (toggle && navLinks) {
             toggle.addEventListener('click', () => {
                 navLinks.classList.toggle('active');
+                toggle.setAttribute('aria-expanded', String(navLinks.classList.contains('active')));
                 toggle.classList.toggle('active');
             });
         }

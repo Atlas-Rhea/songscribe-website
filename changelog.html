@@ -5,21 +5,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Changelog - SongScribe</title>
-    <meta name="description" content="SongScribe release notes and changelog. See what's new in each version.">
+    <meta name="description" content="Explore SongScribe 2.6 and earlier releases, including audio import, tablature, scales, widgets and rehearsal tools for iPhone and iPad.">
     <link rel="canonical" href="https://songscribe.io/changelog">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://songscribe.io/changelog">
     <meta property="og:title" content="Changelog - SongScribe">
-    <meta property="og:description" content="SongScribe release notes and changelog. See what's new in each version.">
+    <meta property="og:description" content="Explore SongScribe 2.6 and earlier releases, including audio import, tablature, scales, widgets and rehearsal tools for iPhone and iPad.">
     <meta property="og:image" content="https://songscribe.io/assets/images/og-image.png">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://songscribe.io/changelog">
     <meta name="twitter:title" content="Changelog - SongScribe">
-    <meta name="twitter:description" content="SongScribe release notes and changelog. See what's new in each version.">
+    <meta name="twitter:description" content="Explore SongScribe 2.6 and earlier releases, including audio import, tablature, scales, widgets and rehearsal tools for iPhone and iPad.">
     <meta name="twitter:image" content="https://songscribe.io/assets/images/og-image.png">
 
     <!-- iOS Smart App Banner -->
@@ -57,6 +57,24 @@
     <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
 
     <style>
+        .header .logo img { height: 36px; }
+        .header .nav-links { gap: clamp(.85rem, 2.5vw, 2.25rem); }
+        .header .btn-primary, .header .nav-badge { color: var(--ink); }
+        .header, .header .nav-links.active { background: var(--paper-bg); border-color: var(--hairline-color); }
+        .header .mobile-menu-toggle { min-height: 44px; min-width: 44px; }
+        @media (min-width:769px) and (max-width:940px) {
+            .header .nav-links { gap: .75rem; }
+            .header .nav-link { font-size: .85rem; }
+            .header .logo img { height: 30px; }
+        }
+        .release { scroll-margin-top: 6rem; }
+        .features-masthead h1, .feature-section h2 { text-wrap: balance; }
+        html:not([data-theme="dark"]) :is(.feature-section-number,.features-masthead-eyebrow,.release-tag--latest) { color: #7a5100; }
+        .changelog-container a, .features-cta p a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
+        :root[data-theme="dark"] body { background-color: var(--paper-bg); }
+        :root[data-theme="dark"] .changelog-container { --color-border-subtle: var(--hairline-color); }
+        :root[data-theme="dark"] .features-masthead-eyebrow { color: var(--amber); }
+
         .changelog-container {
             max-width: 720px;
             margin: 0 auto;
@@ -212,13 +230,13 @@
                 <a href="/changelog" class="nav-link">Changelog</a>
                 <a href="https://tuner.songscribe.io" class="nav-link nav-link--tuner" target="_blank" rel="noopener">Tuner <span class="nav-badge">Free App</span></a>
                 <div class="nav-cta mobile">
-                    <a href="/#download" class="btn btn-primary">Download Free</a>
+                    <a href="/#pricing" class="btn btn-primary">Download Free</a>
                 </div>
             </div>
             <div class="nav-cta">
-                <a href="/#download" class="btn btn-primary">Download Free</a>
+                <a href="/#pricing" class="btn btn-primary">Download Free</a>
             </div>
-            <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle mobile menu">
+            <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle mobile menu" aria-controls="nav-links" aria-expanded="false">
                 <span></span>
                 <span></span>
                 <span></span>
@@ -231,18 +249,128 @@
             <div class="changelog-header">
                 <h1>Changelog</h1>
             </div>
-            <p class="changelog-philosophy">Built by one person. Updates ship when they ship.</p>
+            <p class="changelog-philosophy">Read these highlights offline in SongScribe 2.6 under Settings → System → Changelog.</p>
 
             <!-- TO ADD A NEW RELEASE: copy one of the <article class="release"> blocks below,
                  paste it above this comment, update the version, date, and notes,
                  move the "Latest" tag to the new version, and remove it from the previous latest -->
+
+            <article class="release" id="v2-6">
+                <div class="release-header">
+                    <span class="release-version">2.6</span>
+                    <span class="release-tag release-tag--latest">Latest</span>
+                </div>
+                <div class="release-notes">
+                    <h3>From voice memo to setlist</h3>
+                    <ul>
+                        <li>Share a voice memo or choose Import Audio in Record. Preview the waveform, then add the take to a song or start a new one. Copy a track between songs.</li>
+                        <li>Write and play tablature in Chords. Enter fret numbers, tap the guitar or edit text. Explore scales on the same fretboard.</li>
+                        <li>Review a chart before saving it, check the credits and fix tab spacing. Find rhymes offline, keep alternate lines in Notes and plan the arrangement in Song Settings.</li>
+                        <li>Choose a count-in, compare takes and mark favourite recordings. Lifetime adds section cues, punch-in and fades that preserve the original.</li>
+                        <li>Check charts and required audio before a show. Change the stage display or record and replay your scrolling pace with Lifetime.</li>
+                        <li>Capture ideas with Home Screen widgets or open the tuner from the Lock Screen and Control Center.</li>
+                        <li>Search inside lyrics and notes, recover deleted songs for 30 days, revisit earlier chart versions and back up a song with audio.</li>
+                        <li>Open the guide from Settings, check iCloud library activity and retry slow charts. The Lyrics keyboard and microphone handoff have also been updated.</li>
+                    </ul>
+                    <p><a href="/features/">Explore the features</a> · <a href="/guide/">Open the guide</a></p>
+                </div>
+            </article>
+
+            <article class="release" id="v2-5">
+                <div class="release-header">
+                    <span class="release-version">2.5</span>
+
+                </div>
+                <div class="release-notes">
+                    <h3>More control over takes and chords</h3>
+                    <ul>
+                        <li>Pause and resume a take from any tab. Watch the live sound display in Record.</li>
+                        <li>Build chord runs in Harmony and see chord names that follow the key and capo.</li>
+                    </ul>
+
+                </div>
+            </article>
+
+            <article class="release" id="v2-4">
+                <div class="release-header">
+                    <span class="release-version">2.4</span>
+
+                </div>
+                <div class="release-notes">
+                    <h3>Find songs and bring in charts</h3>
+                    <ul>
+                        <li>Search the song list, confirm deletions and open ChordPro files with their sections intact.</li>
+                        <li>Fretboards follow the instrument’s string count. The next song in a set starts at the top.</li>
+                    </ul>
+
+                </div>
+            </article>
+
+            <article class="release" id="v2-3">
+                <div class="release-header">
+                    <span class="release-version">2.3</span>
+
+                </div>
+                <div class="release-notes">
+                    <h3>A clearer trial countdown</h3>
+                    <ul>
+                        <li>See how long your trial has left, get a reminder and unlock Lifetime from Settings during the trial.</li>
+                    </ul>
+
+                </div>
+            </article>
+
+            <article class="release" id="v2-2">
+                <div class="release-header">
+                    <span class="release-version">2.2</span>
+
+                </div>
+                <div class="release-notes">
+                    <h3>Practise a tricky passage</h3>
+                    <ul>
+                        <li>Mark a spot on a waveform and play at quarter speed through double speed without changing pitch.</li>
+                        <li>Record lossless audio, mix layers and control scrolling from a footswitch with Lifetime.</li>
+                    </ul>
+
+                </div>
+            </article>
+
+            <article class="release" id="v2-1">
+                <div class="release-header">
+                    <span class="release-version">2.1</span>
+
+                </div>
+                <div class="release-notes">
+                    <h3>See the shape you play</h3>
+                    <ul>
+                        <li>Keep a preferred voicing, see the capo on chord diagrams and switch to a left-handed fretboard.</li>
+                    </ul>
+
+                </div>
+            </article>
+
+            <article class="release" id="v2-0">
+                <div class="release-header">
+                    <span class="release-version">2.0</span>
+
+                </div>
+                <div class="release-notes">
+                    <h3>A native app for iPhone and iPad</h3>
+                    <ul>
+                        <li>SongScribe was rebuilt for iPhone and iPad, bringing writing, recording and performing together in one native app.</li>
+                    </ul>
+
+                </div>
+            </article>
+
+            <h2>Earlier releases</h2>
+            <p class="changelog-philosophy">These notes describe the original app. For current purchase options, see <a href="/guide/free-trial-lifetime/">Free, trial and Lifetime</a>.</p>
 
             <!-- v1.1.1 -->
             <article class="release">
                 <div class="release-header">
                     <span class="release-version">1.1.1</span>
                     <span class="release-date">March 6, 2026</span>
-                    <span class="release-tag release-tag--latest">Latest</span>
                 </div>
                 <div class="release-notes">
                     <h3>New</h3>
@@ -370,6 +498,7 @@
         if (toggle && navLinks) {
             toggle.addEventListener('click', () => {
                 navLinks.classList.toggle('active');
+                toggle.setAttribute('aria-expanded', String(navLinks.classList.contains('active')));
                 toggle.classList.toggle('active');
             });
         }

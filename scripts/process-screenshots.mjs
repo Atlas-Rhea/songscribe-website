@@ -75,7 +75,7 @@ for (const shot of manifest.shots) {
 
     const resized = sharp(src).resize({ width, withoutEnlargement: true });
 
-    if (squircle) {
+    if (squircle && !shot.panel) {
       const { width: w, height: h } = await resized
         .clone()
         .toBuffer({ resolveWithObject: true })

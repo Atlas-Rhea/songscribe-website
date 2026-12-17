@@ -882,3 +882,39 @@ button.phone-frame:focus-visible {
     transition: none;
   }
 }
+
+/* True-size widget and sheet previews, outside the phone mask. */
+.guide-panel {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 1.1rem;
+  border: 1px solid var(--color-border-subtle);
+}
+.guide-index-hero a { color: inherit; text-underline-offset: .2em; }
+
+.guide-index-hero a, .guide-content a {
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+.guide-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font: .97rem/1.48 Inter, sans-serif;
+  text-align: left;
+}
+.guide-content :is(th, td) {
+  padding: .8rem .55rem;
+  border-bottom: 1px solid var(--hairline-color);
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+.guide-content :is(th, td:first-child) { font-weight: 600; }
+.guide-content thead { background: color-mix(in srgb, var(--amber) 12%, transparent); }
+.guide-content pre { max-width: 100%; overflow-x: auto; padding: 1rem; border: 1px solid var(--hairline-color); border-radius: .7rem; }
+.guide-content h2 { scroll-margin-top: 5.5rem; }
+@media (max-width: 500px) {
+  .guide-content table { font-size: .86rem; }
+  .guide-content :is(th, td) { padding: .7rem .3rem; }
+}

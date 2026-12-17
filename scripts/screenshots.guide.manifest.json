@@ -15,10 +15,6 @@
   },
   "shots": [
     {
-      "slug": "chd-01-chords-tab",
-      "source": "media/shots/chd-01-chords-tab.png"
-    },
-    {
       "slug": "chd-02-edit-chord",
       "source": "media/shots/chd-02-edit-chord.png"
     },
@@ -123,40 +119,8 @@
       "source": "media/shots/har-05-added-chord-in-song.png"
     },
     {
-      "slug": "imp-01-paste-lyrics",
-      "source": "media/shots/imp-01-paste-lyrics.png"
-    },
-    {
-      "slug": "imp-02-file-picker",
-      "source": "media/shots/imp-02-file-picker.png"
-    },
-    {
-      "slug": "imp-03-pasted-song",
-      "source": "media/shots/imp-03-pasted-song.png"
-    },
-    {
-      "slug": "key-01-song-settings",
-      "source": "media/shots/key-01-song-settings.png"
-    },
-    {
-      "slug": "key-02-detect-key",
-      "source": "media/shots/key-02-detect-key.png"
-    },
-    {
       "slug": "key-03-transpose-confirm",
       "source": "media/shots/key-03-transpose-confirm.png"
-    },
-    {
-      "slug": "key-04-capo",
-      "source": "media/shots/key-04-capo.png"
-    },
-    {
-      "slug": "key-05-tuning",
-      "source": "media/shots/key-05-tuning.png"
-    },
-    {
-      "slug": "key-06-instrument-ukulele",
-      "source": "media/shots/key-06-instrument-ukulele.png"
     },
     {
       "slug": "lay-01-headphone-warning",
@@ -175,20 +139,12 @@
       "source": "media/shots/lay-04-downmix.png"
     },
     {
-      "slug": "lib-00-first-sidebar",
-      "source": "media/shots/lib-00-first-sidebar.png"
-    },
-    {
       "slug": "lib-01-song-list",
       "source": "media/shots/lib-01-song-list.png"
     },
     {
       "slug": "lib-02-new-song-alert",
       "source": "media/shots/lib-02-new-song-alert.png"
-    },
-    {
-      "slug": "lib-03-sidebar-menu",
-      "source": "media/shots/lib-03-sidebar-menu.png"
     },
     {
       "slug": "lib-04-swipe-actions",
@@ -207,40 +163,8 @@
       "source": "media/shots/lib-07-search.png"
     },
     {
-      "slug": "lib-08-delete-confirm",
-      "source": "media/shots/lib-08-delete-confirm.png"
-    },
-    {
-      "slug": "lyr-01-lyrics-tab",
-      "source": "media/shots/lyr-01-lyrics-tab.png"
-    },
-    {
-      "slug": "lyr-02-keyboard-bar",
-      "source": "media/shots/lyr-02-keyboard-bar.png"
-    },
-    {
-      "slug": "lyr-03-format-menu",
-      "source": "media/shots/lyr-03-format-menu.png"
-    },
-    {
-      "slug": "lyr-04-insert-section",
-      "source": "media/shots/lyr-04-insert-section.png"
-    },
-    {
-      "slug": "lyr-05-section-menu",
-      "source": "media/shots/lyr-05-section-menu.png"
-    },
-    {
       "slug": "lyr-06-rename-section",
       "source": "media/shots/lyr-06-rename-section.png"
-    },
-    {
-      "slug": "lyr-07-editor-menu",
-      "source": "media/shots/lyr-07-editor-menu.png"
-    },
-    {
-      "slug": "lyr-08-notes",
-      "source": "media/shots/lyr-08-notes.png"
     },
     {
       "slug": "met-01-metronome",
@@ -255,18 +179,6 @@
       "source": "media/shots/met-03-sounds.png"
     },
     {
-      "slug": "pay-01-sidebar-banner",
-      "source": "media/shots/pay-01-sidebar-banner.png"
-    },
-    {
-      "slug": "pay-02-upgrade-screen",
-      "source": "media/shots/pay-02-upgrade-screen.png"
-    },
-    {
-      "slug": "pay-03-export-locked",
-      "source": "media/shots/pay-03-export-locked.png"
-    },
-    {
       "slug": "pay-07-settings-free",
       "source": "media/shots/pay-07-settings-free.png"
     },
@@ -279,36 +191,12 @@
       "source": "media/shots/pay-09-trial-countdown-settings.png"
     },
     {
-      "slug": "perf-01-performance",
-      "source": "media/shots/perf-01-performance.png"
-    },
-    {
-      "slug": "perf-03-speed-rail",
-      "source": "media/shots/perf-03-speed-rail.png"
-    },
-    {
-      "slug": "perf-04-next-song",
-      "source": "media/shots/perf-04-next-song.png"
-    },
-    {
-      "slug": "perf-05-header-over-scrolled-lyrics",
-      "source": "media/shots/perf-05-header-over-scrolled-lyrics.png"
-    },
-    {
-      "slug": "qs-01-new-song-lyrics",
-      "source": "media/shots/qs-01-new-song-lyrics.png"
-    },
-    {
       "slug": "qs-02-chord-picker",
       "source": "media/shots/qs-02-chord-picker.png"
     },
     {
       "slug": "qs-03-chord-inserted",
       "source": "media/shots/qs-03-chord-inserted.png"
-    },
-    {
-      "slug": "rec-01-empty",
-      "source": "media/shots/rec-01-empty.png"
     },
     {
       "slug": "rec-02-recording",
@@ -321,10 +209,6 @@
     {
       "slug": "rec-04-take-list",
       "source": "media/shots/rec-04-take-list.png"
-    },
-    {
-      "slug": "rec-05-detail",
-      "source": "media/shots/rec-05-detail.png"
     },
     {
       "slug": "rec-06-speed",
@@ -355,32 +239,12 @@
       "source": "media/shots/rec-12-crop-confirm.png"
     },
     {
-      "slug": "rec-14-more-menu",
-      "source": "media/shots/rec-14-more-menu.png"
-    },
-    {
       "slug": "rec-15-metronome-warning",
       "source": "media/shots/rec-15-metronome-warning.png"
     },
     {
       "slug": "rec-16-swipe-delete",
       "source": "media/shots/rec-16-swipe-delete.png"
-    },
-    {
-      "slug": "set-01-setlist-builder",
-      "source": "media/shots/set-01-setlist-builder.png"
-    },
-    {
-      "slug": "set-02-setlist-menu",
-      "source": "media/shots/set-02-setlist-menu.png"
-    },
-    {
-      "slug": "set-03-save-setlist",
-      "source": "media/shots/set-03-save-setlist.png"
-    },
-    {
-      "slug": "set-04-load-setlist",
-      "source": "media/shots/set-04-load-setlist.png"
     },
     {
       "slug": "stg-01-settings-top",
@@ -425,6 +289,226 @@
     {
       "slug": "tun-04-instruments",
       "source": "media/shots/tun-04-instruments.png"
+    },
+    {
+      "slug": "v26-backup",
+      "source": "media/shots/v26-backup.png"
+    },
+    {
+      "slug": "v26-choose",
+      "source": "media/shots/v26-choose.png"
+    },
+    {
+      "slug": "v26-chords",
+      "source": "media/shots/v26-chords.png"
+    },
+    {
+      "slug": "v26-context",
+      "source": "media/shots/v26-context.png"
+    },
+    {
+      "slug": "v26-copy",
+      "source": "media/shots/v26-copy.png"
+    },
+    {
+      "slug": "v26-countin",
+      "source": "media/shots/v26-countin.png"
+    },
+    {
+      "slug": "v26-credits",
+      "source": "media/shots/v26-credits.png"
+    },
+    {
+      "slug": "v26-degrees",
+      "source": "media/shots/v26-degrees.png"
+    },
+    {
+      "slug": "v26-detail",
+      "source": "media/shots/v26-detail.png"
+    },
+    {
+      "slug": "v26-display",
+      "source": "media/shots/v26-display.png"
+    },
+    {
+      "slug": "v26-drawer",
+      "source": "media/shots/v26-drawer.png"
+    },
+    {
+      "slug": "v26-fades",
+      "source": "media/shots/v26-fades.png",
+      "panel": true
+    },
+    {
+      "slug": "v26-frets",
+      "source": "media/shots/v26-frets.png"
+    },
+    {
+      "slug": "v26-guitar",
+      "source": "media/shots/v26-guitar.png"
+    },
+    {
+      "slug": "v26-history",
+      "source": "media/shots/v26-history.png"
+    },
+    {
+      "slug": "v26-keyboard",
+      "source": "media/shots/v26-keyboard.png"
+    },
+    {
+      "slug": "v26-large",
+      "source": "media/shots/v26-large.png",
+      "panel": true
+    },
+    {
+      "slug": "v26-libmenu",
+      "source": "media/shots/v26-libmenu.png"
+    },
+    {
+      "slug": "v26-lyrics",
+      "source": "media/shots/v26-lyrics.png"
+    },
+    {
+      "slug": "v26-medium",
+      "source": "media/shots/v26-medium.png",
+      "panel": true
+    },
+    {
+      "slug": "v26-memo",
+      "source": "media/shots/v26-memo.png"
+    },
+    {
+      "slug": "v26-more",
+      "source": "media/shots/v26-more.png"
+    },
+    {
+      "slug": "v26-night",
+      "source": "media/shots/v26-night.png"
+    },
+    {
+      "slug": "v26-notes",
+      "source": "media/shots/v26-notes.png"
+    },
+    {
+      "slug": "v26-other",
+      "source": "media/shots/v26-other.png"
+    },
+    {
+      "slug": "v26-perform",
+      "source": "media/shots/v26-perform.png"
+    },
+    {
+      "slug": "v26-placement",
+      "source": "media/shots/v26-placement.png"
+    },
+    {
+      "slug": "v26-playing",
+      "source": "media/shots/v26-playing.png"
+    },
+    {
+      "slug": "v26-punch",
+      "source": "media/shots/v26-punch.png",
+      "panel": true
+    },
+    {
+      "slug": "v26-range",
+      "source": "media/shots/v26-range.png"
+    },
+    {
+      "slug": "v26-reading",
+      "source": "media/shots/v26-reading.png"
+    },
+    {
+      "slug": "v26-record",
+      "source": "media/shots/v26-record.png"
+    },
+    {
+      "slug": "v26-rehearsal",
+      "source": "media/shots/v26-rehearsal.png",
+      "panel": true
+    },
+    {
+      "slug": "v26-retab",
+      "source": "media/shots/v26-retab.png"
+    },
+    {
+      "slug": "v26-review",
+      "source": "media/shots/v26-review.png"
+    },
+    {
+      "slug": "v26-rhyme",
+      "source": "media/shots/v26-rhyme.png"
+    },
+    {
+      "slug": "v26-section",
+      "source": "media/shots/v26-section.png"
+    },
+    {
+      "slug": "v26-setcheck",
+      "source": "media/shots/v26-setcheck.png"
+    },
+    {
+      "slug": "v26-setlist",
+      "source": "media/shots/v26-setlist.png"
+    },
+    {
+      "slug": "v26-small-capture",
+      "source": "media/shots/v26-small-capture.png",
+      "panel": true
+    },
+    {
+      "slug": "v26-small-tools",
+      "source": "media/shots/v26-small-tools.png",
+      "panel": true
+    },
+    {
+      "slug": "v26-solo",
+      "source": "media/shots/v26-solo.png"
+    },
+    {
+      "slug": "v26-songmenu",
+      "source": "media/shots/v26-songmenu.png"
+    },
+    {
+      "slug": "v26-songsettings",
+      "source": "media/shots/v26-songsettings.png"
+    },
+    {
+      "slug": "v26-stageset",
+      "source": "media/shots/v26-stageset.png"
+    },
+    {
+      "slug": "v26-system",
+      "source": "media/shots/v26-system.png"
+    },
+    {
+      "slug": "v26-takes",
+      "source": "media/shots/v26-takes.png"
+    },
+    {
+      "slug": "v26-text",
+      "source": "media/shots/v26-text.png"
+    },
+    {
+      "slug": "v26-tools",
+      "source": "media/shots/v26-tools.png"
+    },
+    {
+      "slug": "v26-trash",
+      "source": "media/shots/v26-trash.png",
+      "panel": true
+    },
+    {
+      "slug": "v26-tuning",
+      "source": "media/shots/v26-tuning.png"
+    },
+    {
+      "slug": "v26-undo",
+      "source": "media/shots/v26-undo.png"
+    },
+    {
+      "slug": "v26-welcome",
+      "source": "media/shots/v26-welcome.png"
     }
   ]
 }

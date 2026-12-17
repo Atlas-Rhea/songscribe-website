@@ -8,7 +8,7 @@ SongScribe is a **native iOS app for iPhone and iPad** for writing songs: lyrics
 
 **Source of truth for app facts:** `../songscribe-offline-muse/docs/website-guide/facts.md`. Check every product claim against it before writing copy. Its "Must not say" list applies to the whole site (no drum machine, no "six instruments", no "25+ tunings", no subscription or discount, setlists and Performance mode are free).
 
-**Free vs Lifetime ($19.95 once):** Export, overdub layers, lossless recording and footswitch control are Lifetime. Mark them with `<span class="lifetime-tag">Lifetime</span>` (style in `main.css`). Never label setlists, Performance mode or the speed rail as paid.
+**Free vs Lifetime ($19.95 once):** Export, overdub layers, lossless recording and footswitch control are Lifetime. Mark them with `<span class="lifetime-tag">Lifetime</span>` (style in `main.css`). Never label setlists, Performance mode or the speed rail as paid. Check `../songscribe-offline-muse/docs/website-guide/content/18-free-trial-lifetime.md` for mixed features such as scales, imports, arrangement, rehearsal and stage timing. Audio import, tab editing and song backups are free.
 
 ### Brand Voice
 
@@ -56,6 +56,8 @@ Visual direction: `docs/website-2.0-redesign-reference.md`. Light/dark theme via
 Content lives in the app repo, not here: `../songscribe-offline-muse/docs/website-guide/` (`content/*.md`, `media/manifest.json`, `README.md` = the brief). This repo turns it into HTML and commits the output.
 
 **When the app or the guide content changes:**
+
+Keep the [website checklist](../songscribe-offline-muse/docs/session-handoff.md#website-refresh-checklist) current. The 2.6 media inventory is in the app repository under `docs/website-guide/refresh-2.6.md`. Use the original shared media for generation. Images marked `panel` are standalone interface previews and do not use a phone bezel.
 
 ```bash
 npm run build:guide:all        # shots manifest -> webps -> clips -> guide HTML

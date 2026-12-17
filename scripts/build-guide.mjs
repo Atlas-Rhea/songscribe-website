@@ -19,9 +19,9 @@ const guideSrc = process.env.GUIDE_SRC
 export const GROUPS = [
   { name: 'Start here', slugs: ['quick-start'] },
   { name: 'Songs', slugs: ['songs-and-folders', 'import-songs'] },
-  { name: 'Writing', slugs: ['lyrics-and-sections', 'add-chords', 'chord-shapes', 'key-capo-tuning'] },
+  { name: 'Writing', slugs: ['lyrics-and-sections', 'add-chords', 'chord-shapes', 'key-capo-tuning', 'tablature'] },
   { name: 'Recording', slugs: ['record-a-take', 'listen-back', 'trim-and-crop', 'layers'] },
-  { name: 'Tools', slugs: ['metronome', 'harmony', 'tuner'] },
+  { name: 'Tools', slugs: ['metronome', 'harmony', 'scales', 'tuner'] },
   { name: 'Playing live', slugs: ['setlists-and-performance'] },
   { name: 'Sharing and setup', slugs: ['export', 'themes-and-settings', 'free-trial-lifetime', 'sync-and-faq'] },
 ];
@@ -88,6 +88,14 @@ export function transformCallouts(src) {
 }
 
 function shotFigure(asset, twin, lazy) {
+  // Widget previews and isolated controls have their own aspect ratios.
+  if (asset.panel) {
+    const [width, height] = asset.pixels;
+    const base = '/assets/images/shots/guide/' + asset.id;
+    return '<figure class="guide-shot"><img class="guide-panel" src="' + base + '-md.webp" ' +
+      'width="' + width + '" height="' + height + '" alt="' + escapeHtml(asset.alt) + '"' +
+      (lazy ? ' loading="lazy"' : '') + '><figcaption>' + escapeHtml(asset.caption) + '</figcaption></figure>';
+  }
   const img = (a, cls) => {
     const base = `/assets/images/shots/guide/${a.id}`;
     return (
@@ -238,7 +246,7 @@ export function renderPage(page, prev, next, bySlug, media, tpl) {
       : '',
   });
   const extra = slug === 'quick-start' ? `<script type="application/ld+json">${JSON.stringify(howToJsonLd(page))}</script>` : '';
-  return html.replace('<!-- JSON-LD-EXTRA -->', extra);
+  return html.replace('<!-- JSON-LD-EXTRA -->', extra).replace(/^[ \t]+$/gm, '');
 }
 
 export function renderIndex(bySlug, tpl) {
@@ -276,8 +284,10 @@ function main() {
       const page = parseFrontmatter(readFileSync(resolve(contentDir, f), 'utf8'));
       if (!page.data.slug || typeof page.data.order !== 'number') throw new Error(`${f}: needs slug and order`);
       return page;
-    })
-    .sort((a, b) => a.data.order - b.data.order);
+    });
+  // Keep Previous/Next in the same order as the guide index and sidebar.
+  const order = GROUPS.flatMap((group) => group.slugs);
+  pages.sort((a, b) => order.indexOf(a.data.slug) - order.indexOf(b.data.slug));
   const bySlug = new Map(pages.map((p) => [p.data.slug, p]));
 
   for (const p of pages) {

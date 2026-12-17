@@ -35,6 +35,7 @@ const media = new Map([
   ['s1d', { id: 's1d', kind: 'shot', alt: 'One dark' }],
   ['s2', { id: 's2', kind: 'shot', alt: 'Two' }],
   ['c1', { id: 'c1', kind: 'clip', alt: 'Clip' }],
+  ['widget', { id: 'widget', kind: 'shot', panel: true, pixels: [512, 248], alt: 'Record & Write', caption: 'Shortcuts' }],
   ['bad', { id: 'bad', kind: 'shot', do_not_publish: true }],
 ]);
 const out = substituteMarkers('{{shot: s1}}\n{{shot: s2}}\n{{clip: c1}}', 'p', media);
@@ -42,6 +43,10 @@ const out = substituteMarkers('{{shot: s1}}\n{{shot: s2}}\n{{clip: c1}}', 'p', m
 assert.equal((out.match(/loading="lazy"/g) || []).length, 1);
 assert.match(out, /guide-shot__dark/);
 assert.match(out, /guide-clip__toggle/);
+const panel = substituteMarkers('{{shot: widget}}', 'p', media);
+assert.match(panel, /class="guide-panel"/);
+assert.match(panel, /width="512" height="248" alt="Record &amp; Write"/);
+assert.doesNotMatch(panel, /bezel/);
 // #then unknown, unpublishable and wrong-kind ids fail loudly
 assert.throws(() => substituteMarkers('{{shot: nope}}', 'p', media), /unknown media id/);
 assert.throws(() => substituteMarkers('{{shot: bad}}', 'p', media), /do_not_publish/);

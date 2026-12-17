@@ -1610,3 +1610,9 @@ main#main-content > .section:nth-of-type(11) { z-index:  2; }
     translate: 0 -2px;
   }
 }
+
+.hero-platform a, .features-all__header a {
+  color: inherit;
+  text-underline-offset: .2em;
+  text-decoration: underline;
+}
