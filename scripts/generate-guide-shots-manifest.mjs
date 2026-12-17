@@ -31,10 +31,15 @@ const homepage = JSON.parse(
   readFileSync(resolve(__dirname, 'screenshots.manifest.json'), 'utf8')
 );
 
+// A retired guide shot may still be part of the homepage Tools section.
+const homepageHTML = readFileSync(resolve(__dirname, '../index.html'), 'utf8');
+const homepageShots = new Set(
+  Array.from(homepageHTML.matchAll(/\/assets\/images\/shots\/guide\/([\w-]+)-(?:sm|md|lg)\.webp/g), match => match[1])
+);
 const darkTwins = new Set(docs.assets.map((a) => a.dark_twin).filter(Boolean));
 const shots = docs.assets
   .filter((a) => a.kind === 'shot' && !a.do_not_publish)
-  .filter((a) => a.unused !== true || darkTwins.has(a.id))
+  .filter((a) => a.unused !== true || darkTwins.has(a.id) || homepageShots.has(a.id))
   .map((a) => ({ slug: a.id, source: a.file, ...(a.panel ? { panel: true } : {}) }));
 
 const out = {

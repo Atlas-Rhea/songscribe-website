@@ -921,6 +921,19 @@ button.phone-frame:focus-visible {
 
 /* Keep device captures at their native aspect ratios. */
 .guide-shot:has(.guide-device--tablet) { width: min(100%, 680px); }
+/* Keep related tablet readings together, with each caption under its screen. */
+.guide-shot-row:has(.guide-device--tablet) {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 1.5rem 1rem;
+}
+@media (max-width: 680px) {
+  .guide-shot-row:has(.guide-device--tablet) {
+    grid-auto-flow: row;
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 .guide-shot:has(.guide-device--sheet) { width: min(100%, 430px); }
 .guide-device--icon { width: 94px; margin-inline: auto; }
 .guide-device--widget { max-width: 242px; margin-inline: auto; }

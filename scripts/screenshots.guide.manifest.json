@@ -275,10 +275,6 @@
       "source": "media/shots/thm-05-large-text.png"
     },
     {
-      "slug": "tun-02-tuner-flat",
-      "source": "media/shots/tun-02-tuner-flat.png"
-    },
-    {
       "slug": "tun-03-tuner-in-tune",
       "source": "media/shots/tun-03-tuner-in-tune.png"
     },
@@ -355,6 +351,26 @@
     {
       "slug": "v26-device-permission",
       "source": "media/shots/v26-device-permission.png",
+      "panel": true
+    },
+    {
+      "slug": "v26-device-pitch-a4",
+      "source": "media/shots/v26-device-pitch-a4.png",
+      "panel": true
+    },
+    {
+      "slug": "v26-device-pitch-e4",
+      "source": "media/shots/v26-device-pitch-e4.png",
+      "panel": true
+    },
+    {
+      "slug": "v26-device-pitch-flat",
+      "source": "media/shots/v26-device-pitch-flat.png",
+      "panel": true
+    },
+    {
+      "slug": "v26-device-pitch-sharp",
+      "source": "media/shots/v26-device-pitch-sharp.png",
       "panel": true
     },
     {
