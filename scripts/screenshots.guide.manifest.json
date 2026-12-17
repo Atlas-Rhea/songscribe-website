@@ -339,6 +339,11 @@
       "panel": true
     },
     {
+      "slug": "v26-device-lock",
+      "source": "media/shots/v26-device-lock.png",
+      "panel": true
+    },
+    {
       "slug": "v26-device-medium",
       "source": "media/shots/v26-device-medium.png",
       "panel": true
