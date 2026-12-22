@@ -1,30 +1,24 @@
-let overlay, image, closeButton, opener;
+let dialog, image, opener;
 
-// Built on first open: main.css loads async, so an overlay created at page
-// load would flash visible until its styles arrive.
-function ensureOverlay() {
-  if (overlay) return;
-  overlay = document.createElement('div');
-  overlay.className = 'lightbox-overlay';
-  overlay.setAttribute('role', 'dialog');
-  overlay.setAttribute('aria-modal', 'true');
-  overlay.setAttribute('aria-label', 'Enlarged screenshot');
-  closeButton = document.createElement('button');
-  closeButton.className = 'lightbox-close';
-  closeButton.type = 'button';
-  closeButton.setAttribute('aria-label', 'Close');
-  image = document.createElement('img');
-  image.className = 'lightbox-image';
-  image.alt = '';
-  overlay.append(closeButton, image);
-  document.body.append(overlay);
-
-  overlay.addEventListener('click', (e) => {
-    if (e.target === overlay || e.target === closeButton) close();
+// Built on first open: main.css loads async, so markup created at page load
+// could show unstyled until its styles arrive.
+function ensureDialog() {
+  if (dialog) return;
+  dialog = document.createElement('dialog');
+  dialog.className = 'lightbox';
+  dialog.setAttribute('aria-label', 'Enlarged screenshot');
+  dialog.innerHTML =
+    '<button type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><img alt="">';
+  image = dialog.querySelector('img');
+  dialog.addEventListener('click', (e) => {
+    dialog.close();
+    // Safari shows the keyboard ring when focus returns, even after a tap, and only a
+    // fresh focus can hide it. A keyboard click has detail 0 and keeps its ring.
+    if (!e.detail) return;
+    opener.blur();
+    opener.focus({ preventScroll: true, focusVisible: false });
   });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && overlay.classList.contains('active')) close();
-  });
+  document.body.append(dialog);
 }
 
 function visibleScreen(frame) {
@@ -42,21 +36,11 @@ function largestSource(img) {
 function open(frame) {
   const screen = visibleScreen(frame);
   if (!screen) return;
-  ensureOverlay();
+  ensureDialog();
   opener = frame;
   image.src = largestSource(screen);
   image.alt = screen.alt;
-  // Next frame so the opacity/scale transition runs from the hidden state.
-  requestAnimationFrame(() => overlay.classList.add('active'));
-  document.body.style.overflow = 'hidden';
-  closeButton.focus();
-}
-
-function close() {
-  overlay.classList.remove('active');
-  document.body.style.overflow = '';
-  opener?.focus();
-  opener = null;
+  dialog.showModal();
 }
 
 // The pinned Tools moment stacks every step's phone in one spot and shows one;

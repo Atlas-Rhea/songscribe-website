@@ -91,6 +91,16 @@
   --z-cookie: 1100;
 }
 
+/* Deep teal links sink into dark paper */
+:root[data-theme="dark"] {
+  --color-secondary-strong: var(--color-teal-light);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --color-secondary-strong: var(--color-teal-light);
+  }
+}
+
 /* =============================================================================
    Reset & Base Styles
    ============================================================================= */
@@ -104,10 +114,13 @@
 html {
   line-height: 1.15;
   -webkit-text-size-adjust: 100%;
-  scroll-behavior: smooth;
   overflow-x: clip;
   /* iOS Safari safe area support */
   padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
 }
 
 body {
@@ -163,7 +176,11 @@ a {
 }
 
 a:hover {
-  color: var(--color-primary);
+  color: var(--amber-text);
+}
+
+a[href^="mailto:"] {
+  overflow-wrap: anywhere;
 }
 
 /* =============================================================================
@@ -319,6 +336,12 @@ a:hover {
   transform: rotate(-45deg) translate(5px, -5px);
 }
 
+/* Below desktop the logo and gaps give way first, so the button never runs off a tablet */
+@media (max-width: 1000px) {
+  .logo img { height: 40px; }
+  .nav-links { gap: var(--space-lg); }
+}
+
 /* Mobile Navigation */
 @media (max-width: 768px) {
   .nav-links {
@@ -375,11 +398,14 @@ a:hover {
   text-decoration: none;
   border: 2px solid transparent;
   white-space: nowrap;
+  max-width: 100%;
 }
 
-.btn-primary {
+/* Ink in both themes: the theme's text colour turns cream in dark mode, which washes out on amber */
+.btn-primary,
+.btn-primary:hover {
   background-color: var(--color-primary);
-  color: var(--color-text-primary);
+  color: var(--ink);
   border-color: var(--color-primary);
 }
 
@@ -428,91 +454,67 @@ a:hover {
    Screenshot Lightbox
    ============================================================================= */
 
-.lightbox-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0);
-  backdrop-filter: blur(0px);
-  z-index: 9999;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.lightbox {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
   cursor: zoom-out;
-  opacity: 0;
-  pointer-events: none;
-  transition: background 0.4s ease, backdrop-filter 0.4s ease, opacity 0.3s ease;
 }
 
-.lightbox-overlay.active {
-  background: rgba(0, 0, 0, 0.15);
-  backdrop-filter: blur(40px);
-  -webkit-backdrop-filter: blur(40px);
-  opacity: 1;
-  pointer-events: auto;
+.lightbox[open] {
+  display: grid;
+  place-items: center;
 }
 
-.lightbox-image {
-  max-width: 90vw;
-  max-height: 90vh;
+.lightbox::backdrop {
+  background: rgb(12 6 4 / 0.72);
+}
+
+html:has(.lightbox[open]) {
+  overflow: hidden;
+}
+
+.lightbox img {
+  max-width: 92vw;
+  max-height: 92dvh;
   object-fit: contain;
-  transform: scale(0.8);
-  opacity: 0;
-  transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
 }
 
-.lightbox-overlay.active .lightbox-image {
-  transform: scale(1) rotate(0deg);
-  opacity: 1;
-}
-
-.lightbox-close {
+.lightbox button {
   position: absolute;
-  top: 20px;
-  right: 20px;
+  top: max(1rem, env(safe-area-inset-top));
+  right: max(1rem, env(safe-area-inset-right));
   width: 48px;
   height: 48px;
-  background: rgba(255, 255, 255, 0.1);
-  border: none;
+  display: grid;
+  place-items: center;
+  border: 0;
   border-radius: 50%;
+  background: var(--cream-warm);
+  color: var(--ink);
   cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background 0.2s ease, transform 0.2s ease;
 }
 
-.lightbox-close:hover {
-  background: rgba(255, 255, 255, 0.2);
-  transform: scale(1.1);
+.lightbox svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
 }
 
-.lightbox-close::before,
-.lightbox-close::after {
-  content: '';
-  position: absolute;
-  width: 24px;
-  height: 2px;
-  background: white;
-  border-radius: 1px;
-}
-
-.lightbox-close::before {
-  transform: rotate(45deg);
-}
-
-.lightbox-close::after {
-  transform: rotate(-45deg);
-}
-
-/* Reduced motion for lightbox */
-@media (prefers-reduced-motion: reduce) {
-  .lightbox-overlay,
-  .lightbox-image {
-    transition: opacity 0.2s ease;
+@media (prefers-reduced-motion: no-preference) {
+  .lightbox[open] img {
+    animation: lightbox-in 220ms cubic-bezier(.16, 1, .3, 1);
   }
-
-  .lightbox-image {
-    transform: scale(1);
+  @keyframes lightbox-in {
+    from { opacity: 0; transform: scale(0.94); }
   }
 }
 
@@ -520,8 +522,8 @@ a:hover {
    Cookie Consent Banner
    ============================================================================= */
 
-/* A small floating card on every screen size; on phones it sits just
-   above the home indicator so Safari's floating address bar doesn't
+/* One question and two equal buttons in a small floating card. On phones it
+   sits just above the home indicator so Safari's floating address bar doesn't
    stack on top of a full-width sheet. */
 .cookie-consent {
   position: fixed;
@@ -531,7 +533,7 @@ a:hover {
   background-color: var(--paper-bg);
   border: 1px solid var(--hairline-color);
   border-radius: var(--radius-lg);
-  padding: var(--space-sm) var(--space-md);
+  padding: 0.625rem 0.625rem 0.625rem 1rem;
   box-shadow: var(--shadow-lg);
   z-index: var(--z-cookie);
   transform: translateY(calc(100% + var(--space-xxl)));
@@ -542,69 +544,50 @@ a:hover {
   transform: translateY(0);
 }
 
-.cookie-consent-content {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-sm);
-}
-
 @media (min-width: 768px) {
   .cookie-consent {
     left: auto;
     right: max(var(--space-lg), env(safe-area-inset-right));
     bottom: max(var(--space-lg), env(safe-area-inset-bottom));
-    width: calc(100% - 2 * var(--space-lg));
-    max-width: 22rem;
-    padding: var(--space-md);
+    max-width: 27rem;
   }
 }
 
+.cookie-consent-content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm) 0.75rem;
+}
+
 .cookie-consent-content p {
+  flex: 1 1 9rem;
   margin: 0;
   font-size: var(--text-sm);
+  line-height: 1.35;
   color: var(--color-text-primary);
 }
 
 .cookie-consent-buttons {
+  flex: 0 1 auto;
   display: flex;
   gap: var(--space-sm);
 }
 
 .cookie-button {
-  flex: 1;
-  min-height: 40px;
-  padding: var(--space-xs) var(--space-md);
-  font-size: var(--text-sm);
-  font-weight: 600;
-  font-family: var(--font-family);
-  border: 2px solid var(--hairline-color);
+  min-height: 44px;
+  padding: 0 0.875rem;
+  font: 600 var(--text-sm) var(--font-family);
+  border: 1.5px solid currentColor;
   border-radius: var(--radius-md);
-  cursor: pointer;
-  transition: all var(--transition-fast);
-  white-space: nowrap;
-}
-
-.cookie-accept {
-  background-color: var(--color-primary);
-  /* Ink in both themes: the theme's text colour turns cream in dark mode, which washes out on amber */
-  color: var(--ink);
-  border-color: var(--color-primary);
-}
-
-.cookie-accept:hover {
-  background-color: var(--color-primary-hover);
-  transform: translateY(-1px);
-  box-shadow: var(--shadow-orange);
-}
-
-.cookie-decline {
-  background-color: transparent;
+  background: transparent;
   color: var(--color-text-primary);
+  cursor: pointer;
 }
 
-.cookie-decline:hover {
-  background-color: var(--hairline-color);
-  border-color: var(--color-text-secondary);
+.cookie-button:hover {
+  background: var(--color-text-primary);
+  color: var(--paper-bg);
 }
 
 /* Marks features that require the Lifetime unlock */

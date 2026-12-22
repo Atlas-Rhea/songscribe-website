@@ -17,7 +17,7 @@
     <meta property="og:url" content="https://songscribe.io/">
     <meta property="og:title" content="SongScribe | Songwriting, Chord Charts & Setlists for Musicians">
     <meta property="og:description" content="Write lyrics, chords and guitar tabs, import voice memos and build setlists on iPhone and iPad. Practise scales and perform offline with SongScribe 2.6.">
-    <meta property="og:image" content="https://songscribe.io/assets/images/og-image.png">
+    <meta property="og:image" content="https://songscribe.io/assets/images/og-songbook.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
 
@@ -26,7 +26,7 @@
     <meta name="twitter:url" content="https://songscribe.io/">
     <meta name="twitter:title" content="SongScribe | Songwriting, Chord Charts & Setlists for Musicians">
     <meta name="twitter:description" content="Write lyrics, chords and guitar tabs, import voice memos and build setlists on iPhone and iPad. Practise scales and perform offline with SongScribe 2.6.">
-    <meta name="twitter:image" content="https://songscribe.io/assets/images/og-image.png">
+    <meta name="twitter:image" content="https://songscribe.io/assets/images/og-songbook.jpg">
 
     <!-- PWA Manifest -->
     <link rel="manifest" href="/manifest.json">
@@ -75,7 +75,7 @@
           imagesrcset="/assets/images/shots/guide/v26-chords-sm.webp 480w,
                        /assets/images/shots/guide/v26-chords-md.webp 720w,
                        /assets/images/shots/guide/v26-chords-lg.webp 1080w"
-          imagesizes="(max-width: 768px) 70vw, 420px"
+          imagesizes="(max-width: 900px) min(320px, 70vw), 420px"
           fetchpriority="high">
     <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
     <link rel="modulepreload" href="/assets/moments/moments.js">
@@ -126,7 +126,7 @@
     <!-- Cookie Consent Banner -->
     <div id="cookie-consent" class="cookie-consent" style="display: none;">
         <div class="cookie-consent-content">
-            <p>We use analytics cookies to see how the site is used. They only load if you accept.</p>
+            <p>Can we use analytics cookies to see how the site is used?</p>
             <div class="cookie-consent-buttons">
                 <button id="cookie-accept" class="cookie-button cookie-accept">Accept</button>
                 <button id="cookie-decline" class="cookie-button cookie-decline">Decline</button>
@@ -140,29 +140,31 @@
         <a class="nav-logo" href="/" aria-label="SongScribe home">
           <img src="/assets/images/SongScribe-header-logo.webp" alt="SongScribe" width="180" height="43" fetchpriority="high">
         </a>
-        <ul class="nav-links" id="nav-links">
-          <li><a href="#features-all">Features</a></li>
-          <li><a href="#pricing">Pricing</a></li>
-          <li><a href="/guide/">Guide</a></li>
-          <li><a href="/about.html">About</a></li>
-        </ul>
-        <div class="nav-actions">
-          <button type="button" class="theme-toggle" id="themeToggle"
-                  aria-label="Toggle dark mode"
-                  aria-pressed="false">
-            <span class="theme-toggle__icon" aria-hidden="true">🌙</span>
-          </button>
-          <button type="button" class="nav-menu-toggle" id="mobile-menu-toggle"
-                  aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="nav-menu-toggle__open" d="M4 7h16M4 12h16M4 17h16"/><path class="nav-menu-toggle__close" d="M6 6l12 12M18 6L6 18"/></svg>
-          </button>
-          <a class="btn btn-primary" href="#pricing">Get SongScribe</a>
+        <button type="button" class="nav-menu-toggle" id="mobile-menu-toggle"
+                aria-label="Menu" aria-expanded="false" aria-controls="nav-menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="nav-menu-toggle__open" d="M4 7h16M4 12h16M4 17h16"/><path class="nav-menu-toggle__close" d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+        <div class="nav-menu" id="nav-menu">
+          <ul class="nav-links">
+            <li><a href="/features/">Features</a></li>
+            <li><a href="#pricing">Pricing</a></li>
+            <li><a href="/guide/">Guide</a></li>
+            <li><a href="/about.html">About</a></li>
+          </ul>
+          <div class="nav-actions">
+            <button type="button" class="theme-toggle" id="themeToggle"
+                    aria-label="Toggle dark mode"
+                    aria-pressed="false">
+              <span class="theme-toggle__icon" aria-hidden="true">🌙</span>
+            </button>
+            <a class="btn btn-primary" href="https://apps.apple.com/app/id6756506993">Download free</a>
+          </div>
         </div>
       </nav>
     </section>
 
 
-    <main id="main-content">
+    <main id="main-content" tabindex="-1">
         <!-- Section 3: Hero (light tier, baked orange plate + teal BL overlay) -->
         <section class="hero section section--light" data-section="hero" data-enter>
           <div class="wash-group" aria-hidden="true">
@@ -177,13 +179,13 @@
             <div class="hero-copy">
               <h1 class="section-headline hero-headline">The songbook for&nbsp;songwriters.</h1>
               <p class="section-subtitle hero-subtitle">
-                Turn a voice memo into a song. Add lyrics, chords and tabs, then take your set on stage. Keep playing offline.
+                Lyrics, chords and rough recordings stay together in one song, on your iPhone or iPad. No signal needed.
               </p>
               <div class="hero-cta">
-                <a class="btn btn-primary btn-large" href="#pricing">Get SongScribe →</a>
-                <a class="btn btn-secondary btn-large" href="#features-all">See features →</a>
+                <a class="btn btn-primary btn-large" href="https://apps.apple.com/app/id6756506993">Download free</a>
+                <a class="btn btn-secondary btn-large" href="/features/">See features →</a>
               </div>
-              <p class="hero-platform">For iPhone and iPad. <a href="/changelog#v2-6">What’s new in 2.6</a></p>
+              <p class="hero-platform">Free for 10&nbsp;songs. $19.95 once for everything, no subscription. iOS&nbsp;26 or later.</p>
             </div>
             <figure class="phone-frame hero-phone-frame">
               <img class="phone-frame__screen"
@@ -191,7 +193,7 @@
                    srcset="/assets/images/shots/guide/v26-chords-sm.webp 480w,
                            /assets/images/shots/guide/v26-chords-md.webp 720w,
                            /assets/images/shots/guide/v26-chords-lg.webp 1080w"
-                   sizes="(max-width: 768px) 70vw, 420px"
+                   sizes="(max-width: 900px) min(320px, 70vw), 420px"
                    width="720" height="1565"
                    fetchpriority="high"
                    alt="Lantern Steps with chord changes above the words and a lead guitar tab">
@@ -261,7 +263,7 @@
                            /assets/images/shots/03-chord-picker-lg.webp 1080w"
                    sizes="(max-width: 768px) 42vw, 340px"
                    width="720" height="1565"
-                   alt="Chord picker showing the third of six guitar voicings for Em"
+                   alt="Chord picker showing the second of six guitar shapes for C"
                    loading="lazy">
                 <img class="phone-frame__bezel" src="/assets/images/decor/iphone-17-pro-bezel.svg" width="720" height="1565" alt="">
               </figure>
@@ -317,7 +319,7 @@
             <div class="feature-copy">
               <h2 class="section-headline feature-headline">Built for the stage.</h2>
               <p class="section-subtitle feature-subtitle">
-                Read lyrics and chords at your pace with auto-scroll. Record the pauses in your performance or use a footswitch.<span class="lifetime-tag">Lifetime</span>
+                Press play and the words scroll at your pace, so both hands stay on the guitar. A footswitch and saved timing are <span class="lifetime-tag">Lifetime</span>.
               </p>
             </div>
             <figure class="feature-phone phone-frame guide-clip">
@@ -342,7 +344,7 @@
             <div class="feature-copy">
               <h2 class="section-headline feature-headline">A studio in your pocket.</h2>
               <p class="section-subtitle feature-subtitle">
-                Start with a voice memo or record a fresh take. Compare two performances, then add a harmony or punch in a better ending.<span class="lifetime-tag">Lifetime</span>
+                Start with a voice memo or record a fresh take, then compare two performances. Layers and punch-ins are <span class="lifetime-tag">Lifetime</span>.
               </p>
             </div>
             <figure class="feature-phone phone-frame guide-clip">
@@ -624,21 +626,32 @@
           </div>
         </section>
 
-        <!-- Section 12: Pricing (DARK TIER) -->
-        <section id="pricing" class="pricing section section--dark" data-section="pricing">
+        <!-- Pricing (dark tier). Facts: website-guide/facts.md, "Free, trial, Lifetime" -->
+        <section id="pricing" class="pricing section section--dark" data-section="pricing" aria-labelledby="pricing-h">
           <div class="wash wash--teal wash--pricing-tl" aria-hidden="true" style="width:800px; height:800px; top:-220px; left:-220px;"></div>
           <div class="section-inner">
-            <h2 class="section-headline">One price. Everything. Forever.</h2>
-            <p class="pricing-price">
-              <span class="pricing-currency">$</span>19.95
-            </p>
-            <span class="pricing-unit">Lifetime upgrade · US price</span>
-            <ul class="pricing-points">
-              <li>One-time purchase. No subscription.</li>
-              <li>Every feature, unlocked for good</li>
-              <li>Free for 10 songs with 5 recordings each</li>
-              <li>Try every feature free for 7 days</li>
-            </ul>
+            <h2 id="pricing-h" class="section-headline">Start with ten songs.</h2>
+            <div class="pricing-plan">
+              <h3>To start</h3>
+              <p class="pricing-price">Free</p>
+              <ul>
+                <li>10 songs with 5 recordings each</li>
+                <li>Chords, tablature, tuner, metronome and harmony</li>
+                <li>Setlists and Performance mode</li>
+                <li>Works offline, with no account</li>
+              </ul>
+            </div>
+            <div class="pricing-plan">
+              <h3>Lifetime</h3>
+              <p class="pricing-price">$19.95 <span class="pricing-unit">once, US price</span></p>
+              <ul>
+                <li>Unlimited songs and recordings</li>
+                <li>PDF and ChordPro export</li>
+                <li>Layers, punch-ins and lossless recording</li>
+                <li>Footswitch and saved scroll timing</li>
+              </ul>
+            </div>
+            <p class="pricing-trial">Want to try all of it first? Start a 7-day trial in the app. You don’t enter payment details, and when it ends you keep every song and recording you made.</p>
             <a class="app-store-badge" href="https://apps.apple.com/app/id6756506993"><img src="/assets/images/app-store-badge.svg" width="162" height="54" alt="Download on the App Store"></a>
           </div>
         </section>
@@ -703,7 +716,7 @@
                     setTimeout(function () { banner.classList.add('show'); }, 10);
                 }
                 // The banner's styles live in main.css, which loads deferred; wait for it.
-                var deferredCss = document.querySelector('link[href$="main.css"][media="print"]');
+                var deferredCss = document.querySelector('link[href*="main.css"][media="print"]');
                 if (deferredCss) {
                     deferredCss.addEventListener('load', revealBanner);
                     deferredCss.addEventListener('error', revealBanner);

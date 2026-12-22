@@ -13,14 +13,14 @@
     <meta property="og:url" content="https://songscribe.io/about">
     <meta property="og:title" content="About - SongScribe">
     <meta property="og:description" content="The story behind SongScribe, built by a songwriter who needed better tools for writing and performing music.">
-    <meta property="og:image" content="https://songscribe.io/assets/images/og-image.png">
+    <meta property="og:image" content="https://songscribe.io/assets/images/og-songbook.jpg">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://songscribe.io/about">
     <meta name="twitter:title" content="About - SongScribe">
     <meta name="twitter:description" content="The story behind SongScribe, built by a songwriter who needed better tools for writing and performing music.">
-    <meta name="twitter:image" content="https://songscribe.io/assets/images/og-image.png">
+    <meta name="twitter:image" content="https://songscribe.io/assets/images/og-songbook.jpg">
 
     <!-- iOS Smart App Banner -->
     <meta name="apple-itunes-app" content="app-id=6756506993">
@@ -145,7 +145,7 @@
         }
 
         .about-footer a {
-            color: var(--color-primary);
+            color: var(--amber-text);
             text-decoration: none;
             font-weight: 600;
         }
@@ -157,10 +157,12 @@
 </head>
 
 <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
     <!-- Cookie Consent Banner -->
     <div id="cookie-consent" class="cookie-consent" style="display: none;">
         <div class="cookie-consent-content">
-            <p>We use analytics cookies to see how the site is used. They only load if you accept.</p>
+            <p>Can we use analytics cookies to see how the site is used?</p>
             <div class="cookie-consent-buttons">
                 <button id="cookie-accept" class="cookie-button cookie-accept">Accept</button>
                 <button id="cookie-decline" class="cookie-button cookie-decline">Decline</button>
@@ -174,28 +176,30 @@
         <a class="nav-logo" href="/" aria-label="SongScribe home">
           <img src="/assets/images/SongScribe-header-logo.webp" alt="SongScribe" width="180" height="43" fetchpriority="high">
         </a>
-        <ul class="nav-links" id="nav-links">
-          <li><a href="/#features-all">Features</a></li>
-          <li><a href="/#pricing">Pricing</a></li>
-          <li><a href="/guide/">Guide</a></li>
-          <li><a href="/about.html" aria-current="page">About</a></li>
-        </ul>
-        <div class="nav-actions">
-          <button type="button" class="theme-toggle" id="themeToggle"
-                  aria-label="Toggle dark mode"
-                  aria-pressed="false">
-            <span class="theme-toggle__icon" aria-hidden="true">🌙</span>
-          </button>
-          <button type="button" class="nav-menu-toggle" id="mobile-menu-toggle"
-                  aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path class="nav-menu-toggle__open" d="M4 7h16M4 12h16M4 17h16"/><path class="nav-menu-toggle__close" d="M6 6l12 12M18 6L6 18"/></svg>
-          </button>
-          <a class="btn btn-primary" href="/#pricing">Get SongScribe</a>
+        <button type="button" class="nav-menu-toggle" id="mobile-menu-toggle"
+                aria-label="Menu" aria-expanded="false" aria-controls="nav-menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="nav-menu-toggle__open" d="M4 7h16M4 12h16M4 17h16"/><path class="nav-menu-toggle__close" d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+        <div class="nav-menu" id="nav-menu">
+          <ul class="nav-links">
+            <li><a href="/features/">Features</a></li>
+            <li><a href="/#pricing">Pricing</a></li>
+            <li><a href="/guide/">Guide</a></li>
+            <li><a href="/about.html" aria-current="page">About</a></li>
+          </ul>
+          <div class="nav-actions">
+            <button type="button" class="theme-toggle" id="themeToggle"
+                    aria-label="Toggle dark mode"
+                    aria-pressed="false">
+              <span class="theme-toggle__icon" aria-hidden="true">🌙</span>
+            </button>
+            <a class="btn btn-primary" href="https://apps.apple.com/app/id6756506993">Download free</a>
+          </div>
         </div>
       </nav>
     </section>
 
-    <main>
+    <main id="main-content" tabindex="-1">
         <div class="about-container">
             <div class="about-header">
                 <h1>The person behind the app</h1>

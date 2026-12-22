@@ -37,11 +37,13 @@ npm run preview
 index.html, about.html        v2 shell (decor.css + site.css + main.css, self-hosted fonts, theme toggle)
 features/index.html,          older shell (header.header, Google Fonts) - edit in place, don't re-shell
   changelog.html, privacy.html, terms.html
+404.html                      not-found page; Cloudflare serves it for any address that does not exist
 guide/                        GENERATED user guide - do not hand-edit (see below)
 src/main.js                   theme toggle, mobile nav, accordion, lightbox init
 src/lightbox.js               shared screenshot lightbox for any .phone-frame
 src/guide.js                  guide clips (play in view, pause out of view) + sidenav collapse
 public/assets/css/            decor.css (tokens/theme) -> site.css (v2 layout) -> main.css (v1 + shared bits); guide.css (guide only)
+                              the build inlines decor + site and adds ?v=HASH to the rest, so never version links by hand
 public/assets/images/shots/   homepage webps; shots/guide/ = guide webps (generated)
 public/assets/video/guide/    guide clips + posters (copied)
 scripts/                      build-guide, image pipeline, wash generator

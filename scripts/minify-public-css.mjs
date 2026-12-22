@@ -7,6 +7,10 @@
 // main.css (legacy v1 rules for nav/cookie-consent/btn/etc.) stays as a
 // deferred external stylesheet — it's loaded via media="print" onload swap
 // in the HTML itself, so it doesn't gate the critical render path.
+//
+// Stylesheets that stay external get ?v=<hash of their content>: browsers keep
+// them for four hours, and an old one under new HTML breaks the page.
+import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import postcss from 'postcss';
@@ -47,16 +51,18 @@ function walkHtml(dir) {
 
 function processHtml(file) {
   const before = fs.readFileSync(file, 'utf8');
-  let touched = false;
+  let inlined = false;
   const after = before.replace(linkRe, (match, name) => {
     if (CRITICAL.includes(name) && minified[name]) {
-      touched = true;
+      inlined = true;
       return `<style data-inlined-from="${name}">${minified[name]}</style>`;
     }
-    return match;
+    if (!minified[name]) return match;
+    const version = createHash('sha256').update(minified[name]).digest('hex').slice(0, 8);
+    return match.replace(name, `${name}?v=${version}`);
   });
-  if (touched) {
-    fs.writeFileSync(file, after);
+  if (after !== before) fs.writeFileSync(file, after);
+  if (inlined) {
     const rel = path.relative(distDir, file);
     console.log(`[minify-public-css] inlined critical CSS into ${rel}`);
   }

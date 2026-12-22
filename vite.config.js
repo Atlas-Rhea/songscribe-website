@@ -28,6 +28,7 @@ export default defineConfig({
                 tunerTerms: resolve(__dirname, 'tuner/terms.html'),
                 tunerSupport: resolve(__dirname, 'tuner/support.html'),
                 go: resolve(__dirname, 'go/index.html'),
+                notFound: resolve(__dirname, '404.html'),
                 guide: resolve(__dirname, 'guide/index.html'),
                 ...guideInputs,
             },

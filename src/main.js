@@ -13,7 +13,6 @@ if (document.readyState === 'loading') {
 }
 
 initMobileNav()
-initSmoothScroll()
 initFeaturesAccordion()
 initLightbox()
 initClips()
@@ -21,22 +20,22 @@ initSetlistDrum()
 
 function initMobileNav() {
   const toggle = document.getElementById('mobile-menu-toggle')
-  const navLinks = document.getElementById('nav-links')
+  const menu = document.getElementById('nav-menu')
 
-  if (!toggle || !navLinks) return
+  if (!toggle || !menu) return
 
   const setOpen = (open) => {
     toggle.classList.toggle('active', open)
-    navLinks.classList.toggle('active', open)
+    menu.classList.toggle('active', open)
     toggle.setAttribute('aria-expanded', String(open))
   }
 
-  toggle.addEventListener('click', () => setOpen(!navLinks.classList.contains('active')))
-  navLinks.querySelectorAll('a').forEach(link => {
+  toggle.addEventListener('click', () => setOpen(!menu.classList.contains('active')))
+  menu.querySelectorAll('a').forEach(link => {
     link.addEventListener('click', () => setOpen(false))
   })
   document.addEventListener('keydown', (e) => {
-    if (e.key !== 'Escape' || !navLinks.classList.contains('active')) return
+    if (e.key !== 'Escape' || !menu.classList.contains('active')) return
     setOpen(false)
     toggle.focus()
   })
@@ -77,28 +76,5 @@ function initFeaturesAccordion() {
         if (body) body.style.maxHeight = body.scrollHeight + 'px'
       })
     }, 120)
-  })
-}
-
-function initSmoothScroll() {
-  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-      const targetId = this.getAttribute('href')
-      if (targetId === '#') return
-
-      const target = document.querySelector(targetId)
-      if (!target) return
-
-      e.preventDefault()
-
-      const headerOffset = 80
-      const elementPosition = target.getBoundingClientRect().top
-      const offsetPosition = elementPosition + window.pageYOffset - headerOffset
-
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth'
-      })
-    })
   })
 }

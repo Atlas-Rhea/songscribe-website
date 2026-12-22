@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Page not found - SongScribe</title>
+    <meta name="robots" content="noindex">
+
+    <!-- Cloudflare Pages serves this file, with a 404 status, for any address that doesn't exist.
+         Without it, every wrong address shows the homepage and tells search engines it is a real page. -->
+    <script>
+      (function(){
+        var t; try{t=localStorage.getItem('ss-theme');}catch(e){}
+        if(t==='light'||t==='dark')document.documentElement.setAttribute('data-theme',t);
+      })();
+    </script>
+    <link rel="stylesheet" href="/assets/fonts/fonts.css">
+    <link rel="stylesheet" href="/assets/css/decor.css">
+    <link rel="stylesheet" href="/assets/css/site.css">
+    <link rel="stylesheet" href="/assets/css/main.css">
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+    <style>
+        body { display: flex; flex-direction: column; min-height: 100svh; }
+        .hero.section { flex: 1; }
+    </style>
+</head>
+
+<body>
+    <header class="nav-section section section--light">
+      <div class="section-inner nav-inner">
+        <a class="nav-logo" href="/" aria-label="SongScribe home">
+          <img src="/assets/images/SongScribe-header-logo.webp" alt="SongScribe" width="180" height="43">
+        </a>
+      </div>
+    </header>
+
+    <main class="hero section section--light">
+      <div class="section-inner hero-inner">
+        <div class="hero-copy">
+          <h1 class="section-headline hero-headline">That page isn’t in the&nbsp;songbook.</h1>
+          <p class="section-subtitle hero-subtitle">The link may be old, or there may be a typo in the address.</p>
+          <div class="hero-cta">
+            <a class="btn btn-primary btn-large" href="/">Go to the homepage</a>
+            <a class="btn btn-secondary btn-large" href="/guide/">Open the guide →</a>
+          </div>
+        </div>
+      </div>
+    </main>
+</body>
+
+</html>

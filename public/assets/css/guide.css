@@ -42,7 +42,7 @@
 @media (max-width: 960px) {
   .guide-page .guide-layout,
   .guide-page .guide-layout[data-has-anchor-rail] {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2rem;
   }
 }
@@ -173,7 +173,9 @@
   margin-bottom: 0.75rem;
 }
 
+/* Padding makes the small links and the contents bar easy to hit without moving anything. */
 .guide-breadcrumb a {
+  padding-block: 0.875rem;
   color: var(--text-secondary);
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -318,6 +320,8 @@
 
 .guide-toc > summary {
   cursor: pointer;
+  padding-block: 0.7rem;
+  margin-block: -0.7rem;
   font-weight: 600;
   font-size: 0.85rem;
   letter-spacing: 0.08em;
@@ -693,7 +697,7 @@ button.phone-frame:focus-visible {
 
 @media (max-width: 600px) {
   .guide-prevnext {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .guide-prevnext__cell--next {
     text-align: left;
@@ -799,7 +803,7 @@ button.phone-frame:focus-visible {
 
 .guide-index-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: 1.25rem;
   margin-top: clamp(2rem, 4vw, 3rem);
 }
