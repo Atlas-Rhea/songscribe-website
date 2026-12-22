@@ -1,7 +1,6 @@
 import { initTheme, bindToggleButton } from './theme-toggle.js';
 import { initLightbox } from './lightbox.js';
 import { initClips } from './clips.js';
-import { initSetlistDrum } from './setlist-drum.js';
 initTheme();
 function bindTheme() {
   bindToggleButton(document.getElementById('themeToggle'));
@@ -13,10 +12,8 @@ if (document.readyState === 'loading') {
 }
 
 initMobileNav()
-initFeaturesAccordion()
 initLightbox()
 initClips()
-initSetlistDrum()
 
 // On an iPhone held sideways, Safari widens the page just after loading it, without a resize event.
 // Everything below moves, so if a link led to a place on the page, go there again.
@@ -52,43 +49,5 @@ function initMobileNav() {
     if (e.key !== 'Escape' || !menu.classList.contains('active')) return
     setOpen(false)
     toggle.focus()
-  })
-}
-
-function initFeaturesAccordion() {
-  const items = document.querySelectorAll('.features-all-item')
-  if (!items.length) return
-
-  items.forEach(item => {
-    const trigger = item.querySelector('.features-all-item__trigger')
-    const body = item.querySelector('.features-all-item__body')
-    if (!trigger || !body) return
-
-    trigger.addEventListener('click', () => {
-      const isOpen = item.classList.contains('is-open')
-      if (isOpen) {
-        item.classList.remove('is-open')
-        trigger.setAttribute('aria-expanded', 'false')
-        body.style.maxHeight = '0'
-      } else {
-        item.classList.add('is-open')
-        trigger.setAttribute('aria-expanded', 'true')
-        body.style.maxHeight = body.scrollHeight + 'px'
-      }
-    })
-  })
-
-  // Keep open panels correctly sized when the window resizes (e.g. mobile
-  // rotation or viewport narrowing re-wraps the long body copy).
-  let resizeTimer
-  window.addEventListener('resize', () => {
-    clearTimeout(resizeTimer)
-    resizeTimer = setTimeout(() => {
-      items.forEach(item => {
-        if (!item.classList.contains('is-open')) return
-        const body = item.querySelector('.features-all-item__body')
-        if (body) body.style.maxHeight = body.scrollHeight + 'px'
-      })
-    }, 120)
   })
 }

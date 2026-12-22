@@ -81,3 +81,14 @@ const margin = SIZE / 20;
 await sharp(lamp).resize(SIZE - 2 * margin, SIZE - 2 * margin, { fit: 'contain', background: clear })
   .extend({ top: margin, right: margin, bottom: margin, left: margin, background: clear })
   .avif({ quality: 40 }).toFile(`${OUT}/night.avif`);
+
+// The hero's paintings fill their box edge to edge, paper and all, so they only need lighter files.
+const WASHES = 'public/assets/decor/washes';
+const plate = (theme) => sharp(`${WASHES}/hero-plate-${theme}.raw.png`);
+await plate('light').avif({ quality: 40 }).toFile(`${OUT}/hero.avif`);
+await plate('dark').avif({ quality: 36 }).toFile(`${OUT}/hero-dark.avif`);
+
+// The teal in the hero's lower left. In the dark it is the top-right quarter of an older, cut-out painting.
+await sharp('public/assets/images/decor/wash-teal.webp').resize(900).avif({ quality: 40 }).toFile(`${OUT}/hero-teal.avif`);
+await sharp(`${WASHES}/blob-cloud-teal-mood-a-dark.a.webp`).extract({ left: 1024, top: 0, width: 1024, height: 1024 })
+  .avif({ quality: 45 }).toFile(`${OUT}/hero-teal-dark.avif`);

@@ -1,7 +1,7 @@
 // Post-build step: minify the CSS files Vite copied through from public/
 // (Vite only bundles/minifies CSS imported from source; public/ files are
-// copied verbatim). Then inline the two render-critical stylesheets
-// (decor.css + site.css) directly into each HTML file in dist/ so the
+// copied verbatim). Then inline the render-critical stylesheets
+// (decor.css + site.css, and home.css on the homepage) directly into each HTML file in dist/ so the
 // browser can paint without a round-trip for stylesheet fetches.
 //
 // main.css (legacy v1 rules for nav/cookie-consent/btn/etc.) stays as a
@@ -35,10 +35,10 @@ for (const name of cssFiles) {
   console.log(`[minify-public-css] ${name}: ${before.length}b -> ${result.css.length}b (-${pct}%)`);
 }
 
-// Inline the two critical stylesheets into every HTML file that references them.
-// Pattern: a <link rel="stylesheet" href="/assets/css/{decor,site}.css"> becomes
+// Inline the critical stylesheets into every HTML file that references them.
+// Pattern: a <link rel="stylesheet" href="/assets/css/{decor,site,home}.css"> becomes
 // an inline <style data-inlined-from="..."> block with the minified content.
-const CRITICAL = ['decor.css', 'site.css'];
+const CRITICAL = ['decor.css', 'site.css', 'home.css'];
 const linkRe = /<link[^>]+rel="stylesheet"[^>]+href="\/assets\/css\/([^"]+)"[^>]*>/g;
 
 function walkHtml(dir) {

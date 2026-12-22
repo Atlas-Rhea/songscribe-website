@@ -40,16 +40,17 @@ index.html, about.html,       v2 shell (decor.css + site.css + main.css, self-ho
   changelog.html, privacy.html, terms.html
 404.html                      not-found page; Cloudflare serves it for any address that does not exist
 guide/                        GENERATED user guide - do not hand-edit (see below)
-src/main.js                   theme toggle, mobile nav, accordion, lightbox init
+src/main.js                   theme toggle, mobile nav, lightbox init
+src/play-lyric.js             homepage: plays a line of the lyric when a word is picked (the picking itself is radio buttons and CSS)
 src/lightbox.js               shared screenshot lightbox for any .phone-frame
 src/clips.js                  short clips: play in view, pause out of view
 src/features.js               Features page: keeps a row open on wide screens, opens the row a link names
 src/guide.js                  guide sidenav collapse
-public/assets/css/            decor.css (tokens/theme) -> site.css (v2 layout) -> main.css (v1 + shared bits); guide.css (guide only), features.css (Features only)
-                              the build inlines decor + site and adds ?v=HASH to the rest, so never version links by hand
+public/assets/css/            decor.css (tokens/theme) -> site.css (v2 layout) -> main.css (v1 + shared bits); guide.css (guide only), features.css (Features only), home.css (homepage only)
+                              the build inlines decor + site + home and adds ?v=HASH to the rest, so never version links by hand
 public/assets/images/shots/   homepage webps; shots/guide/ = guide webps (generated)
 public/assets/video/guide/    guide clips + posters (copied)
-public/assets/decor/paint/    see-through paint for the Features page, baked by scripts/bake-paint.mjs from the full-size paintings in scripts/paintings/ (not published); the -dark paintings are painted on the page's own brown, never recoloured from the white-paper ones
+public/assets/decor/paint/    paint for the homepage and Features page, baked by scripts/bake-paint.mjs from the full-size paintings in scripts/paintings/ (not published); the -dark paintings are painted on the page's own brown, never recoloured from the white-paper ones
 scripts/                      build-guide, image pipeline, wash generator, tests
 vite.config.js                every HTML page must be in rollupOptions.input (guide pages are picked up automatically)
 _redirects                    Cloudflare redirects (/help and /support -> /guide/)
