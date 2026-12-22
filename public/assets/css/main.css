@@ -592,12 +592,13 @@ html:has(.lightbox[open]) {
 
 /* Marks features that require the Lifetime unlock */
 .lifetime-tag {
-  display: inline-block;
+  white-space: nowrap;
   margin-left: 0.4em;
   padding: 0.15em 0.55em;
   border-radius: 999px;
   background: rgba(251, 191, 36, 0.18);
   color: #78350F; /* 7:1 on parchment-tinted amber */
+  font-family: var(--font-family);
   font-size: 0.7rem;
   font-weight: 700;
   text-transform: uppercase;

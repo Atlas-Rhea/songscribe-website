@@ -34,19 +34,23 @@ npm run preview
 ## Project Structure
 
 ```
-index.html, about.html        v2 shell (decor.css + site.css + main.css, self-hosted fonts, theme toggle)
-features/index.html,          older shell (header.header, Google Fonts) - edit in place, don't re-shell
+index.html, about.html,       v2 shell (decor.css + site.css + main.css, self-hosted fonts, theme toggle)
+  features/index.html
+                              older shell (header.header, Google Fonts) - edit in place, don't re-shell:
   changelog.html, privacy.html, terms.html
 404.html                      not-found page; Cloudflare serves it for any address that does not exist
 guide/                        GENERATED user guide - do not hand-edit (see below)
 src/main.js                   theme toggle, mobile nav, accordion, lightbox init
 src/lightbox.js               shared screenshot lightbox for any .phone-frame
-src/guide.js                  guide clips (play in view, pause out of view) + sidenav collapse
-public/assets/css/            decor.css (tokens/theme) -> site.css (v2 layout) -> main.css (v1 + shared bits); guide.css (guide only)
+src/clips.js                  short clips: play in view, pause out of view
+src/features.js               Features page: keeps a row open on wide screens, opens the row a link names
+src/guide.js                  guide sidenav collapse
+public/assets/css/            decor.css (tokens/theme) -> site.css (v2 layout) -> main.css (v1 + shared bits); guide.css (guide only), features.css (Features only)
                               the build inlines decor + site and adds ?v=HASH to the rest, so never version links by hand
 public/assets/images/shots/   homepage webps; shots/guide/ = guide webps (generated)
 public/assets/video/guide/    guide clips + posters (copied)
-scripts/                      build-guide, image pipeline, wash generator
+public/assets/decor/paint/    see-through paint for the Features page, baked by scripts/bake-paint.mjs from the full-size paintings in scripts/paintings/ (not published); the -dark paintings are painted on the page's own brown, never recoloured from the white-paper ones
+scripts/                      build-guide, image pipeline, wash generator, tests
 vite.config.js                every HTML page must be in rollupOptions.input (guide pages are picked up automatically)
 _redirects                    Cloudflare redirects (/help and /support -> /guide/)
 ```
@@ -64,6 +68,7 @@ Keep the [website checklist](../songscribe-offline-muse/docs/session-handoff.md#
 ```bash
 npm run build:guide:all        # shots manifest -> webps -> clips -> guide HTML
 node scripts/test-build-guide.mjs
+node scripts/test-features.mjs # Features reuses the guide's pictures and links to its steps
 npm run build
 ```
 

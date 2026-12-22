@@ -18,6 +18,20 @@ initLightbox()
 initClips()
 initSetlistDrum()
 
+// On an iPhone held sideways, Safari widens the page just after loading it, without a resize event.
+// Everything below moves, so if a link led to a place on the page, go there again.
+if (location.hash) {
+  const page = document.documentElement
+  const width = page.clientWidth
+  const widened = new ResizeObserver(() => {
+    if (page.clientWidth === width) return
+    widened.disconnect()
+    document.getElementById(location.hash.slice(1))?.scrollIntoView({ behavior: 'instant' })
+  })
+  widened.observe(page)
+  setTimeout(() => widened.disconnect(), 3000)
+}
+
 function initMobileNav() {
   const toggle = document.getElementById('mobile-menu-toggle')
   const menu = document.getElementById('nav-menu')

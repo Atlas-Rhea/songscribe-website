@@ -56,7 +56,8 @@ function wireAutoplay(clips) {
       if (!entry.isIntersecting) continue;
       prefetch.unobserve(entry.target);
       const video = entry.target.querySelector('video');
-      if (video && video.preload === 'none') {
+      // A clip that is already playing is loading too, and load() would stop it.
+      if (video && video.preload === 'none' && video.paused) {
         video.preload = 'auto';
         video.load();
       }

@@ -1,28 +1,36 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 
     <!-- Primary Meta Tags -->
-    <title>SongScribe 2.6 | Features for writing, recording and performing</title>
-    <meta name="description" content="Explore SongScribe 2.6 on iPhone and iPad. Write guitar tabs, practise scales, import audio, record layers and check your setlist before a show.">
-    <link rel="canonical" href="https://songscribe.io/features">
+    <title>SongScribe Features: chords, recording, tools and setlists</title>
+    <meta name="title" content="SongScribe Features: chords, recording, tools and setlists">
+    <meta name="description" content="See what SongScribe does on iPhone and iPad, one picture at a time: chords on the exact word, recording, a tuner, scales and setlists. Free for ten songs.">
+    <link rel="canonical" href="https://songscribe.io/features/">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
-    <meta property="og:url" content="https://songscribe.io/features">
-    <meta property="og:title" content="SongScribe 2.6 | Features for writing, recording and performing">
-    <meta property="og:description" content="Explore SongScribe 2.6 on iPhone and iPad. Write guitar tabs, practise scales, import audio, record layers and check your setlist before a show.">
+    <meta property="og:url" content="https://songscribe.io/features/">
+    <meta property="og:title" content="SongScribe Features: chords, recording, tools and setlists">
+    <meta property="og:description" content="See what SongScribe does on iPhone and iPad, one picture at a time: chords on the exact word, recording, a tuner, scales and setlists. Free for ten songs.">
     <meta property="og:image" content="https://songscribe.io/assets/images/og-songbook.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:url" content="https://songscribe.io/features">
-    <meta name="twitter:title" content="SongScribe 2.6 | Features for writing, recording and performing">
-    <meta name="twitter:description" content="Explore SongScribe 2.6 on iPhone and iPad. Write guitar tabs, practise scales, import audio, record layers and check your setlist before a show.">
+    <meta name="twitter:url" content="https://songscribe.io/features/">
+    <meta name="twitter:title" content="SongScribe Features: chords, recording, tools and setlists">
+    <meta name="twitter:description" content="See what SongScribe does on iPhone and iPad, one picture at a time: chords on the exact word, recording, a tuner, scales and setlists. Free for ten songs.">
     <meta name="twitter:image" content="https://songscribe.io/assets/images/og-songbook.jpg">
+
+    <!-- PWA Manifest -->
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#F0EBE6" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#2C1810" media="(prefers-color-scheme: dark)">
 
     <!-- iOS Smart App Banner -->
     <meta name="apple-itunes-app" content="app-id=6756506993">
@@ -30,9 +38,7 @@
     <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
 
-    <!-- Theme bootstrap — mirrors the block in index.html. Runs before
-         CSS paints so dark mode doesn't flash light, and follows live
-         system preference changes when the user hasn't toggled. -->
+    <!-- Stylesheets -->
     <script>
       (function(){
         var KEY='ss-theme';
@@ -55,369 +61,34 @@
         }
       })();
     </script>
-
-    <!-- Stylesheets -->
-    <link rel="stylesheet" href="/assets/fonts/fonts.css">
+    <link rel="stylesheet" href="/assets/css/decor.css">
+    <link rel="stylesheet" href="/assets/css/site.css">
+    <link rel="stylesheet" href="/assets/css/features.css">
+    <link rel="stylesheet" href="/assets/css/main.css">
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/inter.woff2" crossorigin>
     <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/baskervville-400-normal.woff2" crossorigin>
-    <link rel="stylesheet" href="/assets/css/decor.css">
-    <link rel="stylesheet" href="/assets/css/main.css">
-
     <style>
-        .header .logo img { height: 36px; }
-        .header .nav-links { gap: clamp(.85rem, 2.5vw, 2.25rem); }
-        .header .btn-primary, .header .nav-badge { color: var(--ink); }
-        .header, .header .nav-links.active { background: var(--paper-bg); border-color: var(--hairline-color); }
-        .header .mobile-menu-toggle { min-height: 44px; min-width: 44px; }
-        @media (min-width:769px) and (max-width:940px) {
-            .header .nav-links { gap: .75rem; }
-            .header .nav-link { font-size: .85rem; }
-            .header .logo img { height: 30px; }
-        }
-        .release { scroll-margin-top: 6rem; }
-        .features-masthead h1, .feature-section h2 { text-wrap: balance; }
-        html:not([data-theme="dark"]) :is(.feature-section-number,.features-masthead-eyebrow,.release-tag--latest) { color: #7a5100; }
-        .changelog-container a, .features-cta p a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
-        :root[data-theme="dark"] body { background-color: var(--paper-bg); }
-        :root[data-theme="dark"] .changelog-container { --color-border-subtle: var(--hairline-color); }
-        :root[data-theme="dark"] .features-masthead-eyebrow { color: var(--amber); }
-
-        /* -----------------------------------------------
-           Features Page — Specific Styles
-           ----------------------------------------------- */
-
-        .features-page {
-            background-color: var(--color-surface-1);
-            color: var(--color-text-primary);
-        }
-
-        /* Page header */
-        .features-masthead {
-            padding: var(--space-xxxl) var(--space-xl) var(--space-xxl);
-            max-width: 800px;
-            margin: 0 auto;
-            text-align: center;
-        }
-
-        .features-masthead-eyebrow {
-            display: inline-block;
-            font-size: var(--text-sm);
-            font-weight: 600;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: var(--color-secondary);
-            margin-bottom: var(--space-md);
-        }
-
-        .features-masthead h1 {
-            font-family: 'Baskervville', Georgia, serif;
-            font-size: clamp(2.25rem, 5vw, 3.5rem);
-            font-weight: 400;
-            line-height: 1.15;
-            color: var(--color-text-primary);
-            margin-bottom: var(--space-lg);
-        }
-
-        .features-masthead-intro {
-            font-size: var(--text-lg);
-            line-height: 1.8;
-            color: var(--color-text-secondary);
-            max-width: 620px;
-            margin: 0 auto;
-        }
-
-        /* Feature sections */
-        .features-body {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 0 var(--space-xl) var(--space-xxxl);
-        }
-
-        .feature-section {
-            margin-bottom: var(--space-xxxl);
-            padding-bottom: var(--space-xxxl);
-            border-bottom: 1px solid var(--color-border-subtle);
-        }
-
-        .feature-section:last-of-type {
-            border-bottom: none;
-        }
-
-        .feature-section-number {
-            font-size: var(--text-sm);
-            font-weight: 600;
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            color: var(--amber-text);
-            margin-bottom: var(--space-sm);
-        }
-
-        .feature-section h2 {
-            font-family: 'Baskervville', Georgia, serif;
-            font-size: clamp(1.5rem, 3.5vw, 2.25rem);
-            font-weight: 400;
-            color: var(--color-text-primary);
-            margin-bottom: var(--space-xl);
-            line-height: 1.2;
-        }
-
-        .feature-section p {
-            font-size: var(--text-lg);
-            line-height: 1.85;
-            color: var(--color-text-primary);
-            margin-bottom: var(--space-lg);
-        }
-
-        .feature-section p:last-child {
-            margin-bottom: 0;
-        }
-
-        /* Detail callout blocks */
-        .detail-block {
-            background-color: rgba(251, 191, 36, 0.07);
-            border-left: 3px solid var(--color-primary);
-            border-radius: 0 var(--radius-md) var(--radius-md) 0;
-            padding: var(--space-lg) var(--space-xl);
-            margin: var(--space-xl) 0;
-        }
-
-        .detail-block p {
-            font-size: var(--text-base);
-            line-height: 1.75;
-            color: var(--color-text-primary);
-            margin-bottom: var(--space-sm);
-        }
-
-        .detail-block p:last-child {
-            margin-bottom: 0;
-        }
-
-        .detail-block strong {
-            color: var(--color-text-primary);
-            font-weight: 600;
-        }
-
-        /* Teal callout variant */
-        .detail-block--teal {
-            background-color: rgba(45, 158, 158, 0.06);
-            border-left-color: var(--color-secondary);
-        }
-
-        /* Spec list */
-        .spec-list {
-            list-style: none;
-            padding: 0;
-            margin: var(--space-lg) 0;
-        }
-
-        .spec-list li {
-            display: flex;
-            align-items: baseline;
-            gap: var(--space-md);
-            padding: var(--space-sm) 0;
-            border-bottom: 1px solid var(--color-border-subtle);
-            font-size: var(--text-base);
-            line-height: 1.6;
-            color: var(--color-text-primary);
-        }
-
-        .spec-list li:last-child {
-            border-bottom: none;
-        }
-
-        .spec-list li::before {
-            content: '';
-            display: inline-block;
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background-color: var(--color-primary);
-            flex-shrink: 0;
-            margin-top: 0.45em;
-        }
-
-        /* Roadmap section */
-        .roadmap-section {
-            background-color: var(--color-surface-2);
-            border: 1px solid var(--color-border-medium);
-            border-radius: var(--radius-xl);
-            padding: var(--space-xxl) var(--space-xl);
-            margin-top: var(--space-xxl);
-        }
-
-        .roadmap-section h2 {
-            font-family: 'Baskervville', Georgia, serif;
-            font-size: clamp(1.25rem, 3vw, 1.875rem);
-            font-weight: 400;
-            color: var(--color-text-primary);
-            margin-bottom: var(--space-md);
-        }
-
-        .roadmap-section .roadmap-caveat {
-            font-size: var(--text-base);
-            color: var(--color-text-secondary);
-            font-style: italic;
-            margin-bottom: var(--space-xl);
-            line-height: 1.7;
-        }
-
-        .roadmap-items {
-            display: flex;
-            flex-direction: column;
-            gap: var(--space-lg);
-        }
-
-        .roadmap-item {
-            display: flex;
-            flex-direction: column;
-            gap: var(--space-xs);
-        }
-
-        .roadmap-item-title {
-            font-size: var(--text-base);
-            font-weight: 600;
-            color: var(--color-text-primary);
-        }
-
-        .roadmap-item-desc {
-            font-size: var(--text-sm);
-            color: var(--color-text-secondary);
-            line-height: 1.65;
-        }
-
-        /* Download CTA */
-        .features-cta {
-            text-align: center;
-            padding: var(--space-xxl) var(--space-xl);
-            border-top: 1px solid var(--color-border-subtle);
-            margin-top: var(--space-xxl);
-        }
-
-        .features-cta p {
-            font-size: var(--text-base);
-            color: var(--color-text-secondary);
-            margin-bottom: var(--space-lg);
-        }
-
-        /* Footer */
-        .features-footer {
-            background-color: var(--color-surface-0);
-            border-top: 1px solid var(--color-border-subtle);
-            padding: var(--space-xxl) var(--space-xl);
-        }
-
-        .features-footer-inner {
-            max-width: 800px;
-            margin: 0 auto;
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: var(--space-lg);
-        }
-
-        .features-footer-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: var(--space-lg);
-        }
-
-        .features-footer-links a {
-            font-size: var(--text-sm);
-            color: var(--color-text-secondary);
-            text-decoration: none;
-        }
-
-        .features-footer-links a:hover {
-            color: var(--amber-text);
-        }
-
-        .features-footer-copy {
-            font-size: var(--text-sm);
-            color: var(--color-text-secondary);
-        }
-
-        .tuner-crosslink {
-            display: inline-block;
-            margin-top: var(--space-sm);
-            font-size: var(--text-sm);
-            color: var(--color-secondary-strong);
-            font-weight: 500;
-            text-decoration: none;
-        }
-
-        .tuner-crosslink:hover {
-            color: var(--amber-text);
-        }
-
-        /* Dark theme: main.css locks the surface and border tokens to light values,
-           so re-point them here using decor.css dark tokens. */
-        :root[data-theme="dark"] .features-page {
-            background-color: var(--paper-bg);
-        }
-
-        :root[data-theme="dark"] .header {
-            background-color: var(--ink);
-            border-bottom-color: var(--hairline-color);
-        }
-
-        :root[data-theme="dark"] .feature-section {
-            border-bottom-color: var(--hairline-color);
-        }
-
-        :root[data-theme="dark"] .roadmap-section {
-            background-color: var(--section-bg-dark);
-            border-color: var(--ink-soft);
-        }
-
-        :root[data-theme="dark"] .btn-primary,
-        :root[data-theme="dark"] .nav-badge {
-            color: var(--ink);
-        }
-
-        :root[data-theme="dark"] .features-footer {
-            background-color: var(--section-bg-dark);
-            border-top-color: var(--hairline-color);
-        }
-
-        :root[data-theme="dark"] .tuner-crosslink {
-            color: var(--teal);
-        }
-
-        @media (max-width: 600px) {
-            .features-masthead,
-            .features-body {
-                padding-left: var(--space-lg);
-                padding-right: var(--space-lg);
-            }
-
-            .features-footer-inner {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-        }
-        .feature-section, .feature-section * { min-width: 0; }
-        .feature-section { scroll-margin-top: 7rem; }
-        .feature-pair26 { display: grid; grid-template-columns: 1fr minmax(185px, 31%); gap: clamp(1.4rem,5vw,3rem); align-items: center; }
-        .feature-pair26 .phone-frame { width:100%; margin:0; position:relative; aspect-ratio:1350/2760; }
-        .feature-pair26 img { position:absolute; display:block; height:auto; }
-        .feature-pair26 .phone-frame__screen { width:89.17%; top:2.52%; left:5.415%; }
-        .feature-pair26 .phone-frame__bezel { width:100%; inset:0; pointer-events:none; }
-        .feature-jumps { display:flex; flex-wrap:wrap; justify-content:center; gap:.65rem clamp(.7rem, 3vw, 1.6rem); margin:1.4rem auto 0; }
-        .feature-jumps a, .feature-section a { text-decoration:underline; text-underline-offset:.23em; color:inherit; font-weight:600; }
-        .feature-jumps a:hover, .feature-section a:hover { text-decoration-thickness: 2px; }
-        .feature-section details { margin-top:1.25rem; }
-        .feature-section summary { cursor:pointer; font-weight:600; padding:.6rem 0; }
-        .widget-pair { display:flex; gap:1rem; margin:1.2rem 0; align-items:center; justify-content:center; }
-        .widget-pair img { width:min(42%,168px); border-radius:1rem; height:auto; }
-        @media(max-width:640px) {
-          .feature-pair26 { grid-template-columns:1fr; }
-          .feature-pair26 .phone-frame { width:min(65vw,245px); justify-self:center; }
-        }
+      @font-face{font-family:'Baskervville';font-style:normal;font-weight:400;font-display:swap;src:url('/assets/fonts/baskervville-400-normal.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+      @font-face{font-family:'Inter';font-style:normal;font-weight:400 700;font-display:swap;src:url('/assets/fonts/inter.woff2') format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
     </style>
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home",  "item": "https://songscribe.io/" },
+        { "@type": "ListItem", "position": 2, "name": "Features", "item": "https://songscribe.io/features/" }
+      ]
+    }
+    </script>
 </head>
 
 <body class="features-page">
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+
     <!-- Cookie Consent Banner -->
     <div id="cookie-consent" class="cookie-consent" style="display: none;">
         <div class="cookie-consent-content">
@@ -429,255 +100,437 @@
         </div>
     </div>
 
-    <!-- Header -->
-    <header class="header">
-        <nav class="nav-container">
-            <a href="/" class="logo">
-                <img src="/assets/images/SongScribe-header-logo.svg" alt="SongScribe">
-            </a>
-            <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Toggle mobile menu" aria-controls="nav-links" aria-expanded="false">
-                <span></span>
-                <span></span>
-                <span></span>
+    <!-- Navigation (light tier) -->
+    <section class="nav-section section section--light" data-section="nav">
+      <nav class="section-inner nav-inner" aria-label="Primary">
+        <a class="nav-logo" href="/" aria-label="SongScribe home">
+          <img src="/assets/images/SongScribe-header-logo.webp" alt="SongScribe" width="180" height="43" fetchpriority="high">
+        </a>
+        <button type="button" class="nav-menu-toggle" id="mobile-menu-toggle"
+                aria-label="Menu" aria-expanded="false" aria-controls="nav-menu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="nav-menu-toggle__open" d="M4 7h16M4 12h16M4 17h16"/><path class="nav-menu-toggle__close" d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+        <div class="nav-menu" id="nav-menu">
+          <ul class="nav-links">
+            <li><a href="/features/" aria-current="page">Features</a></li>
+            <li><a href="/#pricing">Pricing</a></li>
+            <li><a href="/guide/">Guide</a></li>
+            <li><a href="/about.html">About</a></li>
+          </ul>
+          <div class="nav-actions">
+            <button type="button" class="theme-toggle" id="themeToggle"
+                    aria-label="Toggle dark mode"
+                    aria-pressed="false">
+              <span class="theme-toggle__icon" aria-hidden="true">🌙</span>
             </button>
-            <div class="nav-links" id="nav-links">
-                <a href="/features" class="nav-link">Features</a>
-                <a href="/guide/" class="nav-link">Guide</a>
-                <a href="/about" class="nav-link">About</a>
-                <a href="/changelog" class="nav-link">Changelog</a>
-                <a href="https://tuner.songscribe.io" class="nav-link nav-link--tuner" target="_blank" rel="noopener">Tuner <span class="nav-badge">Free App</span></a>
-                <div class="nav-cta mobile">
-                    <a href="https://apps.apple.com/app/id6756506993" class="btn btn-primary" target="_blank" rel="noopener">Download Free</a>
-                </div>
-            </div>
-            <div class="nav-cta">
-                <a href="https://apps.apple.com/app/id6756506993" class="btn btn-primary" target="_blank" rel="noopener">Download Free</a>
-            </div>
-        </nav>
-    </header>
-
-    <main>
-        <!-- Page Header -->
-        <div class="features-masthead">
-            <span class="features-masthead-eyebrow">SongScribe 2.6 · iPhone and iPad</span>
-            <h1>From the first line to the last song</h1>
-            <p class="features-masthead-intro">Start with a voice memo, a chord or a few words. Keep the chart and the recordings together, ready for rehearsal and the stage.</p>
-            <nav class="feature-jumps" aria-label="Jump to a feature">
-                <a href="#writing">Write</a><a href="#recording">Record</a><a href="#stage">Perform</a><a href="#widgets">Widgets</a><a href="#import">Import</a>
-            </nav>
+            <a class="btn btn-primary" href="https://apps.apple.com/app/id6756506993">Download free</a>
+          </div>
         </div>
-        <div class="features-body">
-            <section id="writing" class="feature-section feature-pair26">
-                <div>
-                    <div class="feature-section-number">01 · Write a song</div>
-                    <h2>Get the words and chords down</h2>
-                    <p>Write in Lyrics, select a word to find a rhyme and keep another version of the line in Notes. Switch to Chords and tap a word to put a chord above it. Drag the chord if the change comes a syllable later.</p>
-                    <p>Tap a section heading to move or duplicate it. Use Song Settings to hear the progression, jump to a verse or save a checkpoint before a rewrite.</p>
-                    <p>Make linked copies so one change reaches every chorus, or save a section order as a template. <span class="lifetime-tag">Lifetime</span></p>
-                    <p><a href="/guide/lyrics-and-sections/">Work with lyrics and sections</a></p>
-                </div>
-                <figure class="phone-frame">
-                    <img class="phone-frame__screen" loading="lazy" src="/assets/images/shots/guide/v26-lyrics-md.webp" srcset="/assets/images/shots/guide/v26-lyrics-sm.webp 480w, /assets/images/shots/guide/v26-lyrics-md.webp 720w, /assets/images/shots/guide/v26-lyrics-lg.webp 1080w" sizes="(max-width: 620px) 60vw, 245px" width="720" height="1565" alt="Lantern Steps in Lyrics with verse and chorus headings">
-                    <img class="phone-frame__bezel" src="/assets/images/decor/iphone-17-pro-bezel.svg" width="720" height="1565" alt="">
-                </figure>
-            </section>
-            <section id="tabs" class="feature-section feature-pair26">
-                <div>
-                    <div class="feature-section-number">02 · Tablature</div>
-                    <h2>Give the solo its own place</h2>
-                    <p>Tap a verse heading and choose Add Solo After. Enter fret 12 with one tap, play notes on the guitar neck or edit the tab as text. Turn off Auto to stack notes in a chord.</p>
-                    <p>Play the riff back, then tap Done. The tab stays with the chart in Chords. Switch to Lyrics to concentrate on the words.</p>
-                    <p><a href="/guide/tablature/">Write a riff step by step</a></p>
-                </div>
-                <figure class="phone-frame">
-                    <img class="phone-frame__screen" loading="lazy" src="/assets/images/shots/guide/v26-retab-md.webp" srcset="/assets/images/shots/guide/v26-retab-sm.webp 480w, /assets/images/shots/guide/v26-retab-md.webp 720w, /assets/images/shots/guide/v26-retab-lg.webp 1080w" sizes="(max-width: 620px) 60vw, 245px" width="720" height="1565" alt="The Frets editor with a six-string lead part and hammer-on and pull-off controls">
-                    <img class="phone-frame__bezel" src="/assets/images/decor/iphone-17-pro-bezel.svg" width="720" height="1565" alt="">
-                </figure>
-            </section>
-            <section id="scales" class="feature-section feature-pair26">
-                <div>
-                    <div class="feature-section-number">03 · Scales</div>
-                    <h2>See the notes under your fingers</h2>
-                    <p>Pick a root and look for the squares on the neck. Shift the shaded range up a fret, listen to the pattern and play along. Use the running metronome to keep it in time.</p>
-                    <p>Major, natural minor and both pentatonics are free. Explore other scales and modes or insert an exercise as tab with <span class="lifetime-tag">Lifetime</span>.</p>
-                    <p><a href="/guide/scales/">Try a scale on the fretboard</a></p>
-                </div>
-                <figure class="phone-frame">
-                    <img class="phone-frame__screen" loading="lazy" src="/assets/images/shots/guide/v26-range-md.webp" srcset="/assets/images/shots/guide/v26-range-sm.webp 480w, /assets/images/shots/guide/v26-range-md.webp 720w, /assets/images/shots/guide/v26-range-lg.webp 1080w" sizes="(max-width: 620px) 60vw, 245px" width="720" height="1565" alt="F major across the neck with the practice range shaded">
-                    <img class="phone-frame__bezel" src="/assets/images/decor/iphone-17-pro-bezel.svg" width="720" height="1565" alt="">
-                </figure>
-            </section>
-            <section id="recording" class="feature-section feature-pair26">
-                <div>
-                    <div class="feature-section-number">04 · Record and import</div>
-                    <h2>Keep the first take</h2>
-                    <p>Share a voice memo to SongScribe or choose Import Audio in Record. Listen before saving it to an existing song or starting a new one. Copy a track from one song into another without changing the original.</p>
-                    <p>For a fresh take, start Quick Record or choose a count-in on the Record tab. Pause and resume while reading the lyrics. Mark a line, slow it down without changing pitch, then compare takes.</p>
-                    <p><a href="/guide/record-a-take/">Import a voice memo or start recording</a></p>
-                </div>
-                <figure class="phone-frame">
-                    <img class="phone-frame__screen" loading="lazy" src="/assets/images/shots/guide/v26-memo-md.webp" srcset="/assets/images/shots/guide/v26-memo-sm.webp 480w, /assets/images/shots/guide/v26-memo-md.webp 720w, /assets/images/shots/guide/v26-memo-lg.webp 1080w" sizes="(max-width: 620px) 60vw, 245px" width="720" height="1565" alt="Audio import with a waveform preview and a choice of song">
-                    <img class="phone-frame__bezel" src="/assets/images/decor/iphone-17-pro-bezel.svg" width="720" height="1565" alt="">
-                </figure>
-            </section>
-            <section id="rehearsal" class="feature-section">
-                <div>
-                    <div class="feature-section-number">05 · Rehearsal</div>
-                    <h2>Keep the verse. Try the chorus again.</h2>
-                    <p>In Rehearse &amp; Compare, switch takes and note which performance has the strongest ending. Star your favourite so you can find it later.</p>
-                    <p>Pin cues to sections, loop a passage or punch in a new phrase. Fades and punch-ins create new takes. Record layers, balance their levels and mix them down, or choose lossless recording. <span class="lifetime-tag">Lifetime</span></p>
-                    <p><a href="/guide/listen-back/">Compare takes</a> · <a href="/guide/layers/">Record a harmony</a></p>
-                </div>
-            </section>
-            <section id="stage" class="feature-section feature-pair26">
-                <div>
-                    <div class="feature-section-number">06 · Performance Mode</div>
-                    <h2>Know what’s ready for the show</h2>
-                    <p>Start from one song or a whole setlist. Expand each song in Setlist Check to choose the capo, transposition, duration and break. Mark songs that need audio, then check offline access before leaving home.</p>
-                    <p>Setlists, Performance Mode and the scrolling speed control are free. Write Stage Notes for your cues and choose large type or high contrast.</p>
-                    <p>Record and replay your scrolling pace, set a duration or map a footswitch to start, stop, change speed, move between songs and exit. <span class="lifetime-tag">Lifetime</span></p>
-                    <p><a href="/guide/setlists-and-performance/">Prepare and play a set</a></p>
-                </div>
-                <figure class="phone-frame">
-                    <img class="phone-frame__screen" loading="lazy" src="/assets/images/shots/guide/v26-display-md.webp" srcset="/assets/images/shots/guide/v26-display-sm.webp 480w, /assets/images/shots/guide/v26-display-md.webp 720w, /assets/images/shots/guide/v26-display-lg.webp 1080w" sizes="(max-width: 620px) 60vw, 245px" width="720" height="1565" alt="Stage display options for contrast, text size, chords and lyrics">
-                    <img class="phone-frame__bezel" src="/assets/images/decor/iphone-17-pro-bezel.svg" width="720" height="1565" alt="">
-                </figure>
-            </section>
-            <section id="widgets" class="feature-section">
-                <div>
-                    <div class="feature-section-number">07 · Widgets and shortcuts</div>
-                    <h2>Start with one tap</h2>
-                    <p>Choose Capture or Tools on the small widget. Medium and Large put Record, Write, Tuner, Tempo, Chords and Scales on your Home Screen.</p>
-                    <div class="widget-pair"><img src="/assets/images/shots/guide/v26-device-capture-md.webp" alt="Capture widget with Record and Write" width="498" height="566" loading="lazy"><img src="/assets/images/shots/guide/v26-device-tools-md.webp" alt="Tools widget with four practice shortcuts" width="498" height="566" loading="lazy"></div>
-                    <p>Add the Tuner control to the Lock Screen or Control Center. It opens the app for a live reading. Allow microphone access for tuning and recording.</p>
-                    <p><a href="/guide/quick-start/">Explore the shortcuts</a> · <a href="/guide/tuner/">Tune a string</a></p>
-                </div>
-            </section>
-            <section id="instruments" class="feature-section feature-pair26">
-                <div>
-                    <div class="feature-section-number">08 · Chords and harmony</div>
-                    <h2>Find the next chord</h2>
-                    <p>Explore shapes for guitar, bass, ukulele, mandolin and banjo, or switch to the piano keyboard. Check a slash chord, switch voicings, or tap out the notes you know and let the picker suggest a name.</p>
-                    <p>Open Song Settings → Instrument &amp; Tuning to choose a preset or save a tuning. Switch between the shapes you play with a capo and the pitches that sound. A left-handed view is available in Settings.</p>
-                    <p>Detect the key from the chords you have written. In Harmony, hear the seven chords in that key, try a seventh, explore related keys and send a run of chords back into the song.</p>
-                    <p><a href="/guide/chord-shapes/">Explore chord shapes</a> · <a href="/guide/harmony/">Build a progression</a></p>
-                </div>
-                <figure class="phone-frame">
-                    <img class="phone-frame__screen" loading="lazy" src="/assets/images/shots/guide/v26-tools-md.webp" srcset="/assets/images/shots/guide/v26-tools-sm.webp 480w, /assets/images/shots/guide/v26-tools-md.webp 720w, /assets/images/shots/guide/v26-tools-lg.webp 1080w" sizes="(max-width: 620px) 60vw, 245px" width="720" height="1565" alt="Tools with metronome, Harmony, Scales and Tuner">
-                    <img class="phone-frame__bezel" src="/assets/images/decor/iphone-17-pro-bezel.svg" width="720" height="1565" alt="">
-                </figure>
-            </section>
-            <section id="practice" class="feature-section">
-                <div>
-                    <div class="feature-section-number">09 · Practice</div>
-                    <h2>Play at your own tempo</h2>
-                    <p>Tap in the beat or choose 40 to 240 BPM. Save the tempo and time signature with each song. The click stays within reach while you write.</p>
-                    <p>The guitar sound uses Karplus-Strong synthesis. A short burst of sound travels through a feedback loop, with the delay setting the pitch and the filtering shaping the decay. Listen to the individual notes of a voicing before you add it.</p>
-                    <p><a href="/guide/metronome/">Set up the metronome</a> · <a href="/guide/key-capo-tuning/">Change the tuning</a></p>
-                </div>
-            </section>
-            <section id="import" class="feature-section feature-pair26">
-                <div>
-                    <div class="feature-section-number">10 · Import and export</div>
-                    <h2>Bring your charts with you</h2>
-                    <p>Open a text file, ChordPro chart or SongScribe project, or paste music you have permission to use. Check the chord positions and fret numbers, preserve credits and choose a new song or append to one you have. A web link saves a bookmark.</p>
-                    <p>Review a scan, screenshot or PDF on the device. Saving those conversions and exporting a chart require <span class="lifetime-tag">Lifetime</span>.</p>
-                    <p>Export a PDF in Lyric, Busker or Musician style, or choose ChordPro, ASCII, plain text or an editable SongScribe Project.</p>
-                    <p><a href="/guide/import-songs/">Review a chart</a> · <a href="/guide/export/">Choose an export format</a></p>
-                </div>
-                <figure class="phone-frame">
-                    <img class="phone-frame__screen" loading="lazy" src="/assets/images/shots/guide/v26-review-md.webp" srcset="/assets/images/shots/guide/v26-review-sm.webp 480w, /assets/images/shots/guide/v26-review-md.webp 720w, /assets/images/shots/guide/v26-review-lg.webp 1080w" sizes="(max-width: 620px) 60vw, 245px" width="720" height="1565" alt="Lantern Steps in Review Import with a tab to check before saving">
-                    <img class="phone-frame__bezel" src="/assets/images/decor/iphone-17-pro-bezel.svg" width="720" height="1565" alt="">
-                </figure>
-            </section>
-            <section id="library" class="feature-section">
-                <div>
-                    <div class="feature-section-number">11 · Library and recovery</div>
-                    <h2>Find an earlier line or a whole song</h2>
-                    <p>Search a lyric, alternate line or note. Recover a song from Recently Deleted within 30 days, or open Version History to restore an earlier chart.</p>
-                    <p>Back Up Song saves a separate copy with recordings and private notes. Keep it somewhere you trust. Use chart export for a bandmate who only needs the music.</p>
-                    <p>Write, practise and perform offline without a SongScribe account. If you use iCloud, Settings reports recent library transfers. Check the audio separately in iCloud Drive.</p>
-                    <p><a href="/guide/songs-and-folders/">Recover a song</a> · <a href="/guide/sync-and-faq/">Check iCloud activity</a></p>
-                </div>
-            </section>
+      </nav>
+    </section>
 
-            <!-- Download CTA -->
-            <div class="features-cta">
-                <p>SongScribe is free to download. The free version holds 10 songs with 5 recordings each. A one-time Lifetime purchase ($19.95 in the US) removes those limits and adds Export, overdub layers, lossless recording and footswitch control. Setlists and Performance Mode stay free. <a href="/guide/free-trial-lifetime/">Compare Free, the 7-day trial and Lifetime</a>.</p>
-                <a href="https://apps.apple.com/app/id6756506993" class="btn btn-primary btn-large" target="_blank" rel="noopener">
-                    Download for iOS
-                </a>
-            </div>
 
+    <main id="main-content" tabindex="-1">
+      <header class="features-top section section--light">
+        <div class="section-inner">
+          <h1>From the first line to the last song</h1>
+          <p>SongScribe is a songwriting app for iPhone and iPad. It’s free for ten songs, with five recordings each. Anything marked <span class="lifetime-tag">Lifetime</span> comes with the one-time $19.95 upgrade.</p>
+          <a class="btn btn-primary" href="https://apps.apple.com/app/id6756506993">Download free</a>
+          <nav aria-label="On this page">
+            <a href="#writing">Writing</a>
+            <a href="#recording">Recording</a>
+            <a href="#tools">Tools</a>
+            <a href="#songs">Songs and sharing</a>
+            <a href="#live">Playing live</a>
+          </nav>
         </div>
+      </header>
+
+      <section id="writing" class="section section--light">
+        <div class="section-inner">
+          <div class="group">
+            <h2>Writing</h2>
+            <div class="rows">
+              <details name="writing" id="chords" open>
+                <summary>Chords on the exact word</summary>
+                <p>Tap a word to put a chord above it. If the change comes later, hold the chord and drag it there.</p>
+                <a class="how" href="/guide/add-chords/">How to add and move chords</a>
+                <div class="phone-frame guide-clip" style="--y:6.5">
+                  <video class="phone-frame__screen" muted loop playsinline preload="none" poster="/assets/video/guide/qs-chord-drag.jpg" width="720" height="1566" aria-label="A chord pill lifts, slides along the first line to the word light and settles there."><source src="/assets/video/guide/qs-chord-drag.mp4" type="video/mp4"></video>
+                  <img class="phone-frame__bezel" src="/assets/images/decor/iphone-17-pro-bezel.svg" width="720" height="1565" alt="">
+                  <button class="guide-clip__toggle" type="button" aria-label="Play clip"><svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+                </div>
+              </details>
+              <details name="writing" id="sections">
+                <summary>Verses and choruses you can move</summary>
+                <p>Tap a section’s name to rename it, copy it or move it up the song. Choruses that change together and saved song orders are <span class="lifetime-tag">Lifetime</span>.</p>
+                <a class="how" href="/guide/lyrics-and-sections/#rearrange-or-rename-a-section">How to arrange your sections</a>
+                <div class="phone-frame" style="--y:22">
+                  <img class="phone-frame__screen" src="/assets/images/shots/guide/v26-section-md.webp" srcset="/assets/images/shots/guide/v26-section-sm.webp 480w, /assets/images/shots/guide/v26-section-md.webp 720w, /assets/images/shots/guide/v26-section-lg.webp 1080w" sizes="(max-width: 43.74em) calc(100vw - 2.5rem), 350px" width="720" height="1565" alt="Verse menu with Add Solo After, Duplicate, Move Up and Move Down" loading="lazy">
+                  <img class="phone-frame__bezel" src="/assets/images/decor/iphone-17-pro-bezel.svg" width="720" height="1565" alt="" loading="lazy">
+                </div>
+              </details>
+              <details name="writing" id="rhymes">
+                <summary>Rhymes and spare lines</summary>
+                <p>Stuck on a word? Look up rhymes without a signal, and keep the lines you didn’t use.</p>
+                <a class="how" href="/guide/lyrics-and-sections/#try-another-line-or-find-a-rhyme">How to find a rhyme</a>
+                <div class="phone-frame" style="--y:8.5">
+                  <img class="phone-frame__screen" src="/assets/images/shots/guide/v26-rhyme-md.webp" srcset="/assets/images/shots/guide/v26-rhyme-sm.webp 480w, /assets/images/shots/guide/v26-rhyme-md.webp 720w, /assets/images/shots/guide/v26-rhyme-lg.webp 1080w" sizes="(max-width: 43.74em) calc(100vw - 2.5rem), 350px" width="720" height="1565" alt="Offline rhyme results for blue with syllable filters and suggestions" loading="lazy">
+                  <img class="phone-frame__bezel" src="/assets/images/decor/iphone-17-pro-bezel.svg" width="720" height="1565" alt="" loading="lazy">
+                </div>
+              </details>
+              <details name="writing" id="shapes">
+                <summary>Chord shapes</summary>
+                <p>See and hear a shape on guitar, bass, ukulele, mandolin or banjo, or on a piano keyboard. Don’t know its name? Tap the frets you’re holding. There’s a left-handed view too.</p>
+                <a class="how" href="/guide/chord-shapes/">How to look up a chord</a>
+                <div class="phone-frame" style="--y:7">
+                  <img class="phone-frame__screen" src="/assets/images/shots/guide/chd-05-voicings-md.webp" srcset="/assets/images/shots/guide/chd-05-voicings-sm.webp 480w, /assets/images/shots/guide/chd-05-voicings-md.webp 720w, /assets/images/shots/guide/chd-05-voicings-lg.webp 1080w" sizes="(max-width: 43.74em) calc(100vw - 2.5rem), 350px" width="720" height="1565" alt="Em chord picker on voicing 3 of 6 showing a barre chord higher up the neck" loading="lazy">
+                  <img class="phone-frame__bezel" src="/assets/images/decor/iphone-17-pro-bezel.svg" width="720" height="1565" alt="" loading="lazy">
+                </div>
+              </details>
+              <details name="writing" id="key">
+                <summary>Key, capo and tuning</summary>
+                <p>Change the key and every chord follows. With a capo on, see the shapes you play or the pitches that sound. Pick a tuning such as Drop D, or save your own.</p>
+                <a class="how" href="/guide/key-capo-tuning/">How to set the key and capo</a>
+                <div class="phone-frame" style="--y:8.5">
+                  <img class="phone-frame__screen" src="/assets/images/shots/guide/v26-tuning-md.webp" srcset="/assets/images/shots/guide/v26-tuning-sm.webp 480w, /assets/images/shots/guide/v26-tuning-md.webp 720w, /assets/images/shots/guide/v26-tuning-lg.webp 1080w" sizes="(max-width: 43.74em) calc(100vw - 2.5rem), 350px" width="720" height="1565" alt="Guitar selected with Drop D tuning and six string pitches" loading="lazy">
+                  <img class="phone-frame__bezel" src="/assets/images/decor/iphone-17-pro-bezel.svg" width="720" height="1565" alt="" loading="lazy">
+                </div>
+              </details>
+              <details name="writing" id="tabs">
+                <summary>Tablature</summary>
+                <p>Give the solo its own place in the song. Enter frets by number or on the neck, then play it back.</p>
+                <a class="how" href="/guide/tablature/">How to write a riff in tab</a>
+                <div class="phone-frame" style="--y:6">
+                  <img class="phone-frame__screen" src="/assets/images/shots/guide/v26-retab-md.webp" srcset="/assets/images/shots/guide/v26-retab-sm.webp 480w, /assets/images/shots/guide/v26-retab-md.webp 720w, /assets/images/shots/guide/v26-retab-lg.webp 1080w" sizes="(max-width: 43.74em) calc(100vw - 2.5rem), 350px" width="720" height="1565" alt="Six-string tab with a hammer-on from fret 5 to 8 and a pull-off back to 5" loading="lazy">
+                  <img class="phone-frame__bezel" src="/assets/images/decor/iphone-17-pro-bezel.svg" width="720" height="1565" alt="" loading="lazy">
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="recording" class="section section--light">
+        <div class="section-inner">
+          <div class="group">
+            <h2>Recording</h2>
+            <div class="rows">
+              <details name="recording" id="take" open>
+                <summary>Record while you read the words</summary>
+                <p>Start a take, then go back to the lyrics and sing. The timer, pause and stop stay at the top. Lossless recording is <span class="lifetime-tag">Lifetime</span>.</p>
+                <a class="how" href="/guide/record-a-take/#pause-or-keep-writing-while-it-records">How to record a take</a>
+                <div class="phone-frame" style="--y:12">
+                  <img class="phone-frame__screen" src="/assets/images/shots/guide/rec-03-recording-pill-md.webp" srcset="/assets/images/shots/guide/rec-03-recording-pill-sm.webp 480w, /assets/images/shots/guide/rec-03-recording-pill-md.webp 720w, /assets/images/shots/guide/rec-03-recording-pill-lg.webp 1080w" sizes="(max-width: 43.74em) calc(100vw - 2.5rem), 350px" width="720" height="1565" alt="Lyrics tab with a recording pill under the title showing Pause, 0:35, a level line and Stop" loading="lazy">
+                  <img class="phone-frame__bezel" src="/assets/images/decor/iphone-17-pro-bezel.svg" width="720" height="1565" alt="" loading="lazy">
+                </div>
+              </details>
+              <details name="recording" id="voice-memos">
+                <summary>Voice memos you already have</summary>
+                <p>Share a memo to SongScribe and choose the song it belongs to. Your original stays where it was.</p>
+                <a class="how" href="/guide/record-a-take/#import-a-voice-memo">How to import a voice memo</a>
+                <div class="phone-frame" style="--y:8">
+                  <img class="phone-frame__screen" src="/assets/images/shots/guide/v26-memo-md.webp" srcset="/assets/images/shots/guide/v26-memo-sm.webp 480w, /assets/images/shots/guide/v26-memo-md.webp 720w, /assets/images/shots/guide/v26-memo-lg.webp 1080w" sizes="(max-width: 43.74em) calc(100vw - 2.5rem), 350px" width="720" height="1565" alt="Import Audio with a waveform for Bridge idea and the current song selected" loading="lazy">
+                  <img class="phone-frame__bezel" src="/assets/images/decor/iphone-17-pro-bezel.svg" width="720" height="1565" alt="" loading="lazy">
+                </div>
+              </details>
+              <details name="recording" id="loop">
+                <summary>Slow it down, loop it</summary>
+                <p>Take a passage down to quarter speed without changing the pitch, then loop it until your hands know it.</p>
+                <a class="how" href="/guide/listen-back/#loop-a-passage">How to loop a passage</a>
+                <div class="phone-frame" style="--y:14">
+                  <img class="phone-frame__screen" src="/assets/images/shots/guide/rec-10-loop-md.webp" srcset="/assets/images/shots/guide/rec-10-loop-sm.webp 480w, /assets/images/shots/guide/rec-10-loop-md.webp 720w, /assets/images/shots/guide/rec-10-loop-lg.webp 1080w" sizes="(max-width: 43.74em) calc(100vw - 2.5rem), 350px" width="720" height="1565" alt="Loop mode with teal handles on the waveform, the hint Drag the edges to set the loop, and the play controls below" loading="lazy">
+                  <img class="phone-frame__bezel" src="/assets/images/decor/iphone-17-pro-bezel.svg" width="720" height="1565" alt="" loading="lazy">
+                </div>
+              </details>
+              <details name="recording" id="markers">
+                <summary>Markers</summary>
+                <p>Tap once to mark the moment the harmony comes in, and add a note so you remember why.</p>
+                <a class="how" href="/guide/listen-back/#drop-markers">How to drop a marker</a>
+                <div class="phone-frame guide-clip" style="--y:14">
+                  <video class="phone-frame__screen" muted loop playsinline preload="none" poster="/assets/video/guide/rec-marker-drop.jpg" width="720" height="1566" aria-label="Tapping Marker three times during playback adds marker chips under the waveform"><source src="/assets/video/guide/rec-marker-drop.mp4" type="video/mp4"></video>
+                  <img class="phone-frame__bezel" src="/assets/images/decor/iphone-17-pro-bezel.svg" width="720" height="1565" alt="" loading="lazy">
+                  <button class="guide-clip__toggle" type="button" aria-label="Play clip"><svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+                </div>
+              </details>
+              <details name="recording" id="rehearsal">
+                <summary>Compare takes</summary>
+                <p>Switch between performances, star the best one and note what you liked. Cues, punch-ins and fades are <span class="lifetime-tag">Lifetime</span>.</p>
+                <a class="how" href="/guide/listen-back/#compare-takes-and-rehearse">How to compare two takes</a>
+                <div class="guide-enlarge" style="--y:6.5">
+                  <img class="guide-panel" src="/assets/images/shots/guide/v26-rehearsal-md.webp" srcset="/assets/images/shots/guide/v26-rehearsal-sm.webp 480w, /assets/images/shots/guide/v26-rehearsal-md.webp 720w, /assets/images/shots/guide/v26-rehearsal-lg.webp 1080w" sizes="(max-width: 43.74em) calc(100vw - 2.5rem), 350px" width="720" height="1565" alt="Rehearsal view with a waveform, take notes and cues beside Verse and Chorus" loading="lazy">
+                </div>
+              </details>
+              <details name="recording" id="trim">
+                <summary>Trim</summary>
+                <p>Drag two handles to cut the false start and the chair creak at the end.</p>
+                <a class="how" href="/guide/trim-and-crop/">How to trim a take</a>
+                <div class="phone-frame" style="--y:14">
+                  <img class="phone-frame__screen" src="/assets/images/shots/guide/rec-11-trim-md.webp" srcset="/assets/images/shots/guide/rec-11-trim-sm.webp 480w, /assets/images/shots/guide/rec-11-trim-md.webp 720w, /assets/images/shots/guide/rec-11-trim-lg.webp 1080w" sizes="(max-width: 43.74em) calc(100vw - 2.5rem), 350px" width="720" height="1565" alt="Trim mode with yellow handles inside the waveform, dimmed ends, marker chips, and Cancel and Crop buttons" loading="lazy">
+                  <img class="phone-frame__bezel" src="/assets/images/decor/iphone-17-pro-bezel.svg" width="720" height="1565" alt="" loading="lazy">
+                </div>
+              </details>
+              <details name="recording" id="layers">
+                <summary>Layers <span class="lifetime-tag">Lifetime</span></summary>
+                <p>Sing a harmony over a take, set the level of each part and mix them down to one.</p>
+                <a class="how" href="/guide/layers/">How to record a layer</a>
+                <div class="phone-frame" style="--y:14">
+                  <img class="phone-frame__screen" src="/assets/images/shots/guide/lay-03-two-tracks-md.webp" srcset="/assets/images/shots/guide/lay-03-two-tracks-sm.webp 480w, /assets/images/shots/guide/lay-03-two-tracks-md.webp 720w, /assets/images/shots/guide/lay-03-two-tracks-lg.webp 1080w" sizes="(max-width: 43.74em) calc(100vw - 2.5rem), 350px" width="720" height="1565" alt="Layered take with Base and Layer 1 waveforms, loop buttons, volume sliders, Downmix button and master slider" loading="lazy">
+                  <img class="phone-frame__bezel" src="/assets/images/decor/iphone-17-pro-bezel.svg" width="720" height="1565" alt="" loading="lazy">
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="tools" class="section section--light">
+        <div class="section-inner">
+          <div class="group">
+            <h2>Tools</h2>
+            <div class="rows">
+              <details name="tools" id="tuner" open>
+                <summary>Tuner</summary>
+                <p>Play a string and watch the droplet. It settles in the middle and turns green when you’re in tune.</p>
+                <a class="how" href="/guide/tuner/">How to tune a string</a>
+                <div class="phone-frame guide-clip" style="--y:14">
+                  <video class="phone-frame__screen" muted loop playsinline preload="none" poster="/assets/video/guide/tun-droplet.jpg" width="720" height="1566" aria-label="Tuner droplet sliding from the flat side to the centre and turning green"><source src="/assets/video/guide/tun-droplet.mp4" type="video/mp4"></video>
+                  <img class="phone-frame__bezel" src="/assets/images/decor/iphone-17-pro-bezel.svg" width="720" height="1565" alt="" loading="lazy">
+                  <button class="guide-clip__toggle" type="button" aria-label="Play clip"><svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+                </div>
+              </details>
+              <details name="tools" id="metronome">
+                <summary>Metronome</summary>
+                <p>Tap in the tempo or set it from 40 to 240 BPM. Each song remembers its own.</p>
+                <a class="how" href="/guide/metronome/">How to set the tempo</a>
+                <div class="phone-frame" style="--y:6.5">
+                  <img class="phone-frame__screen" src="/assets/images/shots/guide/met-01-metronome-md.webp" srcset="/assets/images/shots/guide/met-01-metronome-sm.webp 480w, /assets/images/shots/guide/met-01-metronome-md.webp 720w, /assets/images/shots/guide/met-01-metronome-lg.webp 1080w" sizes="(max-width: 43.74em) calc(100vw - 2.5rem), 350px" width="720" height="1565" alt="Metronome &amp; Tempo card open at 92 BPM with tempo chips, Tap Tempo, play button and Time 4/4" loading="lazy">
+                  <img class="phone-frame__bezel" src="/assets/images/decor/iphone-17-pro-bezel.svg" width="720" height="1565" alt="" loading="lazy">
+                </div>
+              </details>
+              <details name="tools" id="harmony">
+                <summary>Harmony</summary>
+                <p>Tap a chord to hear it. The ringed ones often come next. Send a run of them into your song.</p>
+                <a class="how" href="/guide/harmony/">How to build a progression</a>
+                <div class="phone-frame" style="--y:12">
+                  <img class="phone-frame__screen" src="/assets/images/shots/guide/har-02-chord-tapped-md.webp" srcset="/assets/images/shots/guide/har-02-chord-tapped-sm.webp 480w, /assets/images/shots/guide/har-02-chord-tapped-md.webp 720w, /assets/images/shots/guide/har-02-chord-tapped-lg.webp 1080w" sizes="(max-width: 43.74em) calc(100vw - 2.5rem), 350px" width="720" height="1565" alt="Harmony card with D tapped, rings on G and Em, notes D F# A, a one-chord tray and Add chord to song button" loading="lazy">
+                  <img class="phone-frame__bezel" src="/assets/images/decor/iphone-17-pro-bezel.svg" width="720" height="1565" alt="" loading="lazy">
+                </div>
+              </details>
+              <details name="tools" id="scales">
+                <summary>Scales</summary>
+                <p>Follow the notes along the neck, in time. Major, natural minor and both pentatonics are free. The rest are <span class="lifetime-tag">Lifetime</span>.</p>
+                <a class="how" href="/guide/scales/">How to practise a scale</a>
+                <div class="phone-frame" style="--y:14">
+                  <img class="phone-frame__screen" src="/assets/images/shots/guide/v26-playing-md.webp" srcset="/assets/images/shots/guide/v26-playing-sm.webp 480w, /assets/images/shots/guide/v26-playing-md.webp 720w, /assets/images/shots/guide/v26-playing-lg.webp 1080w" sizes="(max-width: 43.74em) calc(100vw - 2.5rem), 350px" width="720" height="1565" alt="A highlighted scale note playing at 87 BPM with repeat and Stop controls" loading="lazy">
+                  <img class="phone-frame__bezel" src="/assets/images/decor/iphone-17-pro-bezel.svg" width="720" height="1565" alt="" loading="lazy">
+                </div>
+              </details>
+              <details name="tools" id="widgets">
+                <summary>Home Screen shortcuts</summary>
+                <p>Start a take or open the tuner without hunting for the app. The tuner can sit on your Lock Screen too.</p>
+                <a class="how" href="/guide/quick-start/#put-shortcuts-on-your-home-screen">How to add the shortcuts</a>
+                <div class="guide-enlarge picture--wide">
+                  <img class="guide-panel" src="/assets/images/shots/guide/v26-device-large-md.webp" srcset="/assets/images/shots/guide/v26-device-large-sm.webp 480w, /assets/images/shots/guide/v26-device-large-md.webp 720w, /assets/images/shots/guide/v26-device-large-lg.webp 1080w" sizes="(max-width: 43.74em) calc(100vw - 2.5rem), 350px" width="720" height="800" alt="Large iPhone widget with Record and Write above four Musician’s Tools buttons" loading="lazy">
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="songs" class="section section--light">
+        <div class="section-inner">
+          <div class="group">
+            <h2>Songs and sharing</h2>
+            <div class="rows">
+              <details name="songs" id="import" open>
+                <summary>Songs you already have</summary>
+                <p>Paste lyrics or a chart, or open a text or ChordPro file. Check it against the original, then save. Turning a PDF, scan or photo into a song is <span class="lifetime-tag">Lifetime</span>.</p>
+                <a class="how" href="/guide/import-songs/">How to import a song</a>
+                <div class="phone-frame" style="--y:7.6">
+                  <img class="phone-frame__screen" src="/assets/images/shots/guide/v26-review-md.webp" srcset="/assets/images/shots/guide/v26-review-sm.webp 480w, /assets/images/shots/guide/v26-review-md.webp 720w, /assets/images/shots/guide/v26-review-lg.webp 1080w" sizes="(max-width: 43.74em) calc(100vw - 2.5rem), 350px" width="720" height="1565" alt="Lantern Steps in Review Import with chord symbols and a six-string tab" loading="lazy">
+                  <img class="phone-frame__bezel" src="/assets/images/decor/iphone-17-pro-bezel.svg" width="720" height="1565" alt="" loading="lazy">
+                </div>
+              </details>
+              <details name="songs" id="search">
+                <summary>Find that line again</summary>
+                <p>Search a lyric, a note or a line you never used.</p>
+                <a class="how" href="/guide/songs-and-folders/#find-a-song">How to search your songs</a>
+                <div class="phone-frame" style="--y:6.5">
+                  <img class="phone-frame__screen" src="/assets/images/shots/guide/lib-07-search-md.webp" srcset="/assets/images/shots/guide/lib-07-search-sm.webp 480w, /assets/images/shots/guide/lib-07-search-md.webp 720w, /assets/images/shots/guide/lib-07-search-lg.webp 1080w" sizes="(max-width: 43.74em) calc(100vw - 2.5rem), 350px" width="720" height="1565" alt="Sidebar search field containing tide, with one result, Low Tide, under Friday Set" loading="lazy">
+                  <img class="phone-frame__bezel" src="/assets/images/decor/iphone-17-pro-bezel.svg" width="720" height="1565" alt="" loading="lazy">
+                </div>
+              </details>
+              <details name="songs" id="versions">
+                <summary>Go back a version</summary>
+                <p>Save a checkpoint before a rewrite. Deleted songs wait 30 days, and a full backup keeps the recordings too.</p>
+                <a class="how" href="/guide/songs-and-folders/#recover-a-song-or-a-chart">How to recover a song</a>
+                <div class="phone-frame" style="--y:8.5">
+                  <img class="phone-frame__screen" src="/assets/images/shots/guide/v26-backup-md.webp" srcset="/assets/images/shots/guide/v26-backup-sm.webp 480w, /assets/images/shots/guide/v26-backup-md.webp 720w, /assets/images/shots/guide/v26-backup-lg.webp 1080w" sizes="(max-width: 43.74em) calc(100vw - 2.5rem), 350px" width="720" height="1565" alt="Back Up Song for Lantern Steps with a recording count and Create backup" loading="lazy">
+                  <img class="phone-frame__bezel" src="/assets/images/decor/iphone-17-pro-bezel.svg" width="720" height="1565" alt="" loading="lazy">
+                </div>
+              </details>
+              <details name="songs" id="offline">
+                <summary>Offline, with iCloud</summary>
+                <p>Write, record and play without a signal or an account. If you use iCloud, your songs reach your iPad too.</p>
+                <a class="how" href="/guide/sync-and-faq/#offline-and-icloud">How syncing works</a>
+                <div class="guide-enlarge" style="--y:30">
+                  <img class="guide-panel" src="/assets/images/shots/guide/v26-device-sync-md.webp" srcset="/assets/images/shots/guide/v26-device-sync-sm.webp 480w, /assets/images/shots/guide/v26-device-sync-md.webp 720w, /assets/images/shots/guide/v26-device-sync-lg.webp 1080w" sizes="(max-width: 43.74em) calc(100vw - 2.5rem), 350px" width="720" height="1558" alt="iCloud Song library with Recent activity and both Last upload and Last download times" loading="lazy">
+                </div>
+              </details>
+              <details name="songs" id="themes">
+                <summary>Themes and typefaces</summary>
+                <p>17 themes, light and dark, and five typefaces.</p>
+                <a class="how" href="/guide/themes-and-settings/#pick-a-theme-and-font">How to pick a theme</a>
+                <div class="phone-frame" style="--y:42">
+                  <img class="phone-frame__screen" src="/assets/images/shots/guide/thm-01-theme-grid-md.webp" srcset="/assets/images/shots/guide/thm-01-theme-grid-sm.webp 480w, /assets/images/shots/guide/thm-01-theme-grid-md.webp 720w, /assets/images/shots/guide/thm-01-theme-grid-lg.webp 1080w" sizes="(max-width: 43.74em) calc(100vw - 2.5rem), 350px" width="720" height="1565" alt="Settings theme grid of 17 swatches with two-line names, SongScribe selected" loading="lazy">
+                  <img class="phone-frame__bezel" src="/assets/images/decor/iphone-17-pro-bezel.svg" width="720" height="1565" alt="" loading="lazy">
+                </div>
+              </details>
+              <details name="songs" id="export">
+                <summary>Share a chart <span class="lifetime-tag">Lifetime</span></summary>
+                <p>Hand the band a PDF, or send ChordPro, plain text or an editable project.</p>
+                <a class="how" href="/guide/export/">How to export a chart</a>
+                <div class="phone-frame" style="--y:8.5">
+                  <img class="phone-frame__screen" src="/assets/images/shots/guide/exp-03-pdf-musician-md.webp" srcset="/assets/images/shots/guide/exp-03-pdf-musician-sm.webp 480w, /assets/images/shots/guide/exp-03-pdf-musician-md.webp 720w, /assets/images/shots/guide/exp-03-pdf-musician-lg.webp 1080w" sizes="(max-width: 43.74em) calc(100vw - 2.5rem), 350px" width="720" height="1565" alt="Export sheet, PDF Musician style preview" loading="lazy">
+                  <img class="phone-frame__bezel" src="/assets/images/decor/iphone-17-pro-bezel.svg" width="720" height="1565" alt="" loading="lazy">
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="live" class="section section--dark">
+        <div class="section-inner">
+          <div class="group">
+            <h2>Playing live</h2>
+            <div class="rows">
+              <details name="live" id="autoscroll" open>
+                <summary>Lyrics that scroll by themselves</summary>
+                <p>Press play in Performance mode and keep both hands on the guitar. Slide the bar if the drummer speeds up.</p>
+                <a class="how" href="/guide/setlists-and-performance/#perform">How to play a song on stage</a>
+                <div class="phone-frame guide-clip" style="--y:7">
+                  <video class="phone-frame__screen" muted loop playsinline preload="none" poster="/assets/video/guide/perf-autoscroll.jpg" width="720" height="1566" aria-label="Performance mode auto-scrolling Paper Lanterns while the speed rail on the right is dragged up to 2.0x"><source src="/assets/video/guide/perf-autoscroll.mp4" type="video/mp4"></video>
+                  <img class="phone-frame__bezel" src="/assets/images/decor/iphone-17-pro-bezel.svg" width="720" height="1565" alt="" loading="lazy">
+                  <button class="guide-clip__toggle" type="button" aria-label="Play clip"><svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+                </div>
+              </details>
+              <details name="live" id="setlists">
+                <summary>Setlists</summary>
+                <p>Put the night in order, then go from song to song without leaving the stage view. Setlists and the stage view are free.</p>
+                <a class="how" href="/guide/setlists-and-performance/#build-a-setlist">How to build a setlist</a>
+                <div class="phone-frame" style="--y:6.5">
+                  <img class="phone-frame__screen" src="/assets/images/shots/guide/v26-setlist-md.webp" srcset="/assets/images/shots/guide/v26-setlist-sm.webp 480w, /assets/images/shots/guide/v26-setlist-md.webp 720w, /assets/images/shots/guide/v26-setlist-lg.webp 1080w" sizes="(max-width: 43.74em) calc(100vw - 2.5rem), 350px" width="720" height="1565" alt="Setlist Order with Lantern Steps above All Songs and a play button at the bottom left" loading="lazy">
+                  <img class="phone-frame__bezel" src="/assets/images/decor/iphone-17-pro-bezel.svg" width="720" height="1565" alt="" loading="lazy">
+                </div>
+              </details>
+              <details name="live" id="setlist-check">
+                <summary>Setlist Check</summary>
+                <p>See how long the set runs, and check that every chart and recording is on your device before you leave home.</p>
+                <a class="how" href="/guide/setlists-and-performance/#check-the-set-before-leaving-home">How to check the set</a>
+                <div class="phone-frame" style="--y:8.5">
+                  <img class="phone-frame__screen" src="/assets/images/shots/guide/v26-setcheck-md.webp" srcset="/assets/images/shots/guide/v26-setcheck-sm.webp 480w, /assets/images/shots/guide/v26-setcheck-md.webp 720w, /assets/images/shots/guide/v26-setcheck-lg.webp 1080w" sizes="(max-width: 43.74em) calc(100vw - 2.5rem), 350px" width="720" height="1565" alt="Setlist Check confirms one chart and all recordings are available offline with Require audio on" loading="lazy">
+                  <img class="phone-frame__bezel" src="/assets/images/decor/iphone-17-pro-bezel.svg" width="720" height="1565" alt="" loading="lazy">
+                </div>
+              </details>
+              <details name="live" id="stage">
+                <summary>Stage display</summary>
+                <p>Make the words bigger, turn up the contrast or hide the chords you know by heart.</p>
+                <a class="how" href="/guide/setlists-and-performance/#set-the-stage-display">How to set the stage display</a>
+                <div class="phone-frame" style="--y:27.3">
+                  <img class="phone-frame__screen" src="/assets/images/shots/guide/v26-display-md.webp" srcset="/assets/images/shots/guide/v26-display-sm.webp 480w, /assets/images/shots/guide/v26-display-md.webp 720w, /assets/images/shots/guide/v26-display-lg.webp 1080w" sizes="(max-width: 43.74em) calc(100vw - 2.5rem), 350px" width="720" height="1565" alt="Stage display menu with large type, high contrast and options to hide lyrics or chords" loading="lazy">
+                  <img class="phone-frame__bezel" src="/assets/images/decor/iphone-17-pro-bezel.svg" width="720" height="1565" alt="" loading="lazy">
+                </div>
+              </details>
+              <details name="live" id="footswitch">
+                <summary>Footswitch and saved timing <span class="lifetime-tag">Lifetime</span></summary>
+                <p>Start, stop and change songs with your foot, or replay the pace you saved at rehearsal.</p>
+                <a class="how" href="/guide/themes-and-settings/#use-a-footswitch">How to set up a footswitch</a>
+                <div class="phone-frame" style="--y:14.2">
+                  <img class="phone-frame__screen" src="/assets/images/shots/guide/stg-04-footswitch-config-md.webp" srcset="/assets/images/shots/guide/stg-04-footswitch-config-sm.webp 480w, /assets/images/shots/guide/stg-04-footswitch-config-md.webp 720w, /assets/images/shots/guide/stg-04-footswitch-config-lg.webp 1080w" sizes="(max-width: 43.74em) calc(100vw - 2.5rem), 350px" width="720" height="1565" alt="Footswitch configuration screen" loading="lazy">
+                  <img class="phone-frame__bezel" src="/assets/images/decor/iphone-17-pro-bezel.svg" width="720" height="1565" alt="" loading="lazy">
+                </div>
+              </details>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="features-end section section--dark">
+        <div class="section-inner">
+          <h2>Every step is in the guide</h2>
+          <p>Twenty-one short articles, with pictures, for the day you want to know exactly how.</p>
+          <div class="features-end__actions">
+            <a class="btn btn-primary btn-large" href="https://apps.apple.com/app/id6756506993">Download free</a>
+            <a class="btn btn-secondary btn-large" href="/guide/">Open the guide</a>
+          </div>
+        </div>
+      </section>
     </main>
 
-    <!-- Footer -->
-    <footer class="features-footer">
-        <div class="features-footer-inner">
-            <div>
-                <div class="features-footer-links">
-                    <a href="/">Home</a>
-                    <a href="/about">About</a>
-                    <a href="/guide/">Guide</a>
-                    <a href="/changelog">Changelog</a>
-                    <a href="/privacy">Privacy</a>
-                    <a href="/terms">Terms</a>
-                    <a href="mailto:support@songscribe.io">Support</a>
-                </div>
-                <div style="margin-top: var(--space-md);">
-                    <a href="https://tuner.songscribe.io" class="tuner-crosslink" target="_blank" rel="noopener">
-                        Also from Rasputin Software: SongScribe Tuner &rarr;
-                    </a>
-                </div>
-            </div>
-            <div class="features-footer-copy">
-                &copy; 2026 Rasputin Software. All rights reserved.
-            </div>
+    <!-- Footer (still night) -->
+    <footer class="footer section section--dark" data-section="footer">
+      <div class="section-inner footer-inner">
+        <div class="footer-brand">
+          <img src="/assets/images/SongScribe-header-logo.webp" alt="SongScribe" width="133" height="32" loading="lazy">
+          <p class="footer-tagline">Built by a musician. For musicians.</p>
         </div>
+        <nav class="footer-nav" aria-label="Footer">
+          <a href="/features/">Features</a>
+          <a href="/#pricing">Pricing</a>
+          <a href="/about.html">About</a>
+          <a href="/guide/">Guide</a>
+          <a href="/changelog">Changelog</a>
+          <a href="/privacy.html">Privacy</a>
+          <a href="/terms.html">Terms</a>
+        </nav>
+        <p class="footer-legal">© 2026 SongScribe</p>
+      </div>
     </footer>
 
-    <script>
-        const toggle = document.getElementById('mobile-menu-toggle');
-        const navLinks = document.getElementById('nav-links');
-        if (toggle && navLinks) {
-            toggle.addEventListener('click', () => {
-                navLinks.classList.toggle('active');
-                toggle.setAttribute('aria-expanded', String(navLinks.classList.contains('active')));
-                toggle.classList.toggle('active');
-            });
-        }
-    </script>
+    <script type="module" src="/src/main.js"></script>
+    <script type="module" src="/src/features.js"></script>
+
     <script>
         (function () {
             const consent = localStorage.getItem('cookie-consent');
             const banner = document.getElementById('cookie-consent');
+
             function loadGTM() {
                 const gtmId = 'GTM-M7G6MZ8K';
-                window.dataLayer = window.dataLayer || [];
-                function gtag() { dataLayer.push(arguments); }
-                gtag('js', new Date());
-                gtag('config', gtmId);
-                (function (w, d, s, l, i) {
-                    w[l] = w[l] || [];
-                    w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
-                    var f = d.getElementsByTagName(s)[0],
-                        j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : '';
-                    j.async = true;
-                    j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
-                    f.parentNode.insertBefore(j, f);
-                })(window, document, 'script', 'dataLayer', gtmId);
+                if (gtmId && gtmId !== 'GTM-XXXXXXX') {
+                    window.dataLayer = window.dataLayer || [];
+                    function gtag() { dataLayer.push(arguments); }
+                    gtag('js', new Date());
+                    gtag('config', gtmId);
+
+                    (function (w, d, s, l, i) {
+                        w[l] = w[l] || [];
+                        w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
+                        var f = d.getElementsByTagName(s)[0],
+                            j = d.createElement(s), dl = l != 'dataLayer' ? '&l=' + l : '';
+                        j.async = true;
+                        j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
+                        f.parentNode.insertBefore(j, f);
+                    })(window, document, 'script', 'dataLayer', gtmId);
+                }
             }
+
             if (consent === 'accepted') { loadGTM(); }
+
             if (!consent && banner) {
                 banner.style.display = 'block';
                 setTimeout(function () { banner.classList.add('show'); }, 10);
+
                 document.getElementById('cookie-accept').addEventListener('click', function () {
                     localStorage.setItem('cookie-consent', 'accepted');
                     banner.classList.remove('show');
                     setTimeout(function () { banner.style.display = 'none'; }, 300);
                     loadGTM();
                 });
+
                 document.getElementById('cookie-decline').addEventListener('click', function () {
                     localStorage.setItem('cookie-consent', 'declined');
                     banner.classList.remove('show');

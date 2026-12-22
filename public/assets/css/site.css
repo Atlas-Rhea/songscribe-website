@@ -1531,6 +1531,12 @@ main#main-content > .section:nth-of-type(11) { z-index:  2; }
   }
 }
 
+.guide-clip__toggle::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+}
+
 .guide-clip__toggle svg {
   width: 16px;
   height: 16px;

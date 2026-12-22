@@ -1,0 +1,435 @@
+/* =============================================================
+   Features page: five groups of rows, each with one picture in view.
+   Header, footer, phone frames and tokens come from decor.css and
+   site.css. main.css loads late, hence the .features-page prefixes.
+   ============================================================= */
+
+.features-page {
+  margin: 0;
+  --night: #0C1A1D;
+  --nightfall: url(/assets/decor/paint/nightfall.avif);
+  --serif: 'Baskervville', Georgia, 'Times New Roman', serif;
+}
+
+:root[data-theme="light"] .features-page {
+  --paper-bg: #FCF6ED;
+}
+
+/* Blue-black fights the brown page, so there the night is a deeper brown. */
+:root[data-theme="dark"] .features-page {
+  --night: var(--section-bg-dark);
+  --nightfall: url(/assets/decor/paint/nightfall-dark.avif);
+}
+
+.features-page *,
+.features-page *::before,
+.features-page *::after {
+  box-sizing: border-box;
+}
+
+/* One class more than site.css's :first-of-type and :last-of-type padding. */
+.features-page main .section .section-inner {
+  padding-block: 0;
+}
+
+.features-page main :is(h1, h2, summary, nav) {
+  font-family: var(--serif);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: inherit;
+}
+
+.features-page main p {
+  margin: 0;
+  color: inherit;
+  font-family: 'Inter', system-ui, sans-serif;
+  line-height: 1.55;
+}
+
+/* The words around it already carry their spaces. */
+.features-page .lifetime-tag {
+  margin-left: 0;
+}
+
+/* -------------------------------------------------------------
+   Top
+   ------------------------------------------------------------- */
+.features-page main .features-top .section-inner {
+  padding-top: clamp(2rem, 4.2vw, 3.75rem);
+}
+
+.features-page .features-top h1 {
+  margin: 0;
+  font-size: clamp(2.6rem, 4.6vw, 4.1rem);
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.features-page .features-top p {
+  max-width: 66ch;
+  margin-top: 1rem;
+  font-size: clamp(1.05rem, 1.35vw, 1.2rem);
+}
+
+/* Only where the header folds its own button into the menu; same condition as in site.css. */
+.features-page .features-top .btn { display: none; }
+
+@media (max-width: 800px), (max-width: 900px) and (max-height: 500px) {
+  .features-page .features-top .btn {
+    display: inline-flex;
+    margin-top: 1.25rem;
+  }
+}
+
+.features-top nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(1.25rem, 2.5vw, 2.25rem);
+  margin-top: 1rem;
+  font-size: clamp(1.35rem, 1.8vw, 1.55rem);
+  line-height: 1.25;
+}
+
+.features-page .features-top nav a {
+  padding-block: 0.4em;
+  color: inherit;
+  text-decoration: underline 1px;
+  text-underline-offset: 0.28em;
+}
+
+.features-page .features-top nav a:hover,
+.features-page .how:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* -------------------------------------------------------------
+   Groups
+   ------------------------------------------------------------- */
+.group {
+  position: relative;
+  padding: 4rem 0 0.5rem;
+}
+
+/* From morning to night. */
+#writing { --paint: url(/assets/decor/paint/morning.avif); }
+#recording { --paint: url(/assets/decor/paint/afternoon.avif); }
+#tools { --paint: url(/assets/decor/paint/tide.avif); }
+#songs { --paint: url(/assets/decor/paint/dusk.avif); }
+#live { --paint: url(/assets/decor/paint/night.avif); }
+:root[data-theme="dark"] #writing { --paint: url(/assets/decor/paint/morning-dark.avif); }
+:root[data-theme="dark"] #recording { --paint: url(/assets/decor/paint/afternoon-dark.avif); }
+:root[data-theme="dark"] #tools { --paint: url(/assets/decor/paint/tide-dark.avif); }
+:root[data-theme="dark"] #songs { --paint: url(/assets/decor/paint/dusk-dark.avif); }
+
+.features-page main h2 {
+  margin: 0 0 1rem;
+  font-size: min(clamp(2.2rem, 3.8vw, 3.4rem), 18vw); /* the cap keeps doubled text on a phone's screen */
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.rows,
+.group details {
+  border: 0 solid color-mix(in srgb, currentColor 20%, transparent);
+}
+
+.rows { border-bottom-width: 1px; }
+.group details { border-top-width: 1px; }
+
+.features-page .group summary {
+  position: relative;
+  padding: 0.95rem 2.75rem 0.95rem 0;
+  font-size: clamp(1.35rem, 1.75vw, 1.55rem);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+  list-style: none;
+  cursor: pointer;
+}
+
+.group summary::-webkit-details-marker { display: none; }
+
+/* Plus; the open row keeps only its bar. */
+.group summary::before,
+.group summary::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 0.5rem;
+  width: 15px;
+  height: 1.5px;
+  translate: 0 -50%;
+  background: currentColor;
+  transition: rotate 0.25s ease;
+}
+
+.group summary::after { rotate: 90deg; }
+.group details[open] > summary::after { rotate: 0deg; }
+
+/* A tap leaves :hover on, so only pointers get the underline. */
+@media (hover: hover) {
+  .group summary:hover {
+    text-decoration: underline 1px;
+    text-underline-offset: 0.25em;
+  }
+}
+
+.features-page .group p {
+  max-width: 47ch;
+  font-size: 1.0625rem;
+  text-wrap: pretty;
+}
+
+.features-page .how {
+  display: inline-block;
+  padding: 0.7rem 0 1.25rem;
+  color: inherit;
+  font: 600 1rem/1.3 'Inter', system-ui, sans-serif;
+  text-decoration: underline 1px;
+  text-underline-offset: 0.28em;
+}
+
+.group .phone-frame,
+.group .guide-enlarge {
+  margin: 0;
+  max-width: none;
+  cursor: zoom-in;
+  animation: picture-in 0.35s ease-out both;
+}
+
+.group .guide-clip { cursor: auto; }
+
+@keyframes picture-in {
+  from { opacity: 0; }
+}
+
+.guide-panel {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Side by side: the open row's picture leaves the list and stands on the paint beside it.
+   The width is in em (700px), so a visitor who doubles their text gets the stacked layout. */
+@media (min-width: 43.75em) {
+  .group {
+    --phone: min(350px, 34vw);
+    --edge: clamp(0px, 4vw, 50px);
+    --paint-size: min(880px, 60vw);
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    column-gap: clamp(1.75rem, 5vw, 5rem);
+    align-content: center;
+    min-height: min(822px, 86vw);
+    padding-block: 2rem;
+  }
+
+  .group > * { grid-column: 1; }
+
+  .group .phone-frame,
+  .group .guide-enlarge {
+    position: absolute;
+    top: 50%;
+    right: var(--edge);
+    width: var(--phone);
+    translate: 0 -50%;
+  }
+
+  .group .picture--wide {
+    right: 0;
+    width: calc(var(--phone) * 1.2);
+  }
+
+  .guide-panel {
+    border-radius: 34px;
+    box-shadow: 0 18px 40px rgb(44 24 16 / 0.22);
+  }
+
+  .group::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: 50%;
+    right: calc(var(--edge) + (var(--phone) - var(--paint-size)) / 2);
+    width: var(--paint-size);
+    aspect-ratio: 1;
+    translate: 9% -50%;
+    rotate: var(--turn, 0deg);
+    background: var(--paint) center / contain no-repeat;
+    transition: rotate 1.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  /* Phone on the left. */
+  :is(#recording, #songs) .group { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
+  :is(#recording, #songs) .group > * { grid-column: 2; }
+  :is(#recording, #songs) :is(.phone-frame, .guide-enlarge) { right: auto; left: var(--edge); }
+  :is(#recording, #songs) .group::before {
+    right: auto;
+    left: calc(var(--edge) + (var(--phone) - var(--paint-size)) / 2);
+    translate: -12% -50%;
+  }
+
+  /* The first group shares the first screen with the headline. */
+  #writing .group {
+    align-content: start;
+    min-height: min(790px, 86vw);
+    padding-top: 3.4rem;
+  }
+  #writing :is(.group::before, .phone-frame, .guide-enlarge) { top: 47%; }
+
+  /* Each choice sways the painting a little, never so far that a dark corner reaches the list. */
+  .group:has(details:nth-child(2)[open]) { --turn: 7deg; }
+  .group:has(details:nth-child(3)[open]) { --turn: -5deg; }
+  .group:has(details:nth-child(4)[open]) { --turn: 10deg; }
+  .group:has(details:nth-child(5)[open]) { --turn: -8deg; }
+  .group:has(details:nth-child(6)[open]) { --turn: 4deg; }
+  .group:has(details:nth-child(7)[open]) { --turn: -7deg; }
+}
+
+/* Stacked: the picture opens under its row, cropped close to true size. */
+@media (max-width: 43.74em) {
+  .group { overflow-anchor: none; }
+
+  /* Leaves room for Safari's floating address bar when a row glides into view. */
+  .group details { scroll-margin-block: 1rem 3.5rem; }
+
+  .group details[open] { position: relative; }
+
+  /* It hangs from the picture's end, so it waits until the browser has read that far. */
+  .group details[open]:has(.phone-frame, .guide-enlarge)::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    --size: min(540px, 138vw); /* smaller phones, smaller paint, or it climbs behind the words */
+    left: calc(50% - var(--size) / 2);
+    bottom: -56px;
+    width: var(--size);
+    aspect-ratio: 1;
+    background: var(--paint) center / contain no-repeat;
+    pointer-events: none;
+  }
+
+  .group .phone-frame,
+  .group .guide-enlarge {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    margin-block: 1rem 2.1rem;
+    overflow: hidden;
+    border-radius: 34px; /* the app's own sheets have this corner, so none of it shows inside the crop */
+    background: var(--cream-warm); /* Safari spoils the shadow's corners if a late picture has no ground under it */
+    filter: none;
+    box-shadow: 0 10px 30px rgb(44 24 16 / 0.18);
+  }
+
+  .group .picture--wide { aspect-ratio: 9 / 10; }
+
+  .group :is(.phone-frame__screen, .guide-panel) {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: auto;
+    border-radius: 0;
+    translate: 0 calc(var(--y, 0) * -1%);
+  }
+
+  .group .phone-frame__bezel { display: none; }
+
+  /* On top of the picture here, so it needs its own dark ground in both themes. */
+  :root .features-page .group .guide-clip__toggle {
+    left: auto;
+    right: 12px;
+    bottom: 12px;
+    border: 0;
+    background: rgb(44 24 16 / 0.7);
+  }
+}
+
+/* -------------------------------------------------------------
+   Night: the last group, the close and the footer
+   ------------------------------------------------------------- */
+.features-page .section--dark {
+  --text-primary: var(--cream-warm);
+  --text-secondary: #B9B2A6;
+  --hairline-color: rgb(250 246 240 / 0.16);
+  --amber-text: var(--amber);
+  background: var(--night);
+}
+
+.features-page .section--dark .lifetime-tag {
+  background: rgb(251 191 36 / 0.2);
+  color: #F5D48A;
+}
+
+/* Its top edge is a painted wash. It sits inside the section's box, because Safari left it out
+   when it stood above. The wash starts about 30% down the strip and is flat night by the end. */
+#live {
+  --strip: max(1000px, 100vw);
+  --edge-height: calc(var(--strip) * 0.1565);
+  padding-top: calc(var(--strip) * 0.1);
+  scroll-margin-top: calc(var(--strip) * -0.05);
+  background: linear-gradient(var(--night), var(--night)) 0 calc(var(--edge-height) - 1px) no-repeat;
+}
+
+#live::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: var(--edge-height);
+  background: var(--nightfall) 50% 0 / var(--strip) auto no-repeat;
+}
+
+#live .group { padding-top: 0.5rem; }
+
+@media (min-width: 43.75em) {
+  /* The last daylight phone stands in the wash; its list keeps clear of it. */
+  #songs .group { padding-bottom: calc(80px + 2rem); }
+
+  #live {
+    --strip: max(1600px, 100vw);
+    margin-top: -80px;
+  }
+
+  #live .group { padding-top: 2rem; }
+}
+
+.features-page .section--dark .guide-clip__toggle {
+  border: 1px solid rgb(245 235 220 / 0.3);
+  background: rgb(245 235 220 / 0.16);
+}
+
+.features-page main .features-end .section-inner {
+  padding-block: clamp(3.5rem, 6vw, 5.6rem) clamp(4.5rem, 8vw, 7.5rem);
+}
+
+.features-page .features-end p {
+  font-size: clamp(1.05rem, 1.35vw, 1.2rem);
+}
+
+.features-end__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-top: 1.75rem;
+}
+
+.features-page .features-end .btn-secondary {
+  border-color: currentColor;
+  color: var(--cream-warm);
+}
+
+@media (max-width: 480px) {
+  .features-end__actions { flex-direction: column; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .group::before,
+  .group .phone-frame,
+  .group .guide-enlarge,
+  .group summary::before,
+  .group summary::after {
+    animation: none;
+    transition: none;
+  }
+}
