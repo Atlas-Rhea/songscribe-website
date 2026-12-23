@@ -27,6 +27,7 @@ SongScribe is a **native iOS app for iPhone and iPad** for writing songs: lyrics
 ```bash
 npm install
 npm run dev        # dev server on :5174
+npm test           # guide, Features, homepage links, pricing and share previews
 npm run build      # production build to dist/
 npm run preview
 ```
@@ -68,8 +69,7 @@ Keep the [website checklist](../songscribe-offline-muse/docs/session-handoff.md#
 
 ```bash
 npm run build:guide:all        # shots manifest -> webps -> clips -> guide HTML
-node scripts/test-build-guide.mjs
-node scripts/test-features.mjs # Features reuses the guide's pictures and links to its steps
+npm test
 npm run build
 ```
 

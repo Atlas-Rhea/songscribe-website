@@ -2,7 +2,7 @@
 // Self-check for the Features page: everything it names must exist. Run: node scripts/test-features.mjs
 // The guide's pictures and headings are regenerated with each app version, which is when this can break.
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 
 const root = new URL('../', import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), 'utf8');
@@ -41,9 +41,12 @@ const groups = all(page, /<details name="([^"]+)"/g);
 const open = all(page, /<details name="([^"]+)" id="[^"]+" open>/g);
 assert.deepEqual(open, [...new Set(groups)]);
 
-// #given the closing line #then it still counts the guide's articles
-const articles = readdirSync(new URL('guide/', root), { withFileTypes: true }).filter((entry) => entry.isDirectory()).length;
-assert.equal(articles, 21, 'the page says "Twenty-one short articles"');
-assert.match(page, /Twenty-one short articles/);
+// All five topic links land on groups. The final invitation leads straight to the first lesson.
+const topics = all(page, /href="#([^"]+)"/g).filter((id) => id !== 'main-content');
+assert.deepEqual(topics, [...new Set(groups)]);
+for (const topic of topics) assert.ok(page.includes(`<section id="${topic}"`));
+const close = page.match(/<section class="features-end[\s\S]*?<\/section>/)[0];
+assert.match(close, /href="\/guide\/quick-start\/"/);
+assert.match(close, /href="https:\/\/apps\.apple\.com\/app\/id6756506993"/);
 
 console.log(`Features page OK: ${rows.length} rows, ${new Set(files).size} files, ${steps.length} guide links`);

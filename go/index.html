@@ -3,24 +3,22 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SongScribe — Download the App</title>
-    <meta name="description" content="Get SongScribe, the songwriting toolkit built by musicians for musicians. Write songs with chords, record ideas, and build setlists.">
+    <title>Download SongScribe and SongScribe Tuner</title>
+    <meta name="description" content="Download SongScribe or SongScribe Tuner for iPhone and iPad. Write songs, record takes and play offline, or just tune up.">
     <meta name="robots" content="noindex">
     <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
 
     <!-- Open Graph -->
-    <meta property="og:title" content="SongScribe — Download the App">
-    <meta property="og:description" content="The songwriting toolkit built by musicians, for musicians.">
+    <meta property="og:title" content="Download SongScribe and SongScribe Tuner">
+    <meta property="og:description" content="Download SongScribe or SongScribe Tuner for iPhone and iPad. Write songs, record takes and play offline, or just tune up.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://songscribe.io/go">
-    <meta property="og:image" content="https://songscribe.io/assets/images/og-image.png">
+    <meta property="og:image" content="https://songscribe.io/assets/images/og-songbook-offline.jpg">
+    <meta property="og:image:alt" content="SongScribe showing the chord changes above the lyrics to Lantern Steps.">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/fonts/fonts.css">
 
     <style>
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -60,7 +58,7 @@
         }
         .cta-primary:hover { transform: translateY(-1px); box-shadow: 0 6px 20px rgba(251, 191, 36, 0.4); }
         .cta-primary .label { font-size: 16px; font-weight: 700; }
-        .cta-primary .subtitle { font-size: 11px; opacity: 0.65; margin-top: 3px; }
+        .cta-primary .subtitle { font-size: 13px; margin-top: 4px; }
 
         .divider {
             margin: 24px 0;
@@ -77,8 +75,7 @@
         .divider span {
             font-size: 13px;
             font-style: italic;
-            opacity: 0.55;
-            white-space: nowrap;
+            opacity: 0.85;
         }
 
         .cta-secondary {
@@ -92,8 +89,8 @@
             transition: background 0.15s ease;
         }
         .cta-secondary:hover { background: rgba(45, 158, 158, 0.14); }
-        .cta-secondary .label { font-size: 15px; font-weight: 600; color: #2D9E9E; }
-        .cta-secondary .subtitle { font-size: 11px; opacity: 0.6; margin-top: 2px; }
+        .cta-secondary .label { font-size: 15px; font-weight: 600; color: #1F6B6B; }
+        .cta-secondary .subtitle { font-size: 13px; margin-top: 4px; }
 
         .website-link {
             display: block;
@@ -101,16 +98,16 @@
             font-size: 13px;
             font-weight: 500;
             color: #2D3748;
-            opacity: 0.5;
-            text-decoration: none;
+            padding-block: 14px;
+            text-underline-offset: 0.2em;
             transition: opacity 0.15s ease;
         }
         .website-link:hover { opacity: 0.75; }
 
         footer {
-            margin-top: 32px;
-            font-size: 11px;
-            opacity: 0.35;
+            margin-top: 18px;
+            font-size: 12px;
+            opacity: 0.75;
         }
 
         /* Cookie consent bar */
@@ -132,21 +129,24 @@
         .consent-bar.show { display: flex; flex-wrap: wrap; }
         .consent-bar p { flex: 1; min-width: 200px; text-align: center; opacity: 0.7; }
         .consent-bar button {
-            border: none;
+            min-height: 44px;
+            border: 1px solid currentColor;
+            color: inherit;
+            background: transparent;
             border-radius: 6px;
             padding: 6px 14px;
             font-size: 12px;
             font-family: inherit;
             cursor: pointer;
         }
-        .consent-accept { background: #FBBF24; color: #2D3748; font-weight: 600; }
-        .consent-decline { background: rgba(45, 55, 72, 0.08); color: #2D3748; }
+        .consent-bar button:hover { background: rgba(45, 55, 72, 0.08); }
+        body:has(.consent-bar.show) { padding-bottom: 8rem; }
     </style>
 </head>
 <body>
     <!-- Cookie Consent -->
     <div class="consent-bar" id="consent-bar">
-        <p>We use cookies to understand how you found us.</p>
+        <p>May we use analytics cookies to see which links people choose?</p>
         <button class="consent-accept" id="consent-accept">Accept</button>
         <button class="consent-decline" id="consent-decline">Decline</button>
     </div>
@@ -155,27 +155,27 @@
         <!-- Logo + Brand -->
         <img src="/assets/images/logo-combined.svg" alt="SongScribe" class="logo">
         <h1 class="brand">SongScribe</h1>
-        <p class="tagline">Built by musicians, for musicians</p>
+        <p class="tagline">The songbook for songwriters</p>
 
         <!-- Primary CTA -->
         <a href="https://apps.apple.com/app/id6756506993"
            target="_blank" rel="noopener"
            class="cta-primary"
            data-link="songscribe_app">
-            <div class="label">Get SongScribe Free</div>
-            <div class="subtitle">Songwriting · Chords · Recording · Setlists</div>
+            <div class="label">Download SongScribe free</div>
+            <div class="subtitle">10 songs · 5 recordings per song</div>
         </a>
 
         <!-- Divider -->
-        <div class="divider"><span>Looking for something simpler?</span></div>
+        <div class="divider"><span>Just tuning up?</span></div>
 
         <!-- Secondary CTA -->
         <a href="https://apps.apple.com/app/songscribe-tuner/id6758641886"
            target="_blank" rel="noopener"
            class="cta-secondary"
            data-link="songscribe_tuner">
-            <div class="label">Try SongScribe Tuner</div>
-            <div class="subtitle">Free state-of-the-art instrument tuner</div>
+            <div class="label">Download SongScribe Tuner</div>
+            <div class="subtitle">Free with ads · iPhone and iPad</div>
         </a>
 
         <!-- Website Link -->
@@ -183,7 +183,7 @@
            target="_blank" rel="noopener"
            class="website-link"
            data-link="website">
-            songscribe.io →
+            See how SongScribe works →
         </a>
 
         <!-- Footer -->

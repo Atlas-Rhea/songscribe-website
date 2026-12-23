@@ -4,23 +4,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    <title>About - SongScribe</title>
-    <meta name="description" content="The story behind SongScribe, built by a songwriter who needed better tools for writing and performing music.">
+    <title>Why I built SongScribe</title>
+    <meta name="description" content="I ran out of mobile data halfway through a busking set. That’s why I built a songbook that works offline.">
     <link rel="canonical" href="https://songscribe.io/about">
 
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://songscribe.io/about">
-    <meta property="og:title" content="About - SongScribe">
-    <meta property="og:description" content="The story behind SongScribe, built by a songwriter who needed better tools for writing and performing music.">
-    <meta property="og:image" content="https://songscribe.io/assets/images/og-songbook.jpg">
+    <meta property="og:title" content="Why I built SongScribe">
+    <meta property="og:description" content="I ran out of mobile data halfway through a busking set. That’s why I built a songbook that works offline.">
+    <meta property="og:image" content="https://songscribe.io/assets/images/og-songbook-offline.jpg">
+    <meta property="og:image:alt" content="SongScribe showing the chord changes above the lyrics to Lantern Steps.">
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://songscribe.io/about">
-    <meta name="twitter:title" content="About - SongScribe">
-    <meta name="twitter:description" content="The story behind SongScribe, built by a songwriter who needed better tools for writing and performing music.">
-    <meta name="twitter:image" content="https://songscribe.io/assets/images/og-songbook.jpg">
+    <meta name="twitter:title" content="Why I built SongScribe">
+    <meta name="twitter:description" content="I ran out of mobile data halfway through a busking set. That’s why I built a songbook that works offline.">
+    <meta name="twitter:image" content="https://songscribe.io/assets/images/og-songbook-offline.jpg">
+    <meta name="twitter:image:alt" content="SongScribe showing the chord changes above the lyrics to Lantern Steps.">
 
     <!-- iOS Smart App Banner -->
     <meta name="apple-itunes-app" content="app-id=6756506993">
@@ -61,7 +63,7 @@
         .about-container {
             max-width: 720px;
             margin: 0 auto;
-            padding: var(--space-xxl) var(--space-xl);
+            padding: var(--space-xxl) min(var(--space-xl), 7vw);
             color: var(--color-text-primary);
         }
 
@@ -70,7 +72,7 @@
         }
 
         .about-header h1 {
-            font-size: var(--text-4xl);
+            font-size: min(var(--text-4xl), 16vw);
             font-weight: 700;
             margin-bottom: var(--space-sm);
             color: var(--color-text-primary);
@@ -138,19 +140,25 @@
         }
 
         .about-footer {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem 1.75rem;
+            align-items: center;
+            justify-content: center;
             margin-top: var(--space-xxl);
             padding-top: var(--space-xl);
             border-top: 2px solid var(--color-border-subtle);
             text-align: center;
         }
 
-        .about-footer a {
+        .about-footer .back-home {
             color: var(--amber-text);
             text-decoration: none;
             font-weight: 600;
+            padding-block: 0.65rem;
         }
 
-        .about-footer a:hover {
+        .about-footer .back-home:hover {
             text-decoration: underline;
         }
     </style>
@@ -162,7 +170,7 @@
     <!-- Cookie Consent Banner -->
     <div id="cookie-consent" class="cookie-consent" style="display: none;">
         <div class="cookie-consent-content">
-            <p>Can we use analytics cookies to see how the site is used?</p>
+            <p>May we use analytics cookies to see which pages people visit?</p>
             <div class="cookie-consent-buttons">
                 <button id="cookie-accept" class="cookie-button cookie-accept">Accept</button>
                 <button id="cookie-decline" class="cookie-button cookie-decline">Decline</button>
@@ -174,7 +182,7 @@
     <section class="nav-section section section--light" data-section="nav">
       <nav class="section-inner nav-inner" aria-label="Primary">
         <a class="nav-logo" href="/" aria-label="SongScribe home">
-          <img src="/assets/images/SongScribe-header-logo.webp" alt="SongScribe" width="180" height="43" fetchpriority="high">
+          <img src="/assets/images/SongScribe-header-logo.webp" crossorigin alt="SongScribe" width="180" height="43" fetchpriority="high">
         </a>
         <button type="button" class="nav-menu-toggle" id="mobile-menu-toggle"
                 aria-label="Menu" aria-expanded="false" aria-controls="nav-menu">
@@ -202,52 +210,50 @@
     <main id="main-content" tabindex="-1">
         <div class="about-container">
             <div class="about-header">
-                <h1>The person behind the app</h1>
+                <h1>Why I built SongScribe</h1>
             </div>
 
             <div class="about-content">
                 <p>I built SongScribe for me.</p>
 
                 <p>
-                    I am a songwriter. I have been writing songs for as long as I can remember, though I should clarify
-                    that "writing songs" is a generous description of what happens when you sit on the floor with a
-                    guitar and a notebook at two in the morning, convinced that this particular chord progression is the
-                    one that will finally change everything. It never is. You write it down anyway.
+                    I’ve been writing songs for as long as I can remember. I use “writing songs” loosely.
+                    Sometimes it means sitting on the floor with a guitar and a notebook at two in the morning,
+                    convinced that this particular chord progression will finally change everything.
+                    It never does. You write it down anyway.
                 </p>
 
                 <p>
-                    The moment that started all of this was not dramatic, but it was clarifying. I was busking outdoors,
-                    halfway through a set, and I ran out of mobile data. I could not load the tabs I needed. I just
-                    stood there, guitar in hand, with nothing to play. It is a particular kind of humiliation to be
-                    defeated not by stage fright or a broken string, but by your cellular provider.
+                    I was busking outdoors, halfway through a set, and I ran out of mobile data. I could not load the tabs I needed.
+                    I just stood there, guitar in hand, with nothing to play.
                 </p>
 
                 <p>
-                    Before SongScribe, my system for managing music was, to put it charitably, a disaster. Lyrics lived
-                    in Apple Notes. Chord charts lived in a different part of Apple Notes. Recordings lived in Dropbox
-                    on my laptop, inside a folder named "guitar stuff dec24" that I am not proud of. Three systems,
-                    none of them connected, none of them designed for music, all of them failing me at the worst
-                    possible moments.
+                    There’s a particular kind of humiliation in being upstaged by your cellular provider.
                 </p>
 
                 <p>
-                    I wanted one app that kept everything together. Chords above lyrics where you actually play them. A
-                    recorder that keeps your rough takes with the song they belong to. Setlists that work without WiFi.
-                    Something you could trust on stage, even when your phone has given up on the internet entirely.
+                    My lyrics lived in Apple Notes. My chord charts lived in a different part of Apple Notes.
+                    My recordings were in Dropbox on my laptop, in a folder called “guitar stuff dec24”.
+                    I’m not proud of that last bit.
                 </p>
 
                 <p>
-                    I did not have the skills to build it. I am a songwriter, dammit. Not an engineer. But when AI
-                    coding tools became capable enough to hold a real conversation about what I wanted, I started
-                    talking to Claude Code, and I kept talking to it for about eight months. The result is SongScribe.
+                    I wanted to open a song and have the whole thing in front of me. The chords over the words
+                    where I play them, the rough take there to remind me how it goes. And I wanted to get through
+                    a set without needing a signal.
                 </p>
 
                 <p>
-                    I am one person. I work from my mother's basement, which sounds like the setup for a joke but is
-                    simply the truth. The company is called Rasputin Software, which is a satirical nod and a wink to
-                    the great Wizard of my homeland. There is no team. There is no venture capital. There is no roadmap
-                    designed by committee. There is just a songwriter who wanted better tools and got fortunate with the
-                    timing.
+                    I didn’t know how to build an app. I’m a songwriter, dammit. So when I could finally have
+                    a conversation with Claude Code about what I wanted, I started talking. I kept talking
+                    for about eight months.
+                </p>
+
+                <p>
+                    I work from my mother’s basement. That sounds like the setup for a joke, but it’s where I work.
+                    The company is called Rasputin Software, a wink at the great Wizard of my homeland.
+                    It’s just me.
                 </p>
 
                 <p>I built SongScribe for me. But I hope you like it too.</p>
@@ -259,12 +265,11 @@
             <div class="coffee-section" style="display: none;">
                 <h2>Keep the lights on (in the basement)</h2>
                 <p>
-                    SongScribe is an indie app built by one person. If you enjoy what I am building and would like to
-                    throw a couple of dollars toward the cause, it genuinely helps.
+                    If SongScribe has helped you finish a song, you can buy me a coffee here.
                 </p>
                 <a href="https://buymeacoffee.com/YOURNAMEHERE" target="_blank" rel="noopener noreferrer">Buy Me a Coffee</a>
                 <p style="margin-top: var(--space-md);">
-                    No pressure. Downloading the app and using it is already the best support I could ask for.
+                    Hearing that you’re using it means a lot to me too.
                 </p>
             </div>
 
@@ -273,7 +278,8 @@
             </div>
 
             <div class="about-footer">
-                <p><a href="/">&#8592; Back to Home</a></p>
+                <a class="btn btn-primary" href="https://apps.apple.com/app/id6756506993">Download free</a>
+                <a class="back-home" href="/">&#8592; Back to home</a>
             </div>
         </div>
     </main>

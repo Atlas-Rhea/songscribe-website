@@ -1,3 +1,4 @@
+const screenSelector = 'img.phone-frame__screen, img.guide-panel';
 let dialog, image, opener;
 
 // Built on first open: main.css loads async, so markup created at page load
@@ -22,7 +23,7 @@ function ensureDialog() {
 }
 
 function visibleScreen(frame) {
-  return [...frame.querySelectorAll('img.phone-frame__screen, img.guide-panel')].find(
+  return [...frame.querySelectorAll(screenSelector)].find(
     (img) => getComputedStyle(img).display !== 'none'
   );
 }
@@ -44,14 +45,16 @@ function open(frame) {
 }
 
 export function initLightbox() {
-  const frames = [...document.querySelectorAll('.phone-frame, .guide-enlarge')].filter((f) =>
-    f.querySelector('img.phone-frame__screen, img.guide-panel')
-  );
-  for (const frame of frames) {
+  for (const frame of document.querySelectorAll('.phone-frame, .guide-enlarge')) {
+    const screen = frame.querySelector(screenSelector);
+    if (!screen) continue;
     frame.addEventListener('click', () => open(frame));
     if (frame.tagName === 'BUTTON') continue;
     frame.tabIndex = 0;
     frame.setAttribute('role', 'button');
+    if (screen.alt && !frame.hasAttribute('aria-label')) {
+      frame.setAttribute('aria-label', `Enlarge screenshot: ${screen.alt}`);
+    }
     frame.addEventListener('keydown', (e) => {
       if (e.key !== 'Enter' && e.key !== ' ') return;
       e.preventDefault();

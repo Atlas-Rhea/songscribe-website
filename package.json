@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build && node scripts/minify-public-css.mjs",
+    "test": "node scripts/test-build-guide.mjs && node scripts/test-features.mjs && node scripts/test-marketing.mjs",
     "preview": "vite preview",
     "shots": "node scripts/process-screenshots.mjs",
     "washes": "npm --prefix scripts/washes run generate --",

@@ -69,7 +69,22 @@
   max-width: 66ch;
   margin-top: 1rem;
   font-size: clamp(1.05rem, 1.35vw, 1.2rem);
+  text-wrap: pretty;
 }
+
+.features-page .features-top .features-plans {
+  font-size: 1rem;
+  margin-top: 0.75rem;
+}
+
+.features-plans a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline 1px;
+  text-underline-offset: 0.2em;
+}
+
+.features-plans a:hover { text-decoration-thickness: 2px; }
 
 /* Only where the header folds its own button into the menu; same condition as in site.css. */
 .features-page .features-top .btn { display: none; }
@@ -318,11 +333,17 @@
     overflow: hidden;
     border-radius: 34px; /* the app's own sheets have this corner, so none of it shows inside the crop */
     background: var(--cream-warm); /* Safari spoils the shadow's corners if a late picture has no ground under it */
-    filter: none;
     box-shadow: 0 10px 30px rgb(44 24 16 / 0.18);
   }
 
+  /* Override the dark phone filter too. In Chromium a filtered crop can
+     intercept taps on the guide link above it, even outside the frame. */
+  :root .features-page .group .phone-frame { filter: none; }
+
   .group .picture--wide { aspect-ratio: 9 / 10; }
+
+  /* Show both Check offline access and the Require audio switch below it. */
+  #setlist-check .phone-frame { aspect-ratio: 25 / 36; }
 
   .group :is(.phone-frame__screen, .guide-panel) {
     position: absolute;
@@ -413,6 +434,8 @@
   gap: 0.9rem;
   margin-top: 1.75rem;
 }
+
+.features-page .features-end .btn { padding-inline: min(var(--space-xl), 5vw); }
 
 .features-page .features-end .btn-secondary {
   border-color: currentColor;

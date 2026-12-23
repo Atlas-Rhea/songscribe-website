@@ -533,7 +533,9 @@ html:has(.lightbox[open]) {
   background-color: var(--paper-bg);
   border: 1px solid var(--hairline-color);
   border-radius: var(--radius-lg);
-  padding: 0.625rem 0.625rem 0.625rem 1rem;
+  padding: 0.625rem min(0.625rem, 3vw) 0.625rem min(1rem, 4vw);
+  max-height: 85svh;
+  overflow-y: auto;
   box-shadow: var(--shadow-lg);
   z-index: var(--z-cookie);
   transform: translateY(calc(100% + var(--space-xxl)));
@@ -571,12 +573,13 @@ html:has(.lightbox[open]) {
 .cookie-consent-buttons {
   flex: 0 1 auto;
   display: flex;
-  gap: var(--space-sm);
+  flex-wrap: wrap;
+  gap: min(var(--space-sm), 3vw);
 }
 
 .cookie-button {
   min-height: 44px;
-  padding: 0 0.875rem;
+  padding: 0 min(0.875rem, 3vw);
   font: 600 var(--text-sm) var(--font-family);
   border: 1.5px solid currentColor;
   border-radius: var(--radius-md);
